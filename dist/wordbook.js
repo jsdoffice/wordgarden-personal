@@ -56,21 +56,33 @@ window.Wordbook = (() => {
     ui.selected=items[index]?selectionKey(items[index]):'';
     return index;
   }
+  function setTools(open,focus=false) {
+    ui.filtersOpen=Boolean(open);
+    window.MobileUI?.cancelMotion?.();
+    const panel=document.querySelector('#wbFiltersPanel'),toggle=document.querySelector('#wbFiltersToggle');
+    if(panel)panel.hidden=!ui.filtersOpen;
+    toggle?.setAttribute('aria-expanded',String(ui.filtersOpen));
+    if(focus)(ui.filtersOpen?document.querySelector('#search'):toggle)?.focus({preventScroll:true});
+    scheduleFit();
+  }
   function pageView() {
     resizeObserver?.disconnect();
     if(typeof swipeCleanup==='function')swipeCleanup();swipeCleanup=null;
+    ui.filtersOpen=false;
     main.innerHTML=title('MY VOCABULARY','나의 단어장',`${fmt(vocabulary().length)}개 단어·표현 · 소리와 문맥으로 기억해요.`)+`
       <section class="wb-workspace" aria-label="나의 단어장">
-        <div class="wb-topbar"><div class="wb-modes" role="group" aria-label="단어장 보기 방식"><button data-wordbook-mode="list" aria-pressed="${ui.mode==='list'}">${icon('list')}<span>목록</span></button><button data-wordbook-mode="card" aria-pressed="${ui.mode==='card'}">${icon('card')}<span>카드</span></button></div><div class="wb-top-actions"><button class="wb-filter-toggle ${ui.query.trim()||wordFilter!=='all'?'has-filter':''}" id="wbFiltersToggle" aria-expanded="${ui.filtersOpen}" aria-controls="wbFiltersPanel">${icon('search')}<span>검색·필터</span></button><button class="wb-add-button" id="addWord" aria-label="단어 직접 추가">+ <span>추가</span></button></div></div>
-        <div class="wb-search-panel" id="wbFiltersPanel" ${ui.filtersOpen?'':'hidden'}><label class="word-toolbar"><span class="wb-search-label">단어 찾기</span><input id="search" type="search" value="${esc(ui.query)}" placeholder="영어 단어 또는 뜻 검색" aria-label="단어 검색" autocomplete="off"></label><div class="wb-filters" role="group" aria-label="단어 필터">${labels.map(([key,label])=>`<button class="${wordFilter===key?'primary':'secondary'}" data-filter="${key}" aria-pressed="${wordFilter===key}">${label}</button>`).join('')}</div></div>
+        <div class="wb-topbar focus-browser-toolbar"><div class="wb-modes" role="group" aria-label="단어장 보기 방식"><button data-wordbook-mode="list" aria-pressed="${ui.mode==='list'}">${icon('list')}<span>목록</span></button><button data-wordbook-mode="card" aria-pressed="${ui.mode==='card'}">${icon('card')}<span>카드</span></button></div><div class="wb-top-actions"><button type="button" class="wb-filter-toggle ${ui.query.trim()||wordFilter!=='all'?'has-filter':''}" id="wbFiltersToggle" aria-expanded="${ui.filtersOpen}" aria-controls="wbFiltersPanel"><span>도구</span></button></div></div>
+        <section class="wb-search-panel" id="wbFiltersPanel" aria-label="단어장 도구" ${ui.filtersOpen?'':'hidden'}><div class="focus-tools-heading"><strong>도구</strong><button type="button" class="secondary" id="wbToolsClose" aria-label="단어장 도구 닫기">닫기 ×</button></div><label class="word-toolbar"><span class="wb-search-label">단어 찾기</span><input id="search" type="search" value="${esc(ui.query)}" placeholder="영어 단어 또는 뜻 검색" aria-label="단어 검색" autocomplete="off"></label><div class="wb-filters" role="group" aria-label="단어 필터">${labels.map(([key,label])=>`<button type="button" class="${wordFilter===key?'primary':'secondary'}" data-filter="${key}" aria-pressed="${wordFilter===key}">${label}</button>`).join('')}</div><div class="focus-tools-actions"><button type="button" class="wb-add-button focus-tools-action" id="addWord">+ 단어 추가</button><button type="button" class="secondary focus-tools-action" id="wbRepeatAudio" data-menu-audio-open>전체 반복듣기</button></div></section>
         <div id="wordbookCount" class="wb-result-count" role="status"></div><div id="wordList" class="wb-results"></div><p class="wb-card-hint wb-page-hint">미국 영어 기준 발음기호이며, 일부 단어는 강세 표시를 생략했어요.</p>
       </section>`;
     document.querySelector('#search').oninput=e=>{ui.query=e.target.value;wordLimit=40;ui.selected='';render();};
-    document.querySelectorAll('[data-filter]').forEach(button=>button.onclick=()=>{wordFilter=button.dataset.filter;wordLimit=40;ui.selected='';pageView();});
-    document.querySelectorAll('[data-wordbook-mode]').forEach(button=>button.onclick=()=>{ui.mode=button.dataset.wordbookMode;render();});
-    document.querySelector('#wbFiltersToggle').onclick=()=>{ui.filtersOpen=!ui.filtersOpen;document.querySelector('#wbFiltersPanel').hidden=!ui.filtersOpen;document.querySelector('#wbFiltersToggle').setAttribute('aria-expanded',String(ui.filtersOpen));if(ui.filtersOpen)document.querySelector('#search').focus({preventScroll:true});scheduleFit();};
-    document.querySelector('#wbFiltersPanel').onkeydown=e=>{if(e.key==='Escape'){ui.filtersOpen=false;document.querySelector('#wbFiltersPanel').hidden=true;document.querySelector('#wbFiltersToggle').setAttribute('aria-expanded','false');document.querySelector('#wbFiltersToggle').focus({preventScroll:true});}};
-    document.querySelector('#addWord').onclick=()=>document.querySelector('#addDialog').showModal();
+    document.querySelectorAll('[data-filter]').forEach(button=>button.onclick=()=>{window.MobileUI?.cancelMotion?.();wordFilter=button.dataset.filter;wordLimit=40;ui.selected='';render();});
+    document.querySelectorAll('[data-wordbook-mode]').forEach(button=>button.onclick=()=>{setTools(false);ui.mode=button.dataset.wordbookMode;render();});
+    document.querySelector('#wbFiltersToggle').onclick=()=>setTools(!ui.filtersOpen,true);
+    document.querySelector('#wbToolsClose').onclick=()=>setTools(false,true);
+    document.querySelector('#wbFiltersPanel').onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();setTools(false,true);}};
+    document.querySelector('#addWord').onclick=()=>{setTools(false);document.querySelector('#addDialog').showModal();};
+    document.querySelector('#wbRepeatAudio').onclick=()=>{setTools(false);window.MenuAudio?.openPanel?.();};
     render();
     if(window.ResizeObserver){resizeObserver=new ResizeObserver(scheduleFit);resizeObserver.observe(document.querySelector('.wb-workspace'));}
   }
@@ -99,6 +111,7 @@ window.Wordbook = (() => {
     document.body.classList.toggle('card-mode',cardMode);window.MobileUI?.cardMode(cardMode);
     const items=rows(),index=selection(items),grouped=groups();
     document.querySelectorAll('[data-wordbook-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.wordbookMode===ui.mode)));
+    document.querySelectorAll('[data-filter]').forEach(button=>{const active=button.dataset.filter===wordFilter;button.setAttribute('aria-pressed',String(active));button.classList.toggle('primary',active);button.classList.toggle('secondary',!active);});
     document.querySelector('#wordbookCount').textContent=`${labels.find(([key])=>key===wordFilter)?.[1]||'전체'} · ${fmt(items.length)}개${ui.query.trim()?` · “${ui.query.trim()}” 검색 결과`:''}`;
     document.querySelector('#wbFiltersToggle').classList.toggle('has-filter',Boolean(ui.query.trim()||wordFilter!=='all'));
     if(!items.length){container.innerHTML='<section class="card empty wb-empty"><h2>표시할 단어가 없어요</h2><p class="muted">검색·필터를 열어 다른 조건으로 찾아보세요.</p></section>';window.MenuAudio?.refresh();return;}

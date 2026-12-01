@@ -5,6 +5,7 @@
   const titles={home:'전체 문장',words:'단어장',everyday:'생활영어',translation:'번역 연습',lab:'문법·패턴',pronunciation:'발음 연습',review:'복습',stats:'전체 문장',settings:'전체 문장'};
   let page='',rows=[],signature='',index=0,active=false,paused=false,engine='',message='',run=0,nextTimer=null,utterance=null,ownedQueue=null,segmentStart=0,segmentEnd=0,savedPlayback=null,ownCall=0,subscription=null,audioAPI=null;
   let repeatAll=true;
+  let panelOpen=false,returnFocus=null;
   const rawId=item=>String(item?.sourceId||item?.id||'').replace(/^(?:ec|et)(?=\d{4}$)/,'everyday-').replace(/^tt(?=\d{4}$)/,'tr');
   function normalise(items){
     const result=[],seen=new Set();
@@ -40,12 +41,40 @@
   function mount(){
     const bar=document.querySelector('#menuAudioBar');if(!bar)return null;
     if(!bar.querySelector('#menuAudioToggle')){
-      bar.innerHTML='<div class="menu-audio-copy"><strong id="menuAudioTitle">전체 듣기</strong><span id="menuAudioStatus" class="menu-audio-status" aria-live="off"></span></div><label class="menu-audio-repeat"><input type="checkbox" id="menuAudioRepeat" checked>전체 반복</label><button type="button" id="menuAudioToggle" class="menu-audio-play" aria-label="메뉴 전체 영어 재생">재생</button><button type="button" id="menuAudioStop" class="menu-audio-stop" aria-label="전체 음성 정지">정지</button><span id="menuAudioMessage" class="sentence-sr-only" role="status"></span>';
+      bar.innerHTML='<div class="menu-audio-heading"><strong id="menuAudioTitle">전체 듣기</strong><button type="button" id="menuAudioClose" aria-label="반복듣기 닫기">닫기 ×</button></div><div class="menu-audio-copy"><span id="menuAudioStatus" class="menu-audio-status" aria-live="off"></span><p id="menuAudioCurrent" lang="en"></p></div><div class="menu-audio-controls"><label class="menu-audio-repeat"><input type="checkbox" id="menuAudioRepeat" checked>전체 반복</label><button type="button" id="menuAudioToggle" class="menu-audio-play" aria-label="메뉴 전체 영어 재생">재생</button><button type="button" id="menuAudioStop" class="menu-audio-stop" aria-label="전체 음성 정지">정지</button></div><span id="menuAudioMessage" class="sentence-sr-only" role="status"></span>';
+      bar.setAttribute('role','dialog');bar.setAttribute('aria-labelledby','menuAudioTitle');
+      bar.querySelector('#menuAudioClose').onclick=()=>closePanel();
       bar.querySelector('#menuAudioToggle').onclick=()=>active&&!paused?pause():play();
-      bar.querySelector('#menuAudioStop').onclick=()=>stop();
+      bar.querySelector('#menuAudioStop').onclick=()=>stop('',true);
       bar.querySelector('#menuAudioRepeat').onchange=event=>{repeatAll=Boolean(event.target.checked);render();};
     }
+    bar.hidden=!panelOpen;
     return bar;
+  }
+  function ensureLauncher(){
+    const main=document.querySelector('#main');
+    if(!main?.querySelector||main.querySelector('[data-menu-audio-open]')||document.body.classList.contains?.('lesson-mode'))return;
+    const host=main.querySelector('.home-heading')||main.querySelector('.title-row');
+    if(!host)return;
+    const button=document.createElement('button');button.type='button';button.className='focus-audio-launch secondary';
+    button.setAttribute('data-menu-audio-open','');button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls','menuAudioBar');button.textContent='듣기';
+    button.onclick=()=>openPanel();host.append(button);
+  }
+  function openPanel(){
+    if(document.body.classList.contains?.('lesson-mode'))return false;
+    const candidate=document.activeElement;
+    returnFocus=candidate?.isConnected&&candidate.getBoundingClientRect?.().width?candidate:null;
+    if(!returnFocus)for(const id of ['everydayToolsToggle','translationToolsToggle','wbFiltersToggle','lab-tools-toggle','homeSentenceOptions']){
+      const button=document.querySelector('#'+id);if(button?.isConnected&&button.getBoundingClientRect?.().width){returnFocus=button;break;}
+    }
+    refresh();panelOpen=true;
+    const bar=mount();if(!bar)return false;
+    bar.querySelector('#menuAudioClose')?.focus({preventScroll:true});return true;
+  }
+  function closePanel(restoreFocus=true){
+    panelOpen=false;const bar=document.querySelector('#menuAudioBar');if(bar)bar.hidden=true;
+    if(restoreFocus&&returnFocus?.isConnected&&returnFocus.getBoundingClientRect?.().width)returnFocus.focus({preventScroll:true});
+    returnFocus=null;
   }
   function render(){
     const bar=mount();if(!bar)return;
@@ -56,19 +85,21 @@
     const text=message||(!rows.length?'들을 영어가 없어요':active?(paused?'일시 정지':engine==='loading'?'음성 준비 중':`${kind} · 재생 중`):'재생을 눌러 시작');
     if(status.textContent!==count+' · '+text)status.textContent=count+' · '+text;
     status.title=text;
+    const current=bar.querySelector('#menuAudioCurrent');if(current)current.textContent=rows[index]?.english||'';
     toggle.textContent=active&&!paused?'일시 정지':paused?'이어 듣기':'재생';
     toggle.setAttribute('aria-label',active&&!paused?'메뉴 전체 영어 일시 정지':paused?'메뉴 전체 영어 이어 듣기':'메뉴 전체 영어 재생');
     toggle.disabled=!rows.length;bar.querySelector('#menuAudioStop').disabled=!active&&!paused;
     bar.querySelector('#menuAudioRepeat').checked=repeatAll;
     const notice=bar.querySelector('#menuAudioMessage');if(notice.textContent!==message)notice.textContent=message;
+    document.body.classList.toggle('menu-audio-playing',active&&!paused);
   }
   function resetPlayback(){
     ++run;clearNext();utterance=null;ownedQueue=null;
     inside(()=>{window.TranslationAudio?.stop();if('speechSynthesis'in window)speechSynthesis.cancel();});
     active=false;paused=false;engine='';restorePlayback();
   }
-  function stop(note=''){
-    resetPlayback();index=0;message=typeof note==='string'?note:'';render();
+  function stop(note='',keepPanel=false){
+    resetPlayback();if(!keepPanel)closePanel(false);index=0;message=typeof note==='string'?note:'';render();
   }
   function fail(text){resetPlayback();message=text;render();}
   function complete(){
@@ -112,10 +143,10 @@
   function refresh(){
     const selected=items(),nextSignature=fingerprint(selected);
     if(nextSignature!==signature){if(active||paused)resetPlayback();rows=selected;signature=nextSignature;index=0;message='';}
-    render();return rows.length;
+    ensureLauncher();render();return rows.length;
   }
   function update(nextPage){
-    if(page!==nextPage){resetPlayback();page=nextPage;signature='';index=0;message='';}
+    if(page!==nextPage){resetPlayback();closePanel(false);page=nextPage;signature='';index=0;message='';}
     attach();return refresh();
   }
   function onAudio(snapshot){
@@ -156,6 +187,7 @@
   }
   document.addEventListener('change',event=>{if(!ownCall&&(active||paused)&&['tr-repeat','tr-shuffle'].includes(event.target?.id))stop();},true);
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&active&&engine==='tts')pause();});
+  document.addEventListener('keydown',event=>{if(panelOpen&&event.key==='Escape'){event.preventDefault();closePanel();}});
   window.addEventListener('pagehide',()=>stop());
-  window.MenuAudio={update,refresh,stop,play,pause,items,getState:()=>({page,index,count:rows.length,active,paused,engine,repeatAll,message})};
+  window.MenuAudio={update,refresh,stop,play,pause,items,openPanel,closePanel,getState:()=>({page,index,count:rows.length,active,paused,engine,repeatAll,message,panelOpen})};
 })();
