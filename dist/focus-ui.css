@@ -161,3 +161,4 @@ main button:focus-visible,.sentence-browser .sentence-details>summary:focus-visi
 .sentence-browser.is-list .sentence-card{border:1px solid var(--content-outline);border-radius:10px;padding:18px 16px}
 .wb-workspace .wb-list-view .wb-item,.wg-lab.is-list .lab-card{border:1px solid var(--content-outline);border-radius:10px;box-sizing:border-box}
 .stats-grid>.card,.settings>.card,#main>.card.empty,.pron-page>.pron-intro,.pron-page>.pron-workspace,body.home-mode .today-card{border:1px solid var(--content-outline);border-radius:10px;box-sizing:border-box}
+.sentence-browser .sentence-panel-close,body.home-mode .today-top .text-btn{min-width:52px;min-height:44px;padding:8px 10px;line-height:1.4;white-space:nowrap;border:1px solid var(--control-border);border-radius:6px;box-sizing:border-box;background:transparent;color:var(--muted)}
