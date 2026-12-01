@@ -133,3 +133,31 @@ aside nav button.active{color:var(--orange-dark)}
 .settings>.card+.card{border-top:1px solid #ededed}
 #main>.card.empty .big{display:none}
 @media(max-width:360px){.sentence-browser.is-card .sentence-card-meta .pill{font-size:11px}}
+
+/* Quiet outlines make every reading control visible without restoring card frames. */
+:root{--control-border:#cecece;--control-selected:#b76b23}
+.sentence-browser .sentence-view-switch button,.wb-modes button,.wg-lab .lab-view-switch button{border:1px solid var(--control-border);border-radius:6px;box-sizing:border-box}
+.sentence-browser .sentence-view-switch button[aria-pressed=true],.wb-modes button[aria-pressed=true],.wg-lab .lab-view-switch button[aria-pressed=true]{border-color:var(--control-selected)}
+.sentence-browser .sentence-view-switch button[aria-pressed=true]::after,.wb-modes button[aria-pressed=true]::after,.wg-lab .lab-view-switch button[aria-pressed=true]::after{display:none}
+.sentence-toolbar-actions button,.sentence-toolbar-actions button:first-child,.wb-top-actions button,.wg-lab .lab-tools-toggle,.focus-audio-launch,body.home-mode #homeSentenceOptions,
+.sentence-browser .sentence-card-actions button,.sentence-browser .sentence-pagination button,.wb-workspace .wb-navigation button,.wg-lab .lab-card-nav button,
+.wb-workspace .wb-icon,.wb-workspace .wb-word-audio,.wb-workspace .wb-examples .wb-icon,
+.sentence-panel-heading button,.focus-tools-heading button,.menu-audio-heading button,.wg-lab .lab-tools-heading button,.menu-audio-controls button,.menu-audio-controls #menuAudioStop,
+.pron-modes button,.pron-actions button{border:1px solid var(--control-border);border-radius:6px;box-sizing:border-box;min-height:44px}
+.sentence-toolbar-actions button[aria-expanded=true],.wb-top-actions button[aria-expanded=true],.wg-lab .lab-tools-toggle[aria-expanded=true]{border-color:var(--control-selected);background:var(--orange-soft)}
+.sentence-browser .sentence-card-actions button.primary,.menu-audio-controls #menuAudioToggle{border-color:#d9822c}
+.sentence-browser .sentence-details>summary{min-height:44px;border:1px solid var(--control-border);border-radius:6px;padding:6px 9px;box-sizing:border-box}
+.wb-workspace .wb-example-tabs{flex:none}
+.wb-workspace .wb-example-tabs button{width:44px;height:44px;min-width:44px;min-height:44px;border:1px solid var(--control-border);border-radius:6px;box-sizing:border-box}
+.wb-workspace .wb-example-tabs button[aria-pressed=true]{border-color:var(--control-selected)}
+.wb-workspace .wb-example-heading h3{min-width:0}
+.sentence-browser .sentence-pagination button:disabled,.wb-workspace .wb-navigation button:disabled,.wg-lab .lab-card-nav button:disabled,.menu-audio-controls button:disabled{border-color:#e2e2e2}
+body.home-mode .quick-tile,body.home-mode .mini-review{border:1px solid var(--control-border);border-radius:6px;box-sizing:border-box}
+main button:focus-visible,.sentence-browser .sentence-details>summary:focus-visible{outline:2px solid var(--control-selected);outline-offset:3px}
+
+/* Reading cards and list items keep a single, light enclosing outline. */
+:root{--content-outline:#dedede}
+.sentence-browser .sentence-card,.wb-workspace .wb-flashcard,.wg-lab .lab-focus-card{border:1px solid var(--content-outline);border-radius:10px;box-sizing:border-box}
+.sentence-browser.is-list .sentence-card{border:1px solid var(--content-outline);border-radius:10px;padding:18px 16px}
+.wb-workspace .wb-list-view .wb-item,.wg-lab.is-list .lab-card{border:1px solid var(--content-outline);border-radius:10px;box-sizing:border-box}
+.stats-grid>.card,.settings>.card,#main>.card.empty,.pron-page>.pron-intro,.pron-page>.pron-workspace,body.home-mode .today-card{border:1px solid var(--content-outline);border-radius:10px;box-sizing:border-box}
