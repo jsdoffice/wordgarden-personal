@@ -7,3 +7,5 @@ Existing provenance, model/voices hashes and licenses remain in KOKORO-NOTICE.tx
 Content and references: ../everyday-data.json, ../everyday-sources.json.
 Cue and audio file hashes: ../everyday-audio.json.
 These are original practice sentences informed by official educational usage references, not quoted VOA/NPR news sentences or institution-certified examples.
+
+2026-12-01 addition: 500 original conversation excerpts from VOA Learning English, Let's Learn English Level 1 (lessons 1–52). Only whitespace and typographic quotes were normalized. Each excerpt links to its lesson in everyday-sources.json; Korean translations and notes are app-authored. VOA exclusively produced text is public domain under https://learningenglish.voanews.com/p/6021.html . No third-party images, music, agency copy or original VOA recordings are redistributed. Narration remains local am_michael synthetic speech; new files everyday-v2-01.m4a through everyday-v2-10.m4a. Total everyday sentences: 1500; all prior audio files preserved.

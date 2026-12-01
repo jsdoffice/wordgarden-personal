@@ -1,3 +1,5 @@
+2026-12-01 additions: 300 new headwords and 900 verbatim example sentences or usage fragments from Princeton WordNet 3.0. Source synset IDs, definition glosses and exact examples are retained per entry. Korean senses and translations are prepared by Jungboka. IPA is sourced separately from the installed Misaki American English lexicon under the existing Misaki Apache-2.0 notice. This is source attribution, not endorsement. Original WordNet notice and license follow.
+
 Wordbook part-of-speech index
 
 Derived from WordNet 3.0 lemma_index distributed with spaCy en_core_web_sm 3.8.0.
@@ -37,3 +39,5 @@ advertising or publicity pertaining to distribution of the software
 and/or database.  Title to copyright in this software, database and  
 any associated documentation shall at all times remain with  
 Princeton University and LICENSEE agrees to preserve same.
+
+Source citation: Princeton University. “About WordNet.” WordNet. Princeton University, 2010. https://wordnet.princeton.edu/ . Database version 3.0. See https://wordnet.princeton.edu/citing-wordnet .

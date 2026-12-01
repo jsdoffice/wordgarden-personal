@@ -29,6 +29,15 @@ window.Wordbook = (() => {
     const data=window.WORDBOOK_DATA?.[keyOf(word.word)]||{};
     return {ipa:word.ipaInput||data.ipa||word.ipa?.replace(/^\/|\/$/g,'')||'',pos:word.posInput?[word.posInput]:data.pos||[],meaning:word.id.startsWith('c')?word.meaning:data.meaning||word.meaning};
   }
+  function sourceMarkup(word) {
+    const data=window.WORDBOOK_DATA?.[keyOf(word.word)];
+    if(data?.sourceUsage!=='verbatim'||!data.sourceUrl)return '';
+    try {
+      const url=new URL(data.sourceUrl);
+      if(url.protocol!=='https:'||!['wordnet.princeton.edu','wordnetweb.princeton.edu'].includes(url.hostname)||url.username||url.password)return '';
+      return `<a class="wb-category" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer" aria-label="Princeton WordNet 원문 용례 출처">WordNet</a>`;
+    } catch { return ''; }
+  }
   function examples(word) {
     const all=[];
     // Preserve a user's own bilingual example, including one imported in an older backup.
@@ -67,13 +76,14 @@ window.Wordbook = (() => {
   }
   function exampleMarkup(word,cardMode) {
     const pairs=examples(word);
+    const label=window.WORDBOOK_DATA?.[keyOf(word.word)]?.sourceUsage==='verbatim'?'예문·용례':'문장으로 익히기';
     const content=pairs.length?`<ol class="wb-examples">${pairs.map(([en,ko],index)=>`<li id="wb-example-${esc(word.id)}-${index}"><div><p lang="en">${esc(en)}</p><p lang="ko">${esc(ko)}</p></div><button class="wb-icon" data-wb-listen-example="${esc(word.id)}" data-example-index="${index}" aria-label="${esc(word.word)} 예문 ${index+1} 듣기">${icon('audio')}</button></li>`).join('')}</ol>`:`<p class="wb-empty-examples">연결된 영한 예문이 아직 없어요.${word.id.startsWith('c')?' 단어를 추가할 때 예문과 한국어 번역을 함께 입력할 수 있어요.':''}</p>`;
-    return cardMode?`<div class="wb-example-section"><div class="wb-example-heading"><h3>문장으로 익히기 <span>${pairs.length}개</span></h3><div class="wb-example-tabs" role="group" aria-label="이 카드의 예문 선택">${pairs.map((pair,index)=>`<button type="button" data-wb-example-tab="${index}" aria-label="예문 ${index+1} / ${pairs.length}" aria-controls="wb-example-${esc(word.id)}-${index}" aria-pressed="${index===ui.exampleIndex}">${index+1}</button>`).join('')}</div></div>${content}</div>`:`<section class="wb-inline-examples" aria-label="${esc(word.word)} 영한 예문"><h3>영한 예문 <span>${pairs.length}개</span></h3>${content}</section>`;
+    return cardMode?`<div class="wb-example-section"><div class="wb-example-heading"><h3>${label} <span>${pairs.length}개</span></h3><div class="wb-example-tabs" role="group" aria-label="이 카드의 예문 선택">${pairs.map((pair,index)=>`<button type="button" data-wb-example-tab="${index}" aria-label="예문 ${index+1} / ${pairs.length}" aria-controls="wb-example-${esc(word.id)}-${index}" aria-pressed="${index===ui.exampleIndex}">${index+1}</button>`).join('')}</div></div>${content}</div>`:`<section class="wb-inline-examples" aria-label="${esc(word.word)} 영한 예문"><h3>${label==='예문·용례'?'영한 예문·용례':'영한 예문'} <span>${pairs.length}개</span></h3>${content}</section>`;
   }
   function wordMarkup(word,cardMode,grouped) {
     const data=metadata(word),peers=grouped.get(keyOf(word.word))||[word],star=peers.some(w=>state.progress[w.id]?.star);
     return `<article class="wb-item ${cardMode?'wb-flashcard':''} ${word.word.length>24?'wb-long-headword':''}" data-wordbook-id="${esc(word.id)}" aria-label="${esc(word.word)} 단어 카드">
-      <div class="wb-card-top"><span class="wb-category">${esc(word.category)}</span><div class="wb-tools"><button class="wb-icon ${star?'is-saved':''}" data-wb-star="${esc(word.id)}" aria-label="${esc(word.word)} ${star?'저장 해제':'저장'}" aria-pressed="${star}">${star?'★':'☆'}</button>${word.id.startsWith('c')?`<button class="wb-icon" data-wb-delete="${esc(word.id)}" aria-label="${esc(word.word)} 직접 추가한 단어 삭제">×</button>`:''}</div></div>
+      <div class="wb-card-top"><span class="wb-category">${esc(word.category)}</span>${sourceMarkup(word)}<div class="wb-tools"><button class="wb-icon ${star?'is-saved':''}" data-wb-star="${esc(word.id)}" aria-label="${esc(word.word)} ${star?'저장 해제':'저장'}" aria-pressed="${star}">${star?'★':'☆'}</button>${word.id.startsWith('c')?`<button class="wb-icon" data-wb-delete="${esc(word.id)}" aria-label="${esc(word.word)} 직접 추가한 단어 삭제">×</button>`:''}</div></div>
       <div class="wb-heading"><h2 ${cardMode?'tabindex="-1" id="wordbookCurrent"':''} lang="en">${esc(word.word)}</h2><button class="wb-icon wb-word-audio" data-wb-listen="${esc(word.id)}" aria-label="${esc(word.word)} 발음 듣기">${icon('audio')}</button></div>
       <p class="wb-ipa" aria-label="미국식 발음기호">${data.ipa?`<span lang="en">/${esc(data.ipa)}/</span>`:'발음기호 미등록'}<span class="wb-ipa-label">미국식</span></p>
       <div class="wb-definition"><div class="wb-pos" aria-label="품사">${data.pos.length?data.pos.map(pos=>`<span>${esc(pos)}</span>`).join(''):'<span class="wb-unclassified">품사 미분류</span>'}</div><p>${esc(data.meaning)}</p></div>

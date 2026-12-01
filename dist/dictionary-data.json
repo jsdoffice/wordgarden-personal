@@ -98998,5 +98998,5795 @@
     "kind": "word",
     "gloss": "ignore or neglect",
     "cefr": "B2"
+  },
+  {
+    "id": "d-receptive",
+    "word": "receptive",
+    "meaning": "잘 받아들이는, 수용적인, 흡수하는",
+    "sentence": "",
+    "translation": "잘 받아들이는, 수용적인, 흡수하는",
+    "category": "확장 단어",
+    "ipa": "/ɹəsˈɛptɪv/",
+    "kind": "word",
+    "gloss": "open to arguments, ideas, or change; ready or willing to receive favorably; able to absorb liquid (not repellent)",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01773420-s",
+        "eng-30-01985247-a",
+        "eng-30-00007208-s"
+      ]
+    }
+  },
+  {
+    "id": "d-plentiful",
+    "word": "plentiful",
+    "meaning": "풍부한, 많은",
+    "sentence": "",
+    "translation": "풍부한, 많은",
+    "category": "확장 단어",
+    "ipa": "/plˈɛntəfəl/",
+    "kind": "word",
+    "gloss": "affording an abundant supply; existing in great number or quantity; producing in abundance",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00014490-s",
+        "eng-30-00015854-s",
+        "eng-30-01080900-s"
+      ]
+    }
+  },
+  {
+    "id": "d-untidy",
+    "word": "untidy",
+    "meaning": "정돈되지 않은, 단정하지 못한",
+    "sentence": "",
+    "translation": "정돈되지 않은, 단정하지 못한",
+    "category": "확장 단어",
+    "ipa": "/ˌʌntˈaɪdi/",
+    "kind": "word",
+    "gloss": "not neat and tidy",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-02424254-a"
+      ]
+    }
+  },
+  {
+    "id": "d-torrential",
+    "word": "torrential",
+    "meaning": "억수같이 쏟아지는, 세차게 퍼붓는",
+    "sentence": "",
+    "translation": "억수같이 쏟아지는, 세차게 퍼붓는",
+    "category": "확장 단어",
+    "ipa": "/tɔɹˈɛntʃəl/",
+    "kind": "word",
+    "gloss": "pouring in abundance; resembling a torrent in force and abundance- Winthrop Sargeant",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00016532-s",
+        "eng-30-00601250-s"
+      ]
+    }
+  },
+  {
+    "id": "d-approachable",
+    "word": "approachable",
+    "meaning": "접근하기 쉬운, 말을 걸기 편한, 이해하기 쉬운",
+    "sentence": "",
+    "translation": "접근하기 쉬운, 말을 걸기 편한, 이해하기 쉬운",
+    "category": "확장 단어",
+    "ipa": "/əpɹˈoʊtʃəbəl/",
+    "kind": "word",
+    "gloss": "easily approached; easy to meet or converse or do business with; capable of being read with comprehension",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00019349-s",
+        "eng-30-00134060-a",
+        "eng-30-00533221-s"
+      ]
+    }
+  },
+  {
+    "id": "d-nimble",
+    "word": "nimble",
+    "meaning": "동작이나 사고가 민첩한",
+    "sentence": "",
+    "translation": "동작이나 사고가 민첩한",
+    "category": "확장 단어",
+    "ipa": "/nˈɪmbəl/",
+    "kind": "word",
+    "gloss": "moving quickly and lightly; mentally quick",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00032733-s",
+        "eng-30-01334833-s"
+      ]
+    }
+  },
+  {
+    "id": "d-dormant",
+    "word": "dormant",
+    "meaning": "활동을 멈춘, 잠재된, 휴면 중인",
+    "sentence": "",
+    "translation": "활동을 멈춘, 잠재된, 휴면 중인",
+    "category": "확장 단어",
+    "ipa": "/dˈɔɹmənt/",
+    "kind": "word",
+    "gloss": "inactive but capable of becoming active; (of e.g. volcanos) not erupting and not extinct; in a condition of biological rest or suspended animation",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00034032-s",
+        "eng-30-00040685-a",
+        "eng-30-00188155-s"
+      ]
+    }
+  },
+  {
+    "id": "d-sluggish",
+    "word": "sluggish",
+    "meaning": "느릿느릿한, 활기가 없는, 흐름이 느린",
+    "sentence": "",
+    "translation": "느릿느릿한, 활기가 없는, 흐름이 느린",
+    "category": "확장 단어",
+    "ipa": "/slˈʌɡɪʃ/",
+    "kind": "word",
+    "gloss": "slow and apathetic; (of business) not active or brisk; moving slowly",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00034322-s",
+        "eng-30-00036998-s",
+        "eng-30-00981703-s"
+      ]
+    }
+  },
+  {
+    "id": "d-incapable",
+    "word": "incapable",
+    "meaning": "능력이나 역량이 없는, 할 수 없는",
+    "sentence": "",
+    "translation": "능력이나 역량이 없는, 할 수 없는",
+    "category": "확장 단어",
+    "ipa": "/ɪnkˈeɪpəbəl/",
+    "kind": "word",
+    "gloss": "(followed by `of') lacking capacity or ability",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00307474-a"
+      ]
+    }
+  },
+  {
+    "id": "d-inept",
+    "word": "inept",
+    "meaning": "서투른, 부적절한, 무능한",
+    "sentence": "",
+    "translation": "서투른, 부적절한, 무능한",
+    "category": "확장 단어",
+    "ipa": "/ɪnˈɛpt/",
+    "kind": "word",
+    "gloss": "revealing lack of perceptiveness or judgment or finesse; generally incompetent and ineffectual; not elegant or graceful in expression",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00063953-s",
+        "eng-30-00511526-s",
+        "eng-30-01001180-s"
+      ]
+    }
+  },
+  {
+    "id": "d-preferential",
+    "word": "preferential",
+    "meaning": "우대하는, 특혜를 주는",
+    "sentence": "",
+    "translation": "우대하는, 특혜를 주는",
+    "category": "확장 단어",
+    "ipa": "/pɹˌɛfəɹˈɛntʃəl/",
+    "kind": "word",
+    "gloss": "manifesting partiality",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00065184-s"
+      ]
+    }
+  },
+  {
+    "id": "d-audacious",
+    "word": "audacious",
+    "meaning": "대담한, 겁 없는, 관습에 얽매이지 않는",
+    "sentence": "",
+    "translation": "대담한, 겁 없는, 관습에 얽매이지 않는",
+    "category": "확장 단어",
+    "ipa": "/ɔdˈeɪʃəs/",
+    "kind": "word",
+    "gloss": "disposed to venture or take risks; unrestrained by convention or propriety- Los Angeles Times- Bertrand Russell; invulnerable to fear or intimidation",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00066146-s",
+        "eng-30-00155144-s",
+        "eng-30-00250119-s"
+      ]
+    }
+  },
+  {
+    "id": "d-advisable",
+    "word": "advisable",
+    "meaning": "바람직한, 권할 만한",
+    "sentence": "",
+    "translation": "바람직한, 권할 만한",
+    "category": "확장 단어",
+    "ipa": "/ədvˈaɪzəbəl/",
+    "kind": "word",
+    "gloss": "worthy of being recommended or suggested; prudent or wise",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00067038-a"
+      ]
+    }
+  },
+  {
+    "id": "d-dismissive",
+    "word": "dismissive",
+    "meaning": "무시하는, 대수롭지 않게 여기는",
+    "sentence": "",
+    "translation": "무시하는, 대수롭지 않게 여기는",
+    "category": "확장 단어",
+    "ipa": "/dəsmˈɪsɪv/",
+    "kind": "word",
+    "gloss": "showing indifference or disregard",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01343411-s"
+      ]
+    }
+  },
+  {
+    "id": "d-apprehensive",
+    "word": "apprehensive",
+    "meaning": "불안해하는, 염려하는",
+    "sentence": "",
+    "translation": "불안해하는, 염려하는",
+    "category": "확장 단어",
+    "ipa": "/ˌæpɹəhˈɛnsɪv/",
+    "kind": "word",
+    "gloss": "in fear or dread of possible evil or harm; mentally upset over possible misfortune or danger etc",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00079069-s",
+        "eng-30-00822907-s"
+      ]
+    }
+  },
+  {
+    "id": "d-fearful",
+    "word": "fearful",
+    "meaning": "두려워하는, 두려움을 주는",
+    "sentence": "",
+    "translation": "두려워하는, 두려움을 주는",
+    "category": "확장 단어",
+    "ipa": "/fˈɪɹfəl/",
+    "kind": "word",
+    "gloss": "experiencing or showing fear; causing fear or dread or terror",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00079485-s",
+        "eng-30-00193799-s"
+      ]
+    }
+  },
+  {
+    "id": "d-frenzied",
+    "word": "frenzied",
+    "meaning": "몹시 흥분한, 광란의",
+    "sentence": "",
+    "translation": "몹시 흥분한, 광란의",
+    "category": "확장 단어",
+    "ipa": "/fɹˈɛnzid/",
+    "kind": "word",
+    "gloss": "excessively agitated; distraught with fear or other violent emotion; affected with or marked by frenzy or mania uncontrolled by reason- H.W.Carter",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00086341-s",
+        "eng-30-02391003-s"
+      ]
+    }
+  },
+  {
+    "id": "d-agreeable",
+    "word": "agreeable",
+    "meaning": "마음에 드는, 기분 좋은, 동의하는",
+    "sentence": "",
+    "translation": "마음에 드는, 기분 좋은, 동의하는",
+    "category": "확장 단어",
+    "ipa": "/əɡɹˈiəbəl/",
+    "kind": "word",
+    "gloss": "conforming to your own liking or feelings or nature- Disraeli; prepared to agree or consent",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00089051-a",
+        "eng-30-00553279-s"
+      ]
+    }
+  },
+  {
+    "id": "d-disagreeable",
+    "word": "disagreeable",
+    "meaning": "불쾌한, 마음에 들지 않는",
+    "sentence": "",
+    "translation": "불쾌한, 마음에 들지 않는",
+    "category": "확장 단어",
+    "ipa": "/dˌɪsəɡɹˈiəbəl/",
+    "kind": "word",
+    "gloss": "not to your liking; not agreeing with your tastes or expectations; unpleasant to interact with",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00089355-a",
+        "eng-30-00561359-s",
+        "eng-30-01137882-s"
+      ]
+    }
+  },
+  {
+    "id": "d-punctual",
+    "word": "punctual",
+    "meaning": "시간을 잘 지키는, 기한을 지키는",
+    "sentence": "",
+    "translation": "시간을 잘 지키는, 기한을 지키는",
+    "category": "확장 단어",
+    "ipa": "/pˈʌŋktʃəwəl/",
+    "kind": "word",
+    "gloss": "acting or arriving or performed exactly at the time appointed",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01900349-a"
+      ]
+    }
+  },
+  {
+    "id": "d-inanimate",
+    "word": "inanimate",
+    "meaning": "생명이 없는, 무생물의",
+    "sentence": "",
+    "translation": "생명이 없는, 무생물의",
+    "category": "확장 단어",
+    "ipa": "/ɪnˈænəmət/",
+    "kind": "word",
+    "gloss": "not endowed with life; belonging to the class of nouns denoting nonliving things",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00118238-a",
+        "eng-30-00120411-a"
+      ]
+    }
+  },
+  {
+    "id": "d-defunct",
+    "word": "defunct",
+    "meaning": "더 이상 존재하지 않는, 폐지되거나 활동을 멈춘",
+    "sentence": "",
+    "translation": "더 이상 존재하지 않는, 폐지되거나 활동을 멈춘",
+    "category": "확장 단어",
+    "ipa": "/dəfˈʌŋkt/",
+    "kind": "word",
+    "gloss": "having ceased to exist or live; no longer in force or use; inactive",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00097147-s",
+        "eng-30-00834048-s"
+      ]
+    }
+  },
+  {
+    "id": "d-lifeless",
+    "word": "lifeless",
+    "meaning": "생명체가 살 수 없는, 활기 없는, 생명 없는",
+    "sentence": "",
+    "translation": "생명체가 살 수 없는, 활기 없는, 생명 없는",
+    "category": "확장 단어",
+    "ipa": "/lˈaɪfləs/",
+    "kind": "word",
+    "gloss": "not having the capacity to support life; lacking animation or excitement or activity; destitute or having been emptied of life or living beings",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00100373-s",
+        "eng-30-00119533-s",
+        "eng-30-01087557-s"
+      ]
+    }
+  },
+  {
+    "id": "d-enigmatic",
+    "word": "enigmatic",
+    "meaning": "수수께끼 같은, 이해하기 어려운",
+    "sentence": "",
+    "translation": "수수께끼 같은, 이해하기 어려운",
+    "category": "확장 단어",
+    "ipa": "/ˌɛnɪɡmˈæɾɪk/",
+    "kind": "word",
+    "gloss": "resembling an oracle in obscurity of thought; not clear to the understanding",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00102930-s",
+        "eng-30-00534524-s"
+      ]
+    }
+  },
+  {
+    "id": "d-livid",
+    "word": "livid",
+    "meaning": "몹시 화가 난, 창백한, 멍이 들어 검푸른",
+    "sentence": "",
+    "translation": "몹시 화가 난, 창백한, 멍이 들어 검푸른",
+    "category": "확장 단어",
+    "ipa": "/lˈɪvəd/",
+    "kind": "word",
+    "gloss": "furiously angry; anemic looking from illness or emotion- Mary W. Shelley; discolored by coagulation of blood beneath the skin",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00115906-s",
+        "eng-30-00404568-s",
+        "eng-30-01318330-s"
+      ]
+    }
+  },
+  {
+    "id": "d-undue",
+    "word": "undue",
+    "meaning": "부당한, 과도한, 지나친",
+    "sentence": "",
+    "translation": "부당한, 과도한, 지나친",
+    "category": "확장 단어",
+    "ipa": "/ˌʌndˈu/",
+    "kind": "word",
+    "gloss": "not appropriate or proper (or even legal) in the circumstances",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00137943-a"
+      ]
+    }
+  },
+  {
+    "id": "d-impractical",
+    "word": "impractical",
+    "meaning": "비현실적인, 실용적이지 못한",
+    "sentence": "",
+    "translation": "비현실적인, 실용적이지 못한",
+    "category": "확장 단어",
+    "ipa": "/ɪmpɹˈæktəkəl/",
+    "kind": "word",
+    "gloss": "not practical; not workable or not given to practical matters",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01836350-a"
+      ]
+    }
+  },
+  {
+    "id": "d-inarticulate",
+    "word": "inarticulate",
+    "meaning": "말로 표현하지 못하는, 분명하게 말하지 못하는",
+    "sentence": "",
+    "translation": "말로 표현하지 못하는, 분명하게 말하지 못하는",
+    "category": "확장 단어",
+    "ipa": "/ˌɪnɑɹtˈɪkjələt/",
+    "kind": "word",
+    "gloss": "without or deprived of the use of speech or words",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00151105-a"
+      ]
+    }
+  },
+  {
+    "id": "d-emphatic",
+    "word": "emphatic",
+    "meaning": "강조하는, 단호한, 강한",
+    "sentence": "",
+    "translation": "강조하는, 단호한, 강한",
+    "category": "확장 단어",
+    "ipa": "/ɪmfˈæɾɪk/",
+    "kind": "word",
+    "gloss": "forceful and definite in expression or action; sudden and strong; spoken with emphasis",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00156575-s",
+        "eng-30-00842041-s",
+        "eng-30-02319765-s"
+      ]
+    }
+  },
+  {
+    "id": "d-forceful",
+    "word": "forceful",
+    "meaning": "강력한, 힘이 있는, 설득력 있는",
+    "sentence": "",
+    "translation": "강력한, 힘이 있는, 설득력 있는",
+    "category": "확장 단어",
+    "ipa": "/fˈɔɹsfəl/",
+    "kind": "word",
+    "gloss": "characterized by or full of force or strength (often but not necessarily physical)",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00841403-a"
+      ]
+    }
+  },
+  {
+    "id": "d-wary",
+    "word": "wary",
+    "meaning": "조심하는, 경계하는",
+    "sentence": "",
+    "translation": "조심하는, 경계하는",
+    "category": "확장 단어",
+    "ipa": "/wˈɛɹi/",
+    "kind": "word",
+    "gloss": "marked by keen caution and watchful prudence",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00162386-a"
+      ]
+    }
+  },
+  {
+    "id": "d-attentive",
+    "word": "attentive",
+    "meaning": "주의를 기울이는, 세심히 돌보는",
+    "sentence": "",
+    "translation": "주의를 기울이는, 세심히 돌보는",
+    "category": "확장 단어",
+    "ipa": "/ətˈɛntɪv/",
+    "kind": "word",
+    "gloss": "(often followed by `to') giving care or attention",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00163592-a"
+      ]
+    }
+  },
+  {
+    "id": "d-unhurried",
+    "word": "unhurried",
+    "meaning": "서두르지 않는, 느긋한",
+    "sentence": "",
+    "translation": "서두르지 않는, 느긋한",
+    "category": "확장 단어",
+    "ipa": "/ˌʌnhˈɜɹid/",
+    "kind": "word",
+    "gloss": "relaxed and leisurely; without hurry or haste",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01271700-a"
+      ]
+    }
+  },
+  {
+    "id": "d-irresistible",
+    "word": "irresistible",
+    "meaning": "저항할 수 없는, 거부하기 힘든",
+    "sentence": "",
+    "translation": "저항할 수 없는, 거부하기 힘든",
+    "category": "확장 단어",
+    "ipa": "/ˌɪɹɹəzˈɪstəbəl/",
+    "kind": "word",
+    "gloss": "overpoweringly attractive; impossible to resist; overpowering",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00168551-s",
+        "eng-30-01989175-a"
+      ]
+    }
+  },
+  {
+    "id": "d-homely",
+    "word": "homely",
+    "meaning": "소박한, 수수한, 꾸밈없는",
+    "sentence": "",
+    "translation": "소박한, 수수한, 꾸밈없는",
+    "category": "확장 단어",
+    "ipa": "/hˈoʊmli/",
+    "kind": "word",
+    "gloss": "without artificial refinement or elegance; plain and unpretentious",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00851588-s",
+        "eng-30-01793405-s"
+      ]
+    }
+  },
+  {
+    "id": "d-repulsive",
+    "word": "repulsive",
+    "meaning": "몹시 불쾌한, 혐오감을 주는",
+    "sentence": "",
+    "translation": "몹시 불쾌한, 혐오감을 주는",
+    "category": "확장 단어",
+    "ipa": "/ɹəpˈʌlsɪv/",
+    "kind": "word",
+    "gloss": "so extremely ugly as to be terrifying; offensive to the mind",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00221934-s",
+        "eng-30-01625063-s"
+      ]
+    }
+  },
+  {
+    "id": "d-appealing",
+    "word": "appealing",
+    "meaning": "매력적인, 호감을 주는",
+    "sentence": "",
+    "translation": "매력적인, 호감을 주는",
+    "category": "확장 단어",
+    "ipa": "/əpˈilɪŋ/",
+    "kind": "word",
+    "gloss": "able to attract interest or draw favorable attention- Vincent Starrett",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00170358-a"
+      ]
+    }
+  },
+  {
+    "id": "d-traceable",
+    "word": "traceable",
+    "meaning": "원인을 추적할 수 있는, 흔적을 따라갈 수 있는",
+    "sentence": "",
+    "translation": "원인을 추적할 수 있는, 흔적을 따라갈 수 있는",
+    "category": "확장 단어",
+    "ipa": "/tɹˈeɪsəbəl/",
+    "kind": "word",
+    "gloss": "(usually followed by `to') able to be traced to; capable of being traced or tracked",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00172308-s",
+        "eng-30-02453323-a"
+      ]
+    }
+  },
+  {
+    "id": "d-gracious",
+    "word": "gracious",
+    "meaning": "친절하고 품위 있는, 자애로운",
+    "sentence": "",
+    "translation": "친절하고 품위 있는, 자애로운",
+    "category": "확장 단어",
+    "ipa": "/ɡɹˈeɪʃəs/",
+    "kind": "word",
+    "gloss": "characterized by charm, good taste, and generosity of spirit",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01141743-a"
+      ]
+    }
+  },
+  {
+    "id": "d-unwelcome",
+    "word": "unwelcome",
+    "meaning": "반갑지 않은, 원하지 않는",
+    "sentence": "",
+    "translation": "반갑지 않은, 원하지 않는",
+    "category": "확장 단어",
+    "ipa": "/ˌʌnwˈɛlkəm/",
+    "kind": "word",
+    "gloss": "not welcome; not giving pleasure or received with pleasure",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-02540236-a"
+      ]
+    }
+  },
+  {
+    "id": "d-sinister",
+    "word": "sinister",
+    "meaning": "불길한, 사악한",
+    "sentence": "",
+    "translation": "불길한, 사악한",
+    "category": "확장 단어",
+    "ipa": "/sˈɪnəstəɹ/",
+    "kind": "word",
+    "gloss": "threatening or foreshadowing evil or tragic developments; stemming from evil characteristics or forces; wicked or dishonorable-Thomas Hardy",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00194357-s",
+        "eng-30-01131935-s"
+      ]
+    }
+  },
+  {
+    "id": "d-creepy",
+    "word": "creepy",
+    "meaning": "오싹한, 소름 끼치는, 불쾌한",
+    "sentence": "",
+    "translation": "오싹한, 소름 끼치는, 불쾌한",
+    "category": "확장 단어",
+    "ipa": "/kɹˈipi/",
+    "kind": "word",
+    "gloss": "causing a sensation as of things crawling on your skin; annoying and unpleasant",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00195191-s",
+        "eng-30-01625760-s"
+      ]
+    }
+  },
+  {
+    "id": "d-formidable",
+    "word": "formidable",
+    "meaning": "만만찮은, 강력한, 두려움을 주는",
+    "sentence": "",
+    "translation": "만만찮은, 강력한, 두려움을 주는",
+    "category": "확장 단어",
+    "ipa": "/fˈɔɹmədəbəl/",
+    "kind": "word",
+    "gloss": "inspiring fear- G.H.Johnston; extremely impressive in strength or excellence",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00195383-s",
+        "eng-30-01284836-s"
+      ]
+    }
+  },
+  {
+    "id": "d-reckless",
+    "word": "reckless",
+    "meaning": "무모한, 앞뒤를 가리지 않는",
+    "sentence": "",
+    "translation": "무모한, 앞뒤를 가리지 않는",
+    "category": "확장 단어",
+    "ipa": "/ɹˈɛkləs/",
+    "kind": "word",
+    "gloss": "marked by defiant disregard for danger or consequences-Macaulay; characterized by careless unconcern- Edith Wharton",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00250739-s",
+        "eng-30-00312757-s"
+      ]
+    }
+  },
+  {
+    "id": "d-gutsy",
+    "word": "gutsy",
+    "meaning": "배짱 있는, 대담하고 강렬한",
+    "sentence": "",
+    "translation": "배짱 있는, 대담하고 강렬한",
+    "category": "확장 단어",
+    "ipa": "/ɡˈʌtsi/",
+    "kind": "word",
+    "gloss": "marked by courage and determination in the face of difficulties or danger; robust and uninhibited-Judith Crist",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00266634-a"
+      ]
+    }
+  },
+  {
+    "id": "d-gloomy",
+    "word": "gloomy",
+    "meaning": "어둑한, 우울한, 비관적인",
+    "sentence": "",
+    "translation": "어둑한, 우울한, 비관적인",
+    "category": "확장 단어",
+    "ipa": "/ɡlˈumi/",
+    "kind": "word",
+    "gloss": "depressingly dark; filled with melancholy and despondency",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00275764-s",
+        "eng-30-00703615-s"
+      ]
+    }
+  },
+  {
+    "id": "d-murky",
+    "word": "murky",
+    "meaning": "어둑한, 탁한",
+    "sentence": "",
+    "translation": "어둑한, 탁한",
+    "category": "확장 단어",
+    "ipa": "/mˈɜɹki/",
+    "kind": "word",
+    "gloss": "dark or gloomy; (of liquids) clouded as with sediment",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00276689-s",
+        "eng-30-00433529-s"
+      ]
+    }
+  },
+  {
+    "id": "d-gruff",
+    "word": "gruff",
+    "meaning": "목소리가 거칠고 낮은, 퉁명스러운",
+    "sentence": "",
+    "translation": "목소리가 거칠고 낮은, 퉁명스러운",
+    "category": "확장 단어",
+    "ipa": "/ɡɹˈʌf/",
+    "kind": "word",
+    "gloss": "deep and harsh sounding as if from shouting or illness or emotion- Virgil Thomson; brusque and surly and forbidding",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00299690-s",
+        "eng-30-01137000-s"
+      ]
+    }
+  },
+  {
+    "id": "d-placid",
+    "word": "placid",
+    "meaning": "잔잔한, 차분한, 쉽게 흥분하지 않는",
+    "sentence": "",
+    "translation": "잔잔한, 차분한, 쉽게 흥분하지 않는",
+    "category": "확장 단어",
+    "ipa": "/plˈæsəd/",
+    "kind": "word",
+    "gloss": "(of a body of water) free from disturbance by heavy waves; not easily irritated",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00302951-s",
+        "eng-30-01134486-s"
+      ]
+    }
+  },
+  {
+    "id": "d-tranquil",
+    "word": "tranquil",
+    "meaning": "잔잔한, 평온한, 침착한",
+    "sentence": "",
+    "translation": "잔잔한, 평온한, 침착한",
+    "category": "확장 단어",
+    "ipa": "/tɹˈæŋkwəl/",
+    "kind": "word",
+    "gloss": "(of a body of water) free from disturbance by heavy waves; not agitated; without losing self-possession",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00302951-s",
+        "eng-30-00529657-s"
+      ]
+    }
+  },
+  {
+    "id": "d-boisterous",
+    "word": "boisterous",
+    "meaning": "시끌벅적한, 거친, 활기 넘치는",
+    "sentence": "",
+    "translation": "시끌벅적한, 거친, 활기 넘치는",
+    "category": "확장 단어",
+    "ipa": "/bˈɔɪstəɹəs/",
+    "kind": "word",
+    "gloss": "violently agitated and turbulent- Ezra Pound; noisy and lacking in restraint or discipline; full of rough and exuberant animal spirits",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00304949-s",
+        "eng-30-01666489-s",
+        "eng-30-02279360-s"
+      ]
+    }
+  },
+  {
+    "id": "d-resourceful",
+    "word": "resourceful",
+    "meaning": "기지가 풍부한, 상황에 잘 대처하는",
+    "sentence": "",
+    "translation": "기지가 풍부한, 상황에 잘 대처하는",
+    "category": "확장 단어",
+    "ipa": "/ɹəsˈɔɹsfəl/",
+    "kind": "word",
+    "gloss": "having inner resources; adroit or imaginative",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00307182-s"
+      ]
+    }
+  },
+  {
+    "id": "d-sloppy",
+    "word": "sloppy",
+    "meaning": "부주의한, 엉성한, 지저분한",
+    "sentence": "",
+    "translation": "부주의한, 엉성한, 지저분한",
+    "category": "확장 단어",
+    "ipa": "/slˈɑpi/",
+    "kind": "word",
+    "gloss": "marked by great carelessness; lacking neatness or order",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00312519-s",
+        "eng-30-02426420-s"
+      ]
+    }
+  },
+  {
+    "id": "d-offhand",
+    "word": "offhand",
+    "meaning": "무심한, 격식을 차리지 않는, 즉흥적인",
+    "sentence": "",
+    "translation": "무심한, 격식을 차리지 않는, 즉흥적인",
+    "category": "확장 단어",
+    "ipa": "/ˌɔfhˈænd/",
+    "kind": "word",
+    "gloss": "casually thoughtless or inconsiderate; with little or no preparation or forethought",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00313217-s",
+        "eng-30-01845451-s"
+      ]
+    }
+  },
+  {
+    "id": "d-impulsive",
+    "word": "impulsive",
+    "meaning": "충동적인, 즉흥적인",
+    "sentence": "",
+    "translation": "충동적인, 즉흥적인",
+    "category": "확장 단어",
+    "ipa": "/ɪmpˈʌlsɪv/",
+    "kind": "word",
+    "gloss": "characterized by undue haste and lack of thought or deliberation; (`brainish' is archaic); without forethought; proceeding from natural feeling or impulse without external stimulus",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00326608-s",
+        "eng-30-01843205-s",
+        "eng-30-02282651-s"
+      ]
+    }
+  },
+  {
+    "id": "d-porous",
+    "word": "porous",
+    "meaning": "액체나 공기가 통하는, 구멍이 많은, 드나들기 쉬운",
+    "sentence": "",
+    "translation": "액체나 공기가 통하는, 구멍이 많은, 드나들기 쉬운",
+    "category": "확장 단어",
+    "ipa": "/pˈɔɹəs/",
+    "kind": "word",
+    "gloss": "allowing passage in and out; able to absorb fluids",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01397998-s",
+        "eng-30-01772305-s"
+      ]
+    }
+  },
+  {
+    "id": "d-indefinite",
+    "word": "indefinite",
+    "meaning": "정해지지 않은, 불분명한",
+    "sentence": "",
+    "translation": "정해지지 않은, 불분명한",
+    "category": "확장 단어",
+    "ipa": "/ɪndˈɛfənət/",
+    "kind": "word",
+    "gloss": "not decided or not known; vague or not clearly defined or stated",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00336564-s",
+        "eng-30-00701479-a"
+      ]
+    }
+  },
+  {
+    "id": "d-doubtful",
+    "word": "doubtful",
+    "meaning": "의심스러운, 확실하지 않은",
+    "sentence": "",
+    "translation": "의심스러운, 확실하지 않은",
+    "category": "확장 단어",
+    "ipa": "/dˈaʊtfəl/",
+    "kind": "word",
+    "gloss": "fraught with uncertainty or doubt; open to doubt or suspicion- Karen Horney",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00338013-s",
+        "eng-30-01916979-s"
+      ]
+    }
+  },
+  {
+    "id": "d-dubious",
+    "word": "dubious",
+    "meaning": "의심하는, 믿기 어려운, 수상한",
+    "sentence": "",
+    "translation": "의심하는, 믿기 어려운, 수상한",
+    "category": "확장 단어",
+    "ipa": "/dˈubiəs/",
+    "kind": "word",
+    "gloss": "fraught with uncertainty or doubt; not convinced; open to doubt or suspicion- Karen Horney",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00338013-s",
+        "eng-30-00338669-s",
+        "eng-30-01916979-s"
+      ]
+    }
+  },
+  {
+    "id": "d-changeable",
+    "word": "changeable",
+    "meaning": "변하기 쉬운, 변덕스러운",
+    "sentence": "",
+    "translation": "변하기 쉬운, 변덕스러운",
+    "category": "확장 단어",
+    "ipa": "/tʃˈeɪndʒəbəl/",
+    "kind": "word",
+    "gloss": "such that alteration is possible; having a marked tendency to change; subject to change",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00344125-a",
+        "eng-30-02504558-s"
+      ]
+    }
+  },
+  {
+    "id": "d-erratic",
+    "word": "erratic",
+    "meaning": "불규칙한, 예측하기 어려운, 일정한 경로가 없는",
+    "sentence": "",
+    "translation": "불규칙한, 예측하기 어려운, 일정한 경로가 없는",
+    "category": "확장 단어",
+    "ipa": "/əɹˈæɾɪk/",
+    "kind": "word",
+    "gloss": "liable to sudden unpredictable change; likely to perform unpredictably- Osbert Lancaster; having no fixed course",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00345189-s",
+        "eng-30-00725227-s",
+        "eng-30-02127509-s"
+      ]
+    }
+  },
+  {
+    "id": "d-buoyant",
+    "word": "buoyant",
+    "meaning": "활기찬, 잘 뜨는",
+    "sentence": "",
+    "translation": "활기찬, 잘 뜨는",
+    "category": "확장 단어",
+    "ipa": "/bˈɔɪənt/",
+    "kind": "word",
+    "gloss": "characterized by liveliness and lightheartedness; tending to float on a liquid or rise in air or gas",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00363621-s",
+        "eng-30-01187072-s"
+      ]
+    }
+  },
+  {
+    "id": "d-somber",
+    "word": "somber",
+    "meaning": "침울한, 어두운 색의",
+    "sentence": "",
+    "translation": "침울한, 어두운 색의",
+    "category": "확장 단어",
+    "ipa": "/sˈɑmbəɹ/",
+    "kind": "word",
+    "gloss": "grave or even gloomy in character; lacking brightness or color; dull",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00365261-s",
+        "eng-30-00405179-s"
+      ]
+    }
+  },
+  {
+    "id": "d-immaculate",
+    "word": "immaculate",
+    "meaning": "티 없이 깨끗한, 흠잡을 데 없는",
+    "sentence": "",
+    "translation": "티 없이 깨끗한, 흠잡을 데 없는",
+    "category": "확장 단어",
+    "ipa": "/ɪmˈækjələt/",
+    "kind": "word",
+    "gloss": "completely neat and clean; without fault or error",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00418364-s",
+        "eng-30-01750847-s"
+      ]
+    }
+  },
+  {
+    "id": "d-filthy",
+    "word": "filthy",
+    "meaning": "몹시 더러운, 상스러운, 비열한",
+    "sentence": "",
+    "translation": "몹시 더러운, 상스러운, 비열한",
+    "category": "확장 단어",
+    "ipa": "/fˈɪlθi/",
+    "kind": "word",
+    "gloss": "disgustingly dirty; filled or smeared with offensive matter; characterized by obscenity; vile; despicable",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00421590-s",
+        "eng-30-00425313-s",
+        "eng-30-01587474-s"
+      ]
+    }
+  },
+  {
+    "id": "d-lucid",
+    "word": "lucid",
+    "meaning": "명료한, 맑고 투명한, 생각이 또렷한",
+    "sentence": "",
+    "translation": "명료한, 맑고 투명한, 생각이 또렷한",
+    "category": "확장 단어",
+    "ipa": "/lˈusəd/",
+    "kind": "word",
+    "gloss": "(of language) transparently clear; easily understandable- Robert Burton; capable of thinking and expressing yourself in a clear and consistent manner; transmitting light; able to be seen through with clarity",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00429355-s",
+        "eng-30-01925708-s",
+        "eng-30-00431774-s"
+      ]
+    }
+  },
+  {
+    "id": "d-transparent",
+    "word": "transparent",
+    "meaning": "투명한, 속이 빤히 보이는, 이해하기 쉬운",
+    "sentence": "",
+    "translation": "투명한, 속이 빤히 보이는, 이해하기 쉬운",
+    "category": "확장 단어",
+    "ipa": "/tɹænspˈɛɹənt/",
+    "kind": "word",
+    "gloss": "transmitting light; able to be seen through with clarity; easily understood or seen through (because of a lack of subtlety)",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00431774-s",
+        "eng-30-01619689-s"
+      ]
+    }
+  },
+  {
+    "id": "d-mindful",
+    "word": "mindful",
+    "meaning": "유념하는, 주의를 기울이는",
+    "sentence": "",
+    "translation": "유념하는, 주의를 기울이는",
+    "category": "확장 단어",
+    "ipa": "/mˈaɪndfəl/",
+    "kind": "word",
+    "gloss": "bearing in mind; attentive to",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01977155-a"
+      ]
+    }
+  },
+  {
+    "id": "d-anecdotal",
+    "word": "anecdotal",
+    "meaning": "일화의, 일화에 근거한",
+    "sentence": "",
+    "translation": "일화의, 일화에 근거한",
+    "category": "확장 단어",
+    "ipa": "/ˌænəkdˈoʊɾəl/",
+    "kind": "word",
+    "gloss": "characterized by or given to telling anecdotes; having the character of an anecdote",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00495916-s",
+        "eng-30-03044331-a"
+      ]
+    }
+  },
+  {
+    "id": "d-prudent",
+    "word": "prudent",
+    "meaning": "신중한, 분별 있는",
+    "sentence": "",
+    "translation": "신중한, 분별 있는",
+    "category": "확장 단어",
+    "ipa": "/pɹˈudənt/",
+    "kind": "word",
+    "gloss": "careful and sensible; marked by sound judgment",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01898129-a"
+      ]
+    }
+  },
+  {
+    "id": "d-incomparable",
+    "word": "incomparable",
+    "meaning": "비할 데 없는, 서로 비교할 수 없는",
+    "sentence": "",
+    "translation": "비할 데 없는, 서로 비교할 수 없는",
+    "category": "확장 단어",
+    "ipa": "/ˌɪnkˈɑmpəɹəbəl/",
+    "kind": "word",
+    "gloss": "such that comparison is impossible; unsuitable for comparison or lacking features that can be compared",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00504592-a"
+      ]
+    }
+  },
+  {
+    "id": "d-inefficient",
+    "word": "inefficient",
+    "meaning": "비효율적인, 효과적으로 일하지 못하는",
+    "sentence": "",
+    "translation": "비효율적인, 효과적으로 일하지 못하는",
+    "category": "확장 단어",
+    "ipa": "/ˌɪnəfˈɪʃənt/",
+    "kind": "word",
+    "gloss": "lacking the ability or skill to perform effectively; inadequate; not producing desired results; wasteful",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00511739-s",
+        "eng-30-00840902-a"
+      ]
+    }
+  },
+  {
+    "id": "d-rudimentary",
+    "word": "rudimentary",
+    "meaning": "기초적인, 초기 단계의, 충분히 발달하지 않은",
+    "sentence": "",
+    "translation": "기초적인, 초기 단계의, 충분히 발달하지 않은",
+    "category": "확장 단어",
+    "ipa": "/ɹˌudəmˈɛntəɹi/",
+    "kind": "word",
+    "gloss": "being in the earliest stages of development; not fully developed in mature animals; being or involving basic facts or principles",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00524965-s",
+        "eng-30-00742714-s",
+        "eng-30-01856419-s"
+      ]
+    }
+  },
+  {
+    "id": "d-poised",
+    "word": "poised",
+    "meaning": "침착하고 자신 있는, 균형을 잡고 준비된",
+    "sentence": "",
+    "translation": "침착하고 자신 있는, 균형을 잡고 준비된",
+    "category": "확장 단어",
+    "ipa": "/pˈɔɪzd/",
+    "kind": "word",
+    "gloss": "in full control of your faculties; marked by balance or equilibrium and readiness for action",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00530354-s",
+        "eng-30-00894272-s"
+      ]
+    }
+  },
+  {
+    "id": "d-impenetrable",
+    "word": "impenetrable",
+    "meaning": "뚫고 들어갈 수 없는, 이해하기 어려운",
+    "sentence": "",
+    "translation": "뚫고 들어갈 수 없는, 이해하기 어려운",
+    "category": "확장 단어",
+    "ipa": "/ɪmpˈɛnətɹəbəl/",
+    "kind": "word",
+    "gloss": "impossible to understand; not admitting of penetration or passage into or through",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00534918-s",
+        "eng-30-01771632-a"
+      ]
+    }
+  },
+  {
+    "id": "d-indifferent",
+    "word": "indifferent",
+    "meaning": "무관심한, 개의치 않는",
+    "sentence": "",
+    "translation": "무관심한, 개의치 않는",
+    "category": "확장 단어",
+    "ipa": "/ɪndˈɪfəɹənt/",
+    "kind": "word",
+    "gloss": "showing no care or concern in attitude or action; marked by a lack of interest",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00546452-s",
+        "eng-30-01342949-s"
+      ]
+    }
+  },
+  {
+    "id": "d-cryptic",
+    "word": "cryptic",
+    "meaning": "수수께끼 같은, 뜻을 알기 어려운",
+    "sentence": "",
+    "translation": "수수께끼 같은, 뜻을 알기 어려운",
+    "category": "확장 단어",
+    "ipa": "/kɹˈɪptɪk/",
+    "kind": "word",
+    "gloss": "having a puzzling terseness; having a secret or hidden meaning- John Gunther; of an obscure nature- Rachel Carson",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00547930-s",
+        "eng-30-00899738-s",
+        "eng-30-00939444-s"
+      ]
+    }
+  },
+  {
+    "id": "d-inconclusive",
+    "word": "inconclusive",
+    "meaning": "결론이 나지 않은, 결정적이지 않은",
+    "sentence": "",
+    "translation": "결론이 나지 않은, 결정적이지 않은",
+    "category": "확장 단어",
+    "ipa": "/ˌɪnkənklˈusɪv/",
+    "kind": "word",
+    "gloss": "not conclusive; not putting an end to doubt or question",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00550777-a"
+      ]
+    }
+  },
+  {
+    "id": "d-ironic",
+    "word": "ironic",
+    "meaning": "반어적인, 예상과 어긋나 아이러니한",
+    "sentence": "",
+    "translation": "반어적인, 예상과 어긋나 아이러니한",
+    "category": "확장 단어",
+    "ipa": "/aɪɹˈɑnɪk/",
+    "kind": "word",
+    "gloss": "characterized by often poignant difference or incongruity between what is expected and what actually is; humorously sarcastic or mocking",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00563288-s",
+        "eng-30-01266092-s"
+      ]
+    }
+  },
+  {
+    "id": "d-uneven",
+    "word": "uneven",
+    "meaning": "고르지 않은, 불규칙한",
+    "sentence": "",
+    "translation": "고르지 않은, 불규칙한",
+    "category": "확장 단어",
+    "ipa": "/ˌʌnˈivən/",
+    "kind": "word",
+    "gloss": "not even or uniform as e.g. in shape or texture; variable and recurring at irregular intervals",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00911327-a",
+        "eng-30-02305651-s"
+      ]
+    }
+  },
+  {
+    "id": "d-conspicuous",
+    "word": "conspicuous",
+    "meaning": "눈에 잘 띄는, 두드러지는",
+    "sentence": "",
+    "translation": "눈에 잘 띄는, 두드러지는",
+    "category": "확장 단어",
+    "ipa": "/kənspˈɪkjuəs/",
+    "kind": "word",
+    "gloss": "obvious to the eye or mind",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00579084-a"
+      ]
+    }
+  },
+  {
+    "id": "d-invisible",
+    "word": "invisible",
+    "meaning": "보이지 않는, 눈에 띄지 않는",
+    "sentence": "",
+    "translation": "보이지 않는, 눈에 띄지 않는",
+    "category": "확장 단어",
+    "ipa": "/ɪnvˈɪzəbəl/",
+    "kind": "word",
+    "gloss": "impossible or nearly impossible to see; imperceptible by the eye",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-02517265-a"
+      ]
+    }
+  },
+  {
+    "id": "d-discernible",
+    "word": "discernible",
+    "meaning": "알아볼 수 있는, 식별할 수 있는",
+    "sentence": "",
+    "translation": "알아볼 수 있는, 식별할 수 있는",
+    "category": "확장 단어",
+    "ipa": "/dəsˈɜɹnəbəl/",
+    "kind": "word",
+    "gloss": "perceptible by the senses or intellect",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00581812-a"
+      ]
+    }
+  },
+  {
+    "id": "d-distinguishable",
+    "word": "distinguishable",
+    "meaning": "구별할 수 있는, 식별 가능한",
+    "sentence": "",
+    "translation": "구별할 수 있는, 식별 가능한",
+    "category": "확장 단어",
+    "ipa": "/dəstˈɪŋɡwɪʃəbəl/",
+    "kind": "word",
+    "gloss": "capable of being perceived as different or distinct",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00582314-a"
+      ]
+    }
+  },
+  {
+    "id": "d-indistinguishable",
+    "word": "indistinguishable",
+    "meaning": "구별할 수 없는, 아주 똑같은",
+    "sentence": "",
+    "translation": "구별할 수 없는, 아주 똑같은",
+    "category": "확장 단어",
+    "ipa": "/ˌɪndəstˈɪnɡwəʃəbəl/",
+    "kind": "word",
+    "gloss": "not capable of being distinguished or differentiated; exactly alike; incapable of being perceived as different",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00582876-a",
+        "eng-30-02064127-s"
+      ]
+    }
+  },
+  {
+    "id": "d-restless",
+    "word": "restless",
+    "meaning": "끊임없이 움직이는, 편히 쉬지 못하는",
+    "sentence": "",
+    "translation": "끊임없이 움직이는, 편히 쉬지 못하는",
+    "category": "확장 단어",
+    "ipa": "/ɹˈɛstləs/",
+    "kind": "word",
+    "gloss": "ceaselessly in motion; lacking or not affording physical or mental rest",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01563578-s",
+        "eng-30-01922562-a"
+      ]
+    }
+  },
+  {
+    "id": "d-argumentative",
+    "word": "argumentative",
+    "meaning": "논쟁을 좋아하는, 논증하는",
+    "sentence": "",
+    "translation": "논쟁을 좋아하는, 논증하는",
+    "category": "확장 단어",
+    "ipa": "/ˌɑɹɡjəmˈɛntəɾɪv/",
+    "kind": "word",
+    "gloss": "given to or characterized by argument",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00603367-a"
+      ]
+    }
+  },
+  {
+    "id": "d-unconventional",
+    "word": "unconventional",
+    "meaning": "관습에 얽매이지 않는, 색다른",
+    "sentence": "",
+    "translation": "관습에 얽매이지 않는, 색다른",
+    "category": "확장 단어",
+    "ipa": "/ˌʌnkənvˈɛntʃənəl/",
+    "kind": "word",
+    "gloss": "not conforming to accepted rules or standards; not conventional or conformist; not conforming to legality, moral law, or social convention",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00606602-a",
+        "eng-30-00608421-a",
+        "eng-30-01961410-s"
+      ]
+    }
+  },
+  {
+    "id": "d-hefty",
+    "word": "hefty",
+    "meaning": "많은, 크고 무거운, 건장한",
+    "sentence": "",
+    "translation": "많은, 크고 무거운, 건장한",
+    "category": "확장 단어",
+    "ipa": "/hˈɛfti/",
+    "kind": "word",
+    "gloss": "large in amount or extent or degree; of considerable weight and size; (of a person) possessing physical strength and weight; rugged and powerful",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00624576-s",
+        "eng-30-01185775-s",
+        "eng-30-02321809-s"
+      ]
+    }
+  },
+  {
+    "id": "d-immaterial",
+    "word": "immaterial",
+    "meaning": "중요하지 않은, 관련이 없는",
+    "sentence": "",
+    "translation": "중요하지 않은, 관련이 없는",
+    "category": "확장 단어",
+    "ipa": "/ˌɪmətˈɪɹiəl/",
+    "kind": "word",
+    "gloss": "(often followed by `to') lacking importance; not mattering one way or the other; of no importance or relevance especially to a law case; not pertinent to the matter under consideration",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01280576-s",
+        "eng-30-01488066-a",
+        "eng-30-01976532-s"
+      ]
+    }
+  },
+  {
+    "id": "d-abrupt",
+    "word": "abrupt",
+    "meaning": "갑작스러운, 퉁명스러운",
+    "sentence": "",
+    "translation": "갑작스러운, 퉁명스러운",
+    "category": "확장 단어",
+    "ipa": "/əbɹˈʌpt/",
+    "kind": "word",
+    "gloss": "surprisingly and unceremoniously brusque in manner; exceedingly sudden and unexpected",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00640520-s",
+        "eng-30-01143585-s"
+      ]
+    }
+  },
+  {
+    "id": "d-fanciful",
+    "word": "fanciful",
+    "meaning": "상상력이 풍부한, 기발한, 공상적인",
+    "sentence": "",
+    "translation": "상상력이 풍부한, 기발한, 공상적인",
+    "category": "확장 단어",
+    "ipa": "/fˈænsəfəl/",
+    "kind": "word",
+    "gloss": "indulging in or influenced by fancy; having a curiously intricate quality; not based on fact; unreal- F.D.Roosevelt",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00643598-s",
+        "eng-30-01796304-s",
+        "eng-30-01936528-s"
+      ]
+    }
+  },
+  {
+    "id": "d-nocturnal",
+    "word": "nocturnal",
+    "meaning": "야행성의, 밤에 일어나는",
+    "sentence": "",
+    "translation": "야행성의, 밤에 일어나는",
+    "category": "확장 단어",
+    "ipa": "/nɑktˈɜɹnəl/",
+    "kind": "word",
+    "gloss": "belonging to or active during the night; of or relating to or occurring in the night",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00678923-a",
+        "eng-30-02931826-a"
+      ]
+    }
+  },
+  {
+    "id": "d-perceptive",
+    "word": "perceptive",
+    "meaning": "지각이 예민한, 통찰력 있는",
+    "sentence": "",
+    "translation": "지각이 예민한, 통찰력 있는",
+    "category": "확장 단어",
+    "ipa": "/pəɹsˈɛptɪv/",
+    "kind": "word",
+    "gloss": "having the ability to perceive or understand; keen in discernment; of or relating to perception",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01744111-a",
+        "eng-30-02868326-a"
+      ]
+    }
+  },
+  {
+    "id": "d-resolute",
+    "word": "resolute",
+    "meaning": "단호한, 결의가 굳은",
+    "sentence": "",
+    "translation": "단호한, 결의가 굳은",
+    "category": "확장 단어",
+    "ipa": "/ɹˈɛzəlˌut/",
+    "kind": "word",
+    "gloss": "firm in purpose or belief; characterized by firmness and determination",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01989669-a"
+      ]
+    }
+  },
+  {
+    "id": "d-amenable",
+    "word": "amenable",
+    "meaning": "기꺼이 따르는, 책임을 지는, 영향을 받는",
+    "sentence": "",
+    "translation": "기꺼이 따르는, 책임을 지는, 영향을 받는",
+    "category": "확장 단어",
+    "ipa": "/əmˈinəbəl/",
+    "kind": "word",
+    "gloss": "disposed or willing to comply; liable to answer to a higher authority; open to being acted upon in a certain way",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00696828-s",
+        "eng-30-01997415-s",
+        "eng-30-02361325-s"
+      ]
+    }
+  },
+  {
+    "id": "d-lonesome",
+    "word": "lonesome",
+    "meaning": "외로운, 홀로 있는",
+    "sentence": "",
+    "translation": "외로운, 홀로 있는",
+    "category": "확장 단어",
+    "ipa": "/lˈoʊnsəm/",
+    "kind": "word",
+    "gloss": "marked by dejection from being alone; being the only one; single and isolated from others",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00704360-s",
+        "eng-30-02214736-s"
+      ]
+    }
+  },
+  {
+    "id": "d-rugged",
+    "word": "rugged",
+    "meaning": "튼튼한, 힘든, 울퉁불퉁한",
+    "sentence": "",
+    "translation": "튼튼한, 힘든, 울퉁불퉁한",
+    "category": "확장 단어",
+    "ipa": "/ɹˈʌɡɪd/",
+    "kind": "word",
+    "gloss": "sturdy and strong in constitution or construction; enduring; very difficult; severely testing stamina or resolution; topographically very uneven",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00707366-a",
+        "eng-30-00748058-s",
+        "eng-30-02239746-s"
+      ]
+    }
+  },
+  {
+    "id": "d-carefree",
+    "word": "carefree",
+    "meaning": "걱정 없는, 근심이 없는, 돈을 대수롭지 않게 쓰는",
+    "sentence": "",
+    "translation": "걱정 없는, 근심이 없는, 돈을 대수롭지 않게 쓰는",
+    "category": "확장 단어",
+    "ipa": "/kˈɛɹfɹˌi/",
+    "kind": "word",
+    "gloss": "cheerfully irresponsible; free of trouble and worry and care",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01998260-s",
+        "eng-30-02459465-s"
+      ]
+    }
+  },
+  {
+    "id": "d-easygoing",
+    "word": "easygoing",
+    "meaning": "느긋한, 까다롭지 않은, 부담이 적은",
+    "sentence": "",
+    "translation": "느긋한, 까다롭지 않은, 부담이 적은",
+    "category": "확장 단어",
+    "ipa": "/ˌiziɡˈoʊɪŋ/",
+    "kind": "word",
+    "gloss": "relaxed and informal in attitude or standards; not burdensome or demanding; borne or done easily and without hardship; not hurried or forced",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00712004-s",
+        "eng-30-00750054-s",
+        "eng-30-01272176-s"
+      ]
+    }
+  },
+  {
+    "id": "d-compulsion",
+    "word": "compulsion",
+    "meaning": "강요, 억누르기 어려운 충동, 강박",
+    "sentence": "",
+    "translation": "강요, 억누르기 어려운 충동, 강박",
+    "category": "확장 단어",
+    "ipa": "/kəmpˈʌlʃən/",
+    "kind": "word",
+    "gloss": "using force to cause something to occur; an urge to do or say something that might be better left undone or unsaid; an irrational motive for performing trivial or repetitive actions, even against your will",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00156812-n",
+        "eng-30-09181330-n",
+        "eng-30-09183255-n"
+      ]
+    }
+  },
+  {
+    "id": "d-diversification",
+    "word": "diversification",
+    "meaning": "다양화, 다각화, 분산",
+    "sentence": "",
+    "translation": "다양화, 다각화, 분산",
+    "category": "확장 단어",
+    "ipa": "/dəvˌɜɹsəfəkˈeɪʃən/",
+    "kind": "word",
+    "gloss": "the act of introducing variety (especially in investments or in the variety of goods and services offered); the condition of being varied",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00195569-n",
+        "eng-30-14575180-n"
+      ]
+    }
+  },
+  {
+    "id": "d-inclination",
+    "word": "inclination",
+    "meaning": "경향, 취향, 기울임",
+    "sentence": "",
+    "translation": "경향, 취향, 기울임",
+    "category": "확장 단어",
+    "ipa": "/ˌɪnklənˈeɪʃən/",
+    "kind": "word",
+    "gloss": "an attitude of mind especially one that favors one alternative over others; that toward which you are inclined to feel a liking; the act of inclining; bending forward",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-06196584-n",
+        "eng-30-07498854-n",
+        "eng-30-00335384-n"
+      ]
+    }
+  },
+  {
+    "id": "d-contraction",
+    "word": "contraction",
+    "meaning": "축약어, 수축",
+    "sentence": "",
+    "translation": "축약어, 수축",
+    "category": "확장 단어",
+    "ipa": "/kəntɹˈækʃən/",
+    "kind": "word",
+    "gloss": "a word formed from two or more words by omitting or combining some sounds; the process or result of becoming smaller or pressed together",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-06289472-n",
+        "eng-30-07313241-n"
+      ]
+    }
+  },
+  {
+    "id": "d-elevation",
+    "word": "elevation",
+    "meaning": "높이, 상승, 지위의 격상",
+    "sentence": "",
+    "translation": "높이, 상승, 지위의 격상",
+    "category": "확장 단어",
+    "ipa": "/ˌɛləvˈeɪʃən/",
+    "kind": "word",
+    "gloss": "distance of something above a reference point (such as sea level); the event of something being raised upward; the act of increasing the wealth or prestige or power or scope of something",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-05131283-n",
+        "eng-30-07370671-n",
+        "eng-30-00373544-n"
+      ]
+    }
+  },
+  {
+    "id": "d-housecleaning",
+    "word": "housecleaning",
+    "meaning": "집 안 청소, 조직 쇄신",
+    "sentence": "",
+    "translation": "집 안 청소, 조직 쇄신",
+    "category": "확장 단어",
+    "ipa": "/hˈaʊsklˌinɪŋ/",
+    "kind": "word",
+    "gloss": "the act of cleaning the rooms and furnishings of a house; (figurative) the act of reforming by the removal of unwanted personnel or practices or conditions",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00580370-n",
+        "eng-30-00580565-n"
+      ]
+    }
+  },
+  {
+    "id": "d-fatigue",
+    "word": "fatigue",
+    "meaning": "피로, 반복 노출에 따른 권태",
+    "sentence": "",
+    "translation": "피로, 반복 노출에 따른 권태",
+    "category": "확장 단어",
+    "ipa": "/fətˈiɡ/",
+    "kind": "word",
+    "gloss": "temporary loss of strength and energy resulting from hard physical or mental work; (always used with a modifier) boredom resulting from overexposure to something",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-14016361-n",
+        "eng-30-07540081-n"
+      ]
+    }
+  },
+  {
+    "id": "d-hospitable",
+    "word": "hospitable",
+    "meaning": "손님을 환대하는, 생육에 적합한, 생각을 받아들이는",
+    "sentence": "",
+    "translation": "손님을 환대하는, 생육에 적합한, 생각을 받아들이는",
+    "category": "확장 단어",
+    "ipa": "/hɑspˈɪɾəbəl/",
+    "kind": "word",
+    "gloss": "disposed to treat guests and strangers with cordiality and generosity; favorable to life and growth; having an open mind",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01243825-a",
+        "eng-30-01242101-a",
+        "eng-30-01986134-s"
+      ]
+    }
+  },
+  {
+    "id": "d-grip",
+    "word": "grip",
+    "meaning": "꽉 쥐는 힘, 손잡이, 이해력",
+    "sentence": "",
+    "translation": "꽉 쥐는 힘, 손잡이, 이해력",
+    "category": "확장 단어",
+    "ipa": "/ɡɹˈɪp/",
+    "kind": "word",
+    "gloss": "the act of grasping; the appendage to an object that is designed to be held in order to use or move it; an intellectual hold or understanding",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00812526-n",
+        "eng-30-03485997-n",
+        "eng-30-05194874-n"
+      ]
+    }
+  },
+  {
+    "id": "d-concoction",
+    "word": "concoction",
+    "meaning": "꾸며 낸 이야기, 창작, 여러 재료를 섞은 음식",
+    "sentence": "",
+    "translation": "꾸며 낸 이야기, 창작, 여러 재료를 섞은 음식",
+    "category": "확장 단어",
+    "ipa": "/kənkˈɑkʃən/",
+    "kind": "word",
+    "gloss": "the invention of a scheme or story to suit some purpose; any foodstuff made by combining different ingredients",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-05634219-n",
+        "eng-30-07882497-n"
+      ]
+    }
+  },
+  {
+    "id": "d-contrivance",
+    "word": "contrivance",
+    "meaning": "기발한 고안, 작위적 장치, 꾸며 낸 계략",
+    "sentence": "",
+    "translation": "기발한 고안, 작위적 장치, 꾸며 낸 계략",
+    "category": "확장 단어",
+    "ipa": "/kəntɹˈaɪvəns/",
+    "kind": "word",
+    "gloss": "the faculty of contriving; inventive skill; an artificial or unnatural or obviously contrived arrangement of details or parts etc.; an elaborate or deceitful scheme contrived to deceive or evade",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-05634457-n",
+        "eng-30-05727808-n",
+        "eng-30-05905802-n"
+      ]
+    }
+  },
+  {
+    "id": "d-commercialization",
+    "word": "commercialization",
+    "meaning": "상업화, 사업화",
+    "sentence": "",
+    "translation": "상업화, 사업화",
+    "category": "확장 단어",
+    "ipa": "/kəmˌɜɹʃələzˈeɪʃən/",
+    "kind": "word",
+    "gloss": "the act of commercializing something; involving something in commerce",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00951781-n"
+      ]
+    }
+  },
+  {
+    "id": "d-dogfight",
+    "word": "dogfight",
+    "meaning": "치열한 경쟁, 격렬한 다툼",
+    "sentence": "",
+    "translation": "치열한 경쟁, 격렬한 다툼",
+    "category": "확장 단어",
+    "ipa": "/dˈɔɡfˌaɪt/",
+    "kind": "word",
+    "gloss": "a fiercely disputed contest",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-07458212-n"
+      ]
+    }
+  },
+  {
+    "id": "d-formality",
+    "word": "formality",
+    "meaning": "격식, 형식적 절차, 격식을 차리는 태도",
+    "sentence": "",
+    "translation": "격식, 형식적 절차, 격식을 차리는 태도",
+    "category": "확장 단어",
+    "ipa": "/fɔɹmˈæləɾi/",
+    "kind": "word",
+    "gloss": "a requirement of etiquette or custom; compliance with formal rules; a manner that strictly observes all forms and ceremonies",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-07455007-n",
+        "eng-30-01204055-n",
+        "eng-30-04911420-n"
+      ]
+    }
+  },
+  {
+    "id": "d-innovative",
+    "word": "innovative",
+    "meaning": "혁신적인, 새로운 것을 만들어 내는",
+    "sentence": "",
+    "translation": "혁신적인, 새로운 것을 만들어 내는",
+    "category": "확장 단어",
+    "ipa": "/ˈɪnəvˌeɪɾɪv/",
+    "kind": "word",
+    "gloss": "being or producing something like nothing done or experienced or created before; ahead of the times",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01687586-s",
+        "eng-30-01876261-s"
+      ]
+    }
+  },
+  {
+    "id": "d-impersonal",
+    "word": "impersonal",
+    "meaning": "개인 감정을 드러내지 않는, 개인적 관계가 없는",
+    "sentence": "",
+    "translation": "개인 감정을 드러내지 않는, 개인적 관계가 없는",
+    "category": "확장 단어",
+    "ipa": "/ɪmpˈɜɹsənəl/",
+    "kind": "word",
+    "gloss": "having no personal preference; not relating to or responsive to individual persons",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01615625-s",
+        "eng-30-01769565-a"
+      ]
+    }
+  },
+  {
+    "id": "d-carnivore",
+    "word": "carnivore",
+    "meaning": "육식 동물, 육식을 하는 생물",
+    "sentence": "",
+    "translation": "육식 동물, 육식을 하는 생물",
+    "category": "확장 단어",
+    "ipa": "/kˈɑɹnəvˌɔɹ/",
+    "kind": "word",
+    "gloss": "any animal that feeds on flesh; a terrestrial or aquatic flesh-eating mammal",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01324431-n",
+        "eng-30-02075296-n"
+      ]
+    }
+  },
+  {
+    "id": "d-costume",
+    "word": "costume",
+    "meaning": "의상, 민족이나 시대 특유의 복장",
+    "sentence": "",
+    "translation": "의상, 민족이나 시대 특유의 복장",
+    "category": "확장 단어",
+    "ipa": "/kˈɑstˌum/",
+    "kind": "word",
+    "gloss": "the attire worn in a play or at a fancy dress ball; the attire characteristic of a country or a time or a social class; unusual or period attire not characteristic of or appropriate to the time and place",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-03113657-n",
+        "eng-30-03113835-n",
+        "eng-30-03114041-n"
+      ]
+    }
+  },
+  {
+    "id": "d-hearth",
+    "word": "hearth",
+    "meaning": "벽난로, 난롯가",
+    "sentence": "",
+    "translation": "벽난로, 난롯가",
+    "category": "확장 단어",
+    "ipa": "/hˈɑɹθ/",
+    "kind": "word",
+    "gloss": "an open recess in a wall at the base of a chimney where a fire can be built; an area near a fireplace (usually paved and extending out into a room)",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-03346455-n",
+        "eng-30-08581699-n"
+      ]
+    }
+  },
+  {
+    "id": "d-zeal",
+    "word": "zeal",
+    "meaning": "열의, 열정, 열성",
+    "sentence": "",
+    "translation": "열의, 열정, 열성",
+    "category": "확장 단어",
+    "ipa": "/zˈil/",
+    "kind": "word",
+    "gloss": "prompt willingness; excessive fervor to do something or accomplish some end; a feeling of strong eagerness (usually in favor of a person or cause)",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-04644719-n",
+        "eng-30-07481785-n",
+        "eng-30-07555402-n"
+      ]
+    }
+  },
+  {
+    "id": "d-sincerity",
+    "word": "sincerity",
+    "meaning": "진실함, 성실함, 꾸밈없음",
+    "sentence": "",
+    "translation": "진실함, 성실함, 꾸밈없음",
+    "category": "확장 단어",
+    "ipa": "/sɪnsˈɛɹəɾi/",
+    "kind": "word",
+    "gloss": "the quality of being open and truthful; not deceitful or hypocritical; a quality of naturalness and simplicity",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-04867130-n",
+        "eng-30-04786595-n"
+      ]
+    }
+  },
+  {
+    "id": "d-deliberation",
+    "word": "deliberation",
+    "meaning": "숙고, 신중함, 충분히 논의함",
+    "sentence": "",
+    "translation": "숙고, 신중함, 충분히 논의함",
+    "category": "확장 단어",
+    "ipa": "/dəlˌɪbəɹˈeɪʃən/",
+    "kind": "word",
+    "gloss": "careful consideration; the trait of thoughtfulness in action or decision; (usually plural) discussion of all sides of a question",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-05785067-n",
+        "eng-30-04661151-n",
+        "eng-30-07142365-n"
+      ]
+    }
+  },
+  {
+    "id": "d-vagueness",
+    "word": "vagueness",
+    "meaning": "모호함, 불분명함",
+    "sentence": "",
+    "translation": "모호함, 불분명함",
+    "category": "확장 단어",
+    "ipa": "/vˈeɪɡnəs/",
+    "kind": "word",
+    "gloss": "unclearness by virtue of being poorly expressed or not coherent in meaning; indistinctness of shape or character",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-04824350-n",
+        "eng-30-04704839-n"
+      ]
+    }
+  },
+  {
+    "id": "d-dullness",
+    "word": "dullness",
+    "meaning": "지루함, 무딤, 흐릿함",
+    "sentence": "",
+    "translation": "지루함, 무딤, 흐릿함",
+    "category": "확장 단어",
+    "ipa": "/dˈʌlnəs/",
+    "kind": "word",
+    "gloss": "the quality of lacking interestingness; without sharpness or clearness of edge or point; a lack of visual brightness",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-05205739-n",
+        "eng-30-04705671-n",
+        "eng-30-04955633-n"
+      ]
+    }
+  },
+  {
+    "id": "d-smoothness",
+    "word": "smoothness",
+    "meaning": "매끄러움, 원활함",
+    "sentence": "",
+    "translation": "매끄러움, 원활함",
+    "category": "확장 단어",
+    "ipa": "/smˈuðnəs/",
+    "kind": "word",
+    "gloss": "the quality of being free from errors or interruptions; the quality of having a level and even surface; a texture without roughness; smooth to the touch",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-04709011-n",
+        "eng-30-04769716-n",
+        "eng-30-04947186-n"
+      ]
+    }
+  },
+  {
+    "id": "d-richness",
+    "word": "richness",
+    "meaning": "풍부함, 비옥함, 고급스러움",
+    "sentence": "",
+    "translation": "풍부함, 비옥함, 고급스러움",
+    "category": "확장 단어",
+    "ipa": "/ɹˈɪtʃnəs/",
+    "kind": "word",
+    "gloss": "the property of being extremely abundant; the property of producing abundantly and sustaining vigorous and luxuriant growth; the quality of having high intrinsic value",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-05115804-n",
+        "eng-30-05147586-n",
+        "eng-30-05164101-n"
+      ]
+    }
+  },
+  {
+    "id": "d-dignity",
+    "word": "dignity",
+    "meaning": "존엄, 품위, 위엄",
+    "sentence": "",
+    "translation": "존엄, 품위, 위엄",
+    "category": "확장 단어",
+    "ipa": "/dˈɪɡnəɾi/",
+    "kind": "word",
+    "gloss": "the quality of being worthy of esteem or respect; formality in bearing and appearance",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-04886881-n",
+        "eng-30-04910684-n"
+      ]
+    }
+  },
+  {
+    "id": "d-unison",
+    "word": "unison",
+    "meaning": "한목소리, 일제히 하는 움직임, 같은 음",
+    "sentence": "",
+    "translation": "한목소리, 일제히 하는 움직임, 같은 음",
+    "category": "확장 단어",
+    "ipa": "/jˈunəsən/",
+    "kind": "word",
+    "gloss": "(music) two or more sounds or tones at the same pitch or in octaves; occurring together or simultaneously; corresponding exactly",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-04981781-n",
+        "eng-30-05049137-n",
+        "eng-30-13972505-n"
+      ]
+    }
+  },
+  {
+    "id": "d-navel",
+    "word": "navel",
+    "meaning": "배꼽, 중심부",
+    "sentence": "",
+    "translation": "배꼽, 중심부",
+    "category": "확장 단어",
+    "ipa": "/nˈeɪvəl/",
+    "kind": "word",
+    "gloss": "a scar where the umbilical cord was attached; the center point or middle of something",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-05556595-n",
+        "eng-30-08524404-n"
+      ]
+    }
+  },
+  {
+    "id": "d-assurance",
+    "word": "assurance",
+    "meaning": "확신, 보장, 안심시키는 말",
+    "sentence": "",
+    "translation": "확신, 보장, 안심시키는 말",
+    "category": "확장 단어",
+    "ipa": "/əʃˈʊɹəns/",
+    "kind": "word",
+    "gloss": "a binding commitment to do or give or refrain from something; a statement intended to inspire confidence; freedom from doubt; belief in yourself and your abilities",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-07227772-n",
+        "eng-30-07227406-n",
+        "eng-30-05697363-n"
+      ]
+    }
+  },
+  {
+    "id": "d-forefront",
+    "word": "forefront",
+    "meaning": "선두, 가장 중요한 위치, 맨 앞",
+    "sentence": "",
+    "translation": "선두, 가장 중요한 위치, 맨 앞",
+    "category": "확장 단어",
+    "ipa": "/fˈɔɹfɹˌʌnt/",
+    "kind": "word",
+    "gloss": "the position of greatest importance or advancement; the leading position in any movement or field; the part in the front or nearest the viewer",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-06209419-n",
+        "eng-30-08572467-n"
+      ]
+    }
+  },
+  {
+    "id": "d-blip",
+    "word": "blip",
+    "meaning": "일시적인 작은 변화나 차질",
+    "sentence": "",
+    "translation": "일시적인 작은 변화나 차질",
+    "category": "확장 단어",
+    "ipa": "/blˈɪp/",
+    "kind": "word",
+    "gloss": "a sudden minor shock or meaningless interruption",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-07299203-n"
+      ]
+    }
+  },
+  {
+    "id": "d-thaw",
+    "word": "thaw",
+    "meaning": "해빙, 눈이 녹는 날씨, 긴장 완화",
+    "sentence": "",
+    "translation": "해빙, 눈이 녹는 날씨, 긴장 완화",
+    "category": "확장 단어",
+    "ipa": "/θˈɔ/",
+    "kind": "word",
+    "gloss": "warm weather following a freeze; snow and ice melt; the process whereby heat changes something from a solid to a liquid; a relaxation or slackening of tensions or reserve; becoming less hostile",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-11482140-n",
+        "eng-30-13566535-n",
+        "eng-30-07443539-n"
+      ]
+    }
+  },
+  {
+    "id": "d-weightless",
+    "word": "weightless",
+    "meaning": "무게가 없는 듯한, 몹시 가벼운",
+    "sentence": "",
+    "translation": "무게가 없는 듯한, 몹시 가벼운",
+    "category": "확장 단어",
+    "ipa": "/wˈeɪtləs/",
+    "kind": "word",
+    "gloss": "having little or no weight or apparent gravitational pull; light",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01187777-a"
+      ]
+    }
+  },
+  {
+    "id": "d-coolant",
+    "word": "coolant",
+    "meaning": "냉각제, 냉각수",
+    "sentence": "",
+    "translation": "냉각제, 냉각수",
+    "category": "확장 단어",
+    "ipa": "/kˈulənt/",
+    "kind": "word",
+    "gloss": "a fluid agent (gas or liquid) that produces cooling; especially one used to cool a system by transferring heat away from one part to another",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-14822141-n"
+      ]
+    }
+  },
+  {
+    "id": "d-recapture",
+    "word": "recapture",
+    "meaning": "다시 붙잡다, 되살리다, 다시 다루다",
+    "sentence": "",
+    "translation": "다시 붙잡다, 되살리다, 다시 다루다",
+    "category": "확장 단어",
+    "ipa": "/ɹikˈæptʃəɹ/",
+    "kind": "word",
+    "gloss": "take up anew; experience anew; capture again",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01686827-v",
+        "eng-30-01772363-v",
+        "eng-30-01439604-v"
+      ]
+    }
+  },
+  {
+    "id": "d-jog",
+    "word": "jog",
+    "meaning": "가볍게 달리다, 기억을 일깨우다, 두서없이 이어지다",
+    "sentence": "",
+    "translation": "가볍게 달리다, 기억을 일깨우다, 두서없이 이어지다",
+    "category": "확장 단어",
+    "ipa": "/dʒˈɑɡ/",
+    "kind": "word",
+    "gloss": "run for exercise; stimulate to remember; continue talking or writing in a desultory manner",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01928390-v",
+        "eng-30-00794533-v",
+        "eng-30-02684453-v"
+      ]
+    }
+  },
+  {
+    "id": "d-pluck",
+    "word": "pluck",
+    "meaning": "가볍게 뜯거나 잡아당기다, 뽑다, 털을 뽑다",
+    "sentence": "",
+    "translation": "가볍게 뜯거나 잡아당기다, 뽑다, 털을 뽑다",
+    "category": "확장 단어",
+    "ipa": "/plˈʌk/",
+    "kind": "word",
+    "gloss": "pull lightly but sharply with a plucking motion; pull or pull out sharply; strip of feathers",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01452546-v",
+        "eng-30-01592456-v",
+        "eng-30-01384275-v"
+      ]
+    }
+  },
+  {
+    "id": "d-broil",
+    "word": "broil",
+    "meaning": "강한 직화로 굽다, 뜨겁게 달구다, 몹시 덥다",
+    "sentence": "",
+    "translation": "강한 직화로 굽다, 뜨겁게 달구다, 몹시 덥다",
+    "category": "확장 단어",
+    "ipa": "/bɹˈɔɪl/",
+    "kind": "word",
+    "gloss": "cook under a broiler; heat by a natural force; be very hot, due to hot weather or exposure to the sun",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00328370-v",
+        "eng-30-00544136-v",
+        "eng-30-02755565-v"
+      ]
+    }
+  },
+  {
+    "id": "d-gallop",
+    "word": "gallop",
+    "meaning": "말을 전속력으로 몰다, 전속력으로 달리다",
+    "sentence": "",
+    "translation": "말을 전속력으로 몰다, 전속력으로 달리다",
+    "category": "확장 단어",
+    "ipa": "/ɡˈæləp/",
+    "kind": "word",
+    "gloss": "ride at a galloping pace; cause to move at full gallop; go at galloping speed",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01959927-v",
+        "eng-30-01960296-v",
+        "eng-30-01960643-v"
+      ]
+    }
+  },
+  {
+    "id": "d-stagger",
+    "word": "stagger",
+    "meaning": "비틀거리다, 엇갈리게 배치하다, 압도하다",
+    "sentence": "",
+    "translation": "비틀거리다, 엇갈리게 배치하다, 압도하다",
+    "category": "확장 단어",
+    "ipa": "/stˈæɡəɹ/",
+    "kind": "word",
+    "gloss": "walk with great difficulty; to arrange in a systematic order; astound or overwhelm, as with shock",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01925170-v",
+        "eng-30-01504130-v",
+        "eng-30-01810126-v"
+      ]
+    }
+  },
+  {
+    "id": "d-stoop",
+    "word": "stoop",
+    "meaning": "허리를 굽히다, 몸을 웅크리다",
+    "sentence": "",
+    "translation": "허리를 굽히다, 몸을 웅크리다",
+    "category": "확장 단어",
+    "ipa": "/stˈup/",
+    "kind": "word",
+    "gloss": "bend one's back forward from the waist on down; carry oneself, often habitually, with head, shoulders, and upper back bent forward; sag, bend, bend over or down",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-02062632-v",
+        "eng-30-01601685-v",
+        "eng-30-02037683-v"
+      ]
+    }
+  },
+  {
+    "id": "d-sway",
+    "word": "sway",
+    "meaning": "흔들리다, 흔들다, 마음을 움직이다",
+    "sentence": "",
+    "translation": "흔들리다, 흔들다, 마음을 움직이다",
+    "category": "확장 단어",
+    "ipa": "/swˈeɪ/",
+    "kind": "word",
+    "gloss": "move back and forth or sideways; cause to move back and forth; win approval or support for",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01875295-v",
+        "eng-30-01876028-v",
+        "eng-30-02586121-v"
+      ]
+    }
+  },
+  {
+    "id": "d-blend",
+    "word": "blend",
+    "meaning": "섞이다, 섞다, 조화를 이루다",
+    "sentence": "",
+    "translation": "섞이다, 섞다, 조화를 이루다",
+    "category": "확장 단어",
+    "ipa": "/blˈɛnd/",
+    "kind": "word",
+    "gloss": "mix together different elements; combine into one",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00394813-v",
+        "eng-30-01462468-v"
+      ]
+    }
+  },
+  {
+    "id": "d-scald",
+    "word": "scald",
+    "meaning": "뜨거운 액체로 데다, 끓는점까지 데우다, 끓는 물로 처리하다",
+    "sentence": "",
+    "translation": "뜨거운 액체로 데다, 끓는점까지 데우다, 끓는 물로 처리하다",
+    "category": "확장 단어",
+    "ipa": "/skˈɔld/",
+    "kind": "word",
+    "gloss": "heat to the boiling point; treat with boiling water; burn with a hot liquid or steam",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00371717-v",
+        "eng-30-00371823-v",
+        "eng-30-00196758-v"
+      ]
+    }
+  },
+  {
+    "id": "d-dribble",
+    "word": "dribble",
+    "meaning": "공을 드리블하다, 조금씩 떨어뜨리다, 조금씩 들어오다",
+    "sentence": "",
+    "translation": "공을 드리블하다, 조금씩 떨어뜨리다, 조금씩 들어오다",
+    "category": "확장 단어",
+    "ipa": "/dɹˈɪbəl/",
+    "kind": "word",
+    "gloss": "propel,; let or cause to fall in drops; run or flow slowly, as in drops or in an unsteady stream",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01408760-v",
+        "eng-30-01611516-v",
+        "eng-30-02070874-v"
+      ]
+    }
+  },
+  {
+    "id": "d-puncture",
+    "word": "puncture",
+    "meaning": "찌르거나 뚫어 구멍을 내다",
+    "sentence": "",
+    "translation": "찌르거나 뚫어 구멍을 내다",
+    "category": "확장 단어",
+    "ipa": "/pˈʌŋktʃəɹ/",
+    "kind": "word",
+    "gloss": "cause to lose air pressure or collapse by piercing; pierce with a pointed object; make a hole into; make by piercing",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00403798-v",
+        "eng-30-01274971-v",
+        "eng-30-01275182-v"
+      ]
+    }
+  },
+  {
+    "id": "d-ruffle",
+    "word": "ruffle",
+    "meaning": "주름잡다, 잔물결을 일으키다, 마음을 어지럽히다",
+    "sentence": "",
+    "translation": "주름잡다, 잔물결을 일으키다, 마음을 어지럽히다",
+    "category": "확장 단어",
+    "ipa": "/ɹˈʌfəl/",
+    "kind": "word",
+    "gloss": "pleat or gather into a ruffle; disturb the smoothness of; trouble or vex",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01387301-v",
+        "eng-30-01387493-v",
+        "eng-30-01789047-v"
+      ]
+    }
+  },
+  {
+    "id": "d-winnow",
+    "word": "winnow",
+    "meaning": "바람으로 걸러 내다, 추려 내다, 키질하다",
+    "sentence": "",
+    "translation": "바람으로 걸러 내다, 추려 내다, 키질하다",
+    "category": "확장 단어",
+    "ipa": "/wˈɪnoʊ/",
+    "kind": "word",
+    "gloss": "select desirable parts from a group or list; blow away or off with a current of air; separate the chaff from by using air currents",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00677203-v",
+        "eng-30-00177984-v",
+        "eng-30-01460937-v"
+      ]
+    }
+  },
+  {
+    "id": "d-chisel",
+    "word": "chisel",
+    "meaning": "끌로 새기다, 속여 빼앗다, 부정행위를 하다",
+    "sentence": "",
+    "translation": "끌로 새기다, 속여 빼앗다, 부정행위를 하다",
+    "category": "확장 단어",
+    "ipa": "/tʃˈɪzəl/",
+    "kind": "word",
+    "gloss": "carve with a chisel; deprive somebody of something by deceit; engage in deceitful behavior; practice trickery or fraud",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01259328-v",
+        "eng-30-02573275-v",
+        "eng-30-02574516-v"
+      ]
+    }
+  },
+  {
+    "id": "d-grate",
+    "word": "grate",
+    "meaning": "강판에 갈다, 이를 갈다",
+    "sentence": "",
+    "translation": "강판에 갈다, 이를 갈다",
+    "category": "확장 단어",
+    "ipa": "/ɡɹˈeɪt/",
+    "kind": "word",
+    "gloss": "reduce to small shreds or pulverize by rubbing against a rough or sharp perforated surface; make a grating or grinding sound by rubbing together",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01574077-v",
+        "eng-30-01394464-v"
+      ]
+    }
+  },
+  {
+    "id": "d-hoist",
+    "word": "hoist",
+    "meaning": "끌어 올리다, 들어 올리다",
+    "sentence": "",
+    "translation": "끌어 올리다, 들어 올리다",
+    "category": "확장 단어",
+    "ipa": "/hˈɔɪst/",
+    "kind": "word",
+    "gloss": "raise or haul up with or as if with mechanical help; raise",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01455184-v",
+        "eng-30-01455754-v"
+      ]
+    }
+  },
+  {
+    "id": "d-truthful",
+    "word": "truthful",
+    "meaning": "진실을 말하는, 사실에 맞는",
+    "sentence": "",
+    "translation": "진실을 말하는, 사실에 맞는",
+    "category": "확장 단어",
+    "ipa": "/tɹˈuθfəl/",
+    "kind": "word",
+    "gloss": "expressing or given to expressing the truth; conforming to truth",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01225398-a",
+        "eng-30-02461438-s"
+      ]
+    }
+  },
+  {
+    "id": "d-plaster",
+    "word": "plaster",
+    "meaning": "깁스를 하다, 덕지덕지 붙이다",
+    "sentence": "",
+    "translation": "깁스를 하다, 덕지덕지 붙이다",
+    "category": "확장 단어",
+    "ipa": "/plˈæstəɹ/",
+    "kind": "word",
+    "gloss": "affix conspicuously; cover conspicuously or thickly, as by pasting something on; apply a plaster cast to",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01612818-v",
+        "eng-30-01612964-v",
+        "eng-30-01362568-v"
+      ]
+    }
+  },
+  {
+    "id": "d-rein",
+    "word": "rein",
+    "meaning": "고삐로 제어하다, 속도를 늦추다",
+    "sentence": "",
+    "translation": "고삐로 제어하다, 속도를 늦추다",
+    "category": "확장 단어",
+    "ipa": "/ɹˈeɪn/",
+    "kind": "word",
+    "gloss": "stop or check by or as if by a pull at the reins; stop or slow up one's horse or oneself by or as if by pulling the reins; control and direct with or as if by reins",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01858362-v",
+        "eng-30-01862090-v",
+        "eng-30-02442737-v"
+      ]
+    }
+  },
+  {
+    "id": "d-shed",
+    "word": "shed",
+    "meaning": "털갈이하다, 털 등을 떨구다, 벗어 버리다, 흘리다",
+    "sentence": "",
+    "translation": "털갈이하다, 털 등을 떨구다, 벗어 버리다, 흘리다",
+    "category": "확장 단어",
+    "ipa": "/ʃˈɛd/",
+    "kind": "word",
+    "gloss": "cast off hair, skin, horn, or feathers; get rid of; pour out in drops or small quantities or as if in drops or small quantities",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00009147-v",
+        "eng-30-01513430-v",
+        "eng-30-01541803-v"
+      ]
+    }
+  },
+  {
+    "id": "d-twine",
+    "word": "twine",
+    "meaning": "꼬아서 만들다, 감다",
+    "sentence": "",
+    "translation": "꼬아서 만들다, 감다",
+    "category": "확장 단어",
+    "ipa": "/twˈaɪn/",
+    "kind": "word",
+    "gloss": "spin,wind, or twist together; make by twisting together or intertwining; arrange or or coil around",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01517662-v",
+        "eng-30-01518047-v",
+        "eng-30-01522276-v"
+      ]
+    }
+  },
+  {
+    "id": "d-joyful",
+    "word": "joyful",
+    "meaning": "기쁜, 기쁨에 찬",
+    "sentence": "",
+    "translation": "기쁜, 기쁨에 찬",
+    "category": "확장 단어",
+    "ipa": "/dʒˈɔɪfəl/",
+    "kind": "word",
+    "gloss": "full of or producing joy; full of high-spirited delight",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01363613-a",
+        "eng-30-01367211-s"
+      ]
+    }
+  },
+  {
+    "id": "d-whisk",
+    "word": "whisk",
+    "meaning": "휘젓다, 재빨리 이동시키거나 움직이다",
+    "sentence": "",
+    "translation": "휘젓다, 재빨리 이동시키거나 움직이다",
+    "category": "확장 단어",
+    "ipa": "/wˈɪsk/",
+    "kind": "word",
+    "gloss": "whip with or as if with a wire whisk; move somewhere quickly; move quickly and nimbly",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01417868-v",
+        "eng-30-02079679-v",
+        "eng-30-02079818-v"
+      ]
+    }
+  },
+  {
+    "id": "d-scorch",
+    "word": "scorch",
+    "meaning": "그슬리다, 열로 바싹 마르게 하다",
+    "sentence": "",
+    "translation": "그슬리다, 열로 바싹 마르게 하다",
+    "category": "확장 단어",
+    "ipa": "/skˈɔɹtʃ/",
+    "kind": "word",
+    "gloss": "become scorched or singed under intense heat or dry conditions; make very hot and dry; burn slightly and superficially so as to affect color",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00219597-v",
+        "eng-30-00377715-v",
+        "eng-30-00379440-v"
+      ]
+    }
+  },
+  {
+    "id": "d-glow",
+    "word": "glow",
+    "meaning": "은은히 빛나다, 열로 붉게 빛나다, 기분이 들뜨다",
+    "sentence": "",
+    "translation": "은은히 빛나다, 열로 붉게 빛나다, 기분이 들뜨다",
+    "category": "확장 단어",
+    "ipa": "/ɡlˈoʊ/",
+    "kind": "word",
+    "gloss": "emit a steady even light without flames; shine intensely, as if with heat; be exuberant or high-spirited",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-02160944-v",
+        "eng-30-02768874-v",
+        "eng-30-01830042-v"
+      ]
+    }
+  },
+  {
+    "id": "d-blister",
+    "word": "blister",
+    "meaning": "물집이 생기다, 물집이 나게 하다, 혹독하게 비판하다",
+    "sentence": "",
+    "translation": "물집이 생기다, 물집이 나게 하다, 혹독하게 비판하다",
+    "category": "확장 단어",
+    "ipa": "/blˈɪstəɹ/",
+    "kind": "word",
+    "gloss": "get blistered; cause blisters to form on; subject to harsh criticism",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00379774-v",
+        "eng-30-00379996-v",
+        "eng-30-00863906-v"
+      ]
+    }
+  },
+  {
+    "id": "d-itch",
+    "word": "itch",
+    "meaning": "가렵다, 몹시 하고 싶다",
+    "sentence": "",
+    "translation": "가렵다, 몹시 하고 싶다",
+    "category": "확장 단어",
+    "ipa": "/ˈɪtʃ/",
+    "kind": "word",
+    "gloss": "have a strong desire or urge to do something; have or perceive an itch; cause to perceive an itch",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01825761-v",
+        "eng-30-02121188-v",
+        "eng-30-02121423-v"
+      ]
+    }
+  },
+  {
+    "id": "d-digest",
+    "word": "digest",
+    "meaning": "소화하다, 이해하여 받아들이다, 체계적으로 정리하다",
+    "sentence": "",
+    "translation": "소화하다, 이해하여 받아들이다, 체계적으로 정리하다",
+    "category": "확장 단어",
+    "ipa": "/daɪdʒˈɛst/",
+    "kind": "word",
+    "gloss": "convert food into absorbable substances; arrange and integrate in the mind; systematize, as by classifying and summarizing",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01197338-v",
+        "eng-30-00590924-v",
+        "eng-30-00481391-v"
+      ]
+    }
+  },
+  {
+    "id": "d-perceptible",
+    "word": "perceptible",
+    "meaning": "감지할 수 있는, 알아챌 수 있는",
+    "sentence": "",
+    "translation": "감지할 수 있는, 알아챌 수 있는",
+    "category": "확장 단어",
+    "ipa": "/pəɹsˈɛptəbəl/",
+    "kind": "word",
+    "gloss": "easily seen or detected; capable of being perceived by the mind or senses",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01287282-s",
+        "eng-30-01746605-a"
+      ]
+    }
+  },
+  {
+    "id": "d-clamor",
+    "word": "clamor",
+    "meaning": "시끄럽게 요구하다, 큰소리로 표현하다",
+    "sentence": "",
+    "translation": "시끄럽게 요구하다, 큰소리로 표현하다",
+    "category": "확장 단어",
+    "ipa": "/klˈæməɹ/",
+    "kind": "word",
+    "gloss": "make loud demands; utter or proclaim insistently and noisily; compel someone to do something by insistent clamoring",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00774641-v",
+        "eng-30-00915041-v",
+        "eng-30-02506924-v"
+      ]
+    }
+  },
+  {
+    "id": "d-howl",
+    "word": "howl",
+    "meaning": "울부짖다, 윙윙거리며 불다",
+    "sentence": "",
+    "translation": "울부짖다, 윙윙거리며 불다",
+    "category": "확장 단어",
+    "ipa": "/hˈaʊl/",
+    "kind": "word",
+    "gloss": "make a loud noise, as of wind, water, or vehicles; emit long loud cries; cry loudly, as of animals",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01046059-v",
+        "eng-30-01046932-v",
+        "eng-30-01047381-v"
+      ]
+    }
+  },
+  {
+    "id": "d-dawn",
+    "word": "dawn",
+    "meaning": "날이 밝다, 깨닫게 되다, 시작되다",
+    "sentence": "",
+    "translation": "날이 밝다, 깨닫게 되다, 시작되다",
+    "category": "확장 단어",
+    "ipa": "/dˈɔn/",
+    "kind": "word",
+    "gloss": "become light; become clear or enter one's consciousness or emotions; appear or develop",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00528836-v",
+        "eng-30-00591755-v",
+        "eng-30-02609614-v"
+      ]
+    }
+  },
+  {
+    "id": "d-ping",
+    "word": "ping",
+    "meaning": "네트워크 응답을 확인하다, 짧게 연락하다, 짤랑 소리를 내며 부딪치다",
+    "sentence": "",
+    "translation": "네트워크 응답을 확인하다, 짧게 연락하다, 짤랑 소리를 내며 부딪치다",
+    "category": "확장 단어",
+    "ipa": "/pˈɪŋ/",
+    "kind": "word",
+    "gloss": "send a message from one computer to another to check whether it is reachable and active; contact, usually in order to remind of something; hit with a pinging noise",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00743692-v",
+        "eng-30-00743911-v",
+        "eng-30-01236795-v"
+      ]
+    }
+  },
+  {
+    "id": "d-render",
+    "word": "render",
+    "meaning": "표현하다, 번역하다, 제공하다",
+    "sentence": "",
+    "translation": "표현하다, 번역하다, 제공하다",
+    "category": "확장 단어",
+    "ipa": "/ɹˈɛndəɹ/",
+    "kind": "word",
+    "gloss": "restate (words) from one language into another language; show in, or as in, a picture; give or supply",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00959827-v",
+        "eng-30-01686956-v",
+        "eng-30-01629000-v"
+      ]
+    }
+  },
+  {
+    "id": "d-propagate",
+    "word": "propagate",
+    "meaning": "전달하다, 퍼지다, 유전시키다",
+    "sentence": "",
+    "translation": "전달하다, 퍼지다, 유전시키다",
+    "category": "확장 단어",
+    "ipa": "/pɹˈɑpəɡˌeɪt/",
+    "kind": "word",
+    "gloss": "transmit; travel through the air; transmit from one generation to the next",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01436139-v",
+        "eng-30-02085573-v",
+        "eng-30-02230447-v"
+      ]
+    }
+  },
+  {
+    "id": "d-irritate",
+    "word": "irritate",
+    "meaning": "짜증 나게 하다, 자극하다",
+    "sentence": "",
+    "translation": "짜증 나게 하다, 자극하다",
+    "category": "확장 단어",
+    "ipa": "/ˈɪɹətˌeɪt/",
+    "kind": "word",
+    "gloss": "cause annoyance in; disturb, especially by minor irritations; excite to an abnormal condition, or chafe or inflame; excite to some characteristic action or condition, such as motion, contraction, or nervous impulse, by the application of a stimulus",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01787955-v",
+        "eng-30-00063291-v",
+        "eng-30-00503715-v"
+      ]
+    }
+  },
+  {
+    "id": "d-sophisticated",
+    "word": "sophisticated",
+    "meaning": "정교한, 지적인, 세련된",
+    "sentence": "",
+    "translation": "정교한, 지적인, 세련된",
+    "category": "확장 단어",
+    "ipa": "/səfˈɪstəkˌeɪɾᵻd/",
+    "kind": "word",
+    "gloss": "ahead in development; complex or intricate; intellectually appealing; having or appealing to those having worldly knowledge and refinement and savoir-faire",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01208738-s",
+        "eng-30-01333609-s",
+        "eng-30-02270342-a"
+      ]
+    }
+  },
+  {
+    "id": "d-secondhand",
+    "word": "secondhand",
+    "meaning": "중고의, 간접적으로 얻은",
+    "sentence": "",
+    "translation": "중고의, 간접적으로 얻은",
+    "category": "확장 단어",
+    "ipa": "/sˌɛkəndhˈænd/",
+    "kind": "word",
+    "gloss": "previously used or owned by another; derived from what is primary or original; not firsthand",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01640482-s",
+        "eng-30-01854702-s"
+      ]
+    }
+  },
+  {
+    "id": "d-slippery",
+    "word": "slippery",
+    "meaning": "미끄러운, 믿기 어려운",
+    "sentence": "",
+    "translation": "미끄러운, 믿기 어려운",
+    "category": "확장 단어",
+    "ipa": "/slˈɪpəɹi/",
+    "kind": "word",
+    "gloss": "causing or tending to cause things to slip or slide; not to be trusted- James Agee",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-02234781-a",
+        "eng-30-02466734-s"
+      ]
+    }
+  },
+  {
+    "id": "d-deform",
+    "word": "deform",
+    "meaning": "모양을 변형시키다, 변형되다",
+    "sentence": "",
+    "translation": "모양을 변형시키다, 변형되다",
+    "category": "확장 단어",
+    "ipa": "/dəfˈɔɹm/",
+    "kind": "word",
+    "gloss": "become misshapen; make formless; alter the shape of (something) by stress",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00477665-v",
+        "eng-30-01584875-v",
+        "eng-30-00476744-v"
+      ]
+    }
+  },
+  {
+    "id": "d-sober",
+    "word": "sober",
+    "meaning": "술이 깨다, 정신을 차리다, 진지하게 만들다",
+    "sentence": "",
+    "translation": "술이 깨다, 정신을 차리다, 진지하게 만들다",
+    "category": "확장 단어",
+    "ipa": "/sˈoʊbəɹ/",
+    "kind": "word",
+    "gloss": "become more realistic; cause to become sober; become sober after excessive alcohol consumption",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00149296-v",
+        "eng-30-00149469-v",
+        "eng-30-00149118-v"
+      ]
+    }
+  },
+  {
+    "id": "d-vanish",
+    "word": "vanish",
+    "meaning": "사라지다, 없어지다",
+    "sentence": "",
+    "translation": "사라지다, 없어지다",
+    "category": "확장 단어",
+    "ipa": "/vˈænɪʃ/",
+    "kind": "word",
+    "gloss": "cease to exist; become invisible or unnoticeable; decrease rapidly and disappear",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00427397-v",
+        "eng-30-02156546-v",
+        "eng-30-00153061-v"
+      ]
+    }
+  },
+  {
+    "id": "d-assimilate",
+    "word": "assimilate",
+    "meaning": "동화되다, 동화시키다, 소리가 닮아지다",
+    "sentence": "",
+    "translation": "동화되다, 동화시키다, 소리가 닮아지다",
+    "category": "확장 단어",
+    "ipa": "/əsˈɪməlˌeɪt/",
+    "kind": "word",
+    "gloss": "become similar to one's environment; make similar; become similar in sound",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00159642-v",
+        "eng-30-00160261-v",
+        "eng-30-00160447-v"
+      ]
+    }
+  },
+  {
+    "id": "d-creaky",
+    "word": "creaky",
+    "meaning": "삐걱거리는, 낡은, 관절이 뻣뻣한",
+    "sentence": "",
+    "translation": "삐걱거리는, 낡은, 관절이 뻣뻣한",
+    "category": "확장 단어",
+    "ipa": "/kɹˈiki/",
+    "kind": "word",
+    "gloss": "having a rasping or grating sound; worn and broken down by hard use; of or pertaining to arthritis",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01921335-s",
+        "eng-30-02581530-s",
+        "eng-30-01173795-s"
+      ]
+    }
+  },
+  {
+    "id": "d-enrich",
+    "word": "enrich",
+    "meaning": "풍부하게 하다, 질을 높이다, 부유하게 하다",
+    "sentence": "",
+    "translation": "풍부하게 하다, 질을 높이다, 부유하게 하다",
+    "category": "확장 단어",
+    "ipa": "/ɪnɹˈɪtʃ/",
+    "kind": "word",
+    "gloss": "make better or improve in quality; make wealthy or richer",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00171586-v",
+        "eng-30-02318648-v"
+      ]
+    }
+  },
+  {
+    "id": "d-divest",
+    "word": "divest",
+    "meaning": "투자를 처분하다, 벗어 버리다, 권리를 박탈하다",
+    "sentence": "",
+    "translation": "투자를 처분하다, 벗어 버리다, 권리를 박탈하다",
+    "category": "확장 단어",
+    "ipa": "/daɪvˈɛst/",
+    "kind": "word",
+    "gloss": "reduce or dispose of; cease to hold (an investment); deprive of status or authority",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-02313906-v",
+        "eng-30-02385372-v"
+      ]
+    }
+  },
+  {
+    "id": "d-tame",
+    "word": "tame",
+    "meaning": "길들여지거나 재배된, 흥미가 적고 조용한",
+    "sentence": "",
+    "translation": "길들여지거나 재배된, 흥미가 적고 조용한",
+    "category": "확장 단어",
+    "ipa": "/tˈeɪm/",
+    "kind": "word",
+    "gloss": "brought from wildness into a domesticated state; very restrained or quiet",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-02388145-a",
+        "eng-30-02389946-a"
+      ]
+    }
+  },
+  {
+    "id": "d-corrupt",
+    "word": "corrupt",
+    "meaning": "부패한, 오류나 변형이 있는",
+    "sentence": "",
+    "translation": "부패한, 오류나 변형이 있는",
+    "category": "확장 단어",
+    "ipa": "/kəɹˈʌpt/",
+    "kind": "word",
+    "gloss": "lacking in integrity; containing errors or alterations",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00620731-a",
+        "eng-30-01752792-s"
+      ]
+    }
+  },
+  {
+    "id": "d-smoky",
+    "word": "smoky",
+    "meaning": "연기가 나는, 연기가 가득한, 훈연 맛이 나는",
+    "sentence": "",
+    "translation": "연기가 나는, 연기가 가득한, 훈연 맛이 나는",
+    "category": "확장 단어",
+    "ipa": "/smˈoʊki/",
+    "kind": "word",
+    "gloss": "marked by or emitting or filled with smoke; tasting of smoke",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-02233927-a",
+        "eng-30-02398928-s"
+      ]
+    }
+  },
+  {
+    "id": "d-lubricate",
+    "word": "lubricate",
+    "meaning": "윤활유를 바르다, 매끄럽게 움직이게 하다",
+    "sentence": "",
+    "translation": "윤활유를 바르다, 매끄럽게 움직이게 하다",
+    "category": "확장 단어",
+    "ipa": "/lˈubɹəkˌeɪt/",
+    "kind": "word",
+    "gloss": "make slippery or smooth through the application of a lubricant; apply a lubricant to; have lubricating properties",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00219012-v",
+        "eng-30-01484982-v",
+        "eng-30-02751597-v"
+      ]
+    }
+  },
+  {
+    "id": "d-disengage",
+    "word": "disengage",
+    "meaning": "분리되다, 풀어 주다, 관계에서 벗어나다",
+    "sentence": "",
+    "translation": "분리되다, 풀어 주다, 관계에서 벗어나다",
+    "category": "확장 단어",
+    "ipa": "/dˌɪsənɡˈeɪdʒ/",
+    "kind": "word",
+    "gloss": "become free; release from something that holds fast, connects, or entangles",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00220276-v",
+        "eng-30-01511380-v"
+      ]
+    }
+  },
+  {
+    "id": "d-vouch",
+    "word": "vouch",
+    "meaning": "보증하다, 증거로 뒷받침하다",
+    "sentence": "",
+    "translation": "보증하다, 증거로 뒷받침하다",
+    "category": "확장 단어",
+    "ipa": "/vˈaʊtʃ/",
+    "kind": "word",
+    "gloss": "give surety or assume responsibility; give personal assurance; guarantee; give supporting evidence",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00890100-v",
+        "eng-30-01015104-v",
+        "eng-30-00223250-v"
+      ]
+    }
+  },
+  {
+    "id": "d-condense",
+    "word": "condense",
+    "meaning": "요약하다, 응결하다, 수분을 줄여 농축하다",
+    "sentence": "",
+    "translation": "요약하다, 응결하다, 수분을 줄여 농축하다",
+    "category": "확장 단어",
+    "ipa": "/kəndˈɛns/",
+    "kind": "word",
+    "gloss": "make more concise; undergo condensation; change from a gaseous to a liquid state and fall in drops; remove water from",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00244625-v",
+        "eng-30-00364868-v",
+        "eng-30-00366547-v"
+      ]
+    }
+  },
+  {
+    "id": "d-mellow",
+    "word": "mellow",
+    "meaning": "맛이 부드럽게 익다, 성격이 원만해지다",
+    "sentence": "",
+    "translation": "맛이 부드럽게 익다, 성격이 원만해지다",
+    "category": "확장 단어",
+    "ipa": "/mˈɛloʊ/",
+    "kind": "word",
+    "gloss": "become more relaxed, easygoing, or genial; soften, make mellow; make or grow (more) mellow",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00254486-v",
+        "eng-30-00254672-v",
+        "eng-30-00254298-v"
+      ]
+    }
+  },
+  {
+    "id": "d-deflate",
+    "word": "deflate",
+    "meaning": "바람을 빼다, 통화량을 줄이다",
+    "sentence": "",
+    "translation": "바람을 빼다, 통화량을 줄이다",
+    "category": "확장 단어",
+    "ipa": "/dəflˈeɪt/",
+    "kind": "word",
+    "gloss": "release contained air or gas from; collapse by releasing contained air or gas; reduce or cut back the amount or availability of, creating a decline in value or prices",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01436721-v",
+        "eng-30-01436865-v",
+        "eng-30-00562303-v"
+      ]
+    }
+  },
+  {
+    "id": "d-superficial",
+    "word": "superficial",
+    "meaning": "피상적인, 겉만 보는, 표면적인",
+    "sentence": "",
+    "translation": "피상적인, 겉만 보는, 표면적인",
+    "category": "확장 단어",
+    "ipa": "/sˌupəɹfˈɪʃəl/",
+    "kind": "word",
+    "gloss": "concerned with or comprehending only what is apparent or obvious; not deep or penetrating emotionally or intellectually",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01873406-a"
+      ]
+    }
+  },
+  {
+    "id": "d-radiate",
+    "word": "radiate",
+    "meaning": "빛이나 열을 내뿜다, 사방으로 뻗다, 감정을 드러내다",
+    "sentence": "",
+    "translation": "빛이나 열을 내뿜다, 사방으로 뻗다, 감정을 드러내다",
+    "category": "확장 단어",
+    "ipa": "/ɹˈeɪdiˌeɪt/",
+    "kind": "word",
+    "gloss": "send out rays or waves; send out real or metaphoric rays; extend or spread outward from a center or focus or inward towards a center",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-02767116-v",
+        "eng-30-00291163-v",
+        "eng-30-02686952-v"
+      ]
+    }
+  },
+  {
+    "id": "d-accommodate",
+    "word": "accommodate",
+    "meaning": "수용하다, 필요한 것을 제공하다, 서로 맞추다",
+    "sentence": "",
+    "translation": "수용하다, 필요한 것을 제공하다, 서로 맞추다",
+    "category": "확장 단어",
+    "ipa": "/əkˈɑmədˌeɪt/",
+    "kind": "word",
+    "gloss": "have room for; hold without crowding; provide with something desired or needed; make (one thing) compatible with (another)",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-02732798-v",
+        "eng-30-01184453-v",
+        "eng-30-00482893-v"
+      ]
+    }
+  },
+  {
+    "id": "d-normalize",
+    "word": "normalize",
+    "meaning": "정상화하다, 표준에 맞추다",
+    "sentence": "",
+    "translation": "정상화하다, 표준에 맞추다",
+    "category": "확장 단어",
+    "ipa": "/nˈɔɹməlˌaɪz/",
+    "kind": "word",
+    "gloss": "make normal or cause to conform to a norm or standard; become normal or return to its normal state",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00468236-v",
+        "eng-30-00468583-v"
+      ]
+    }
+  },
+  {
+    "id": "d-erupt",
+    "word": "erupt",
+    "meaning": "분출하다, 갑자기 발생하다, 발진이 생기다",
+    "sentence": "",
+    "translation": "분출하다, 갑자기 발생하다, 발진이 생기다",
+    "category": "확장 단어",
+    "ipa": "/əɹˈʌpt/",
+    "kind": "word",
+    "gloss": "become active and spew forth lava and rocks; erupt or intensify suddenly; appear on the skin",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00307568-v",
+        "eng-30-00307785-v",
+        "eng-30-00422899-v"
+      ]
+    }
+  },
+  {
+    "id": "d-unravel",
+    "word": "unravel",
+    "meaning": "풀리다, 실을 풀다, 수수께끼를 해결하다",
+    "sentence": "",
+    "translation": "풀리다, 실을 풀다, 수수께끼를 해결하다",
+    "category": "확장 단어",
+    "ipa": "/ˌʌnɹˈævəl/",
+    "kind": "word",
+    "gloss": "become undone; become or cause to become undone by separating the fibers or threads of; disentangle",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00332672-v",
+        "eng-30-01520844-v",
+        "eng-30-01521367-v"
+      ]
+    }
+  },
+  {
+    "id": "d-lofty",
+    "word": "lofty",
+    "meaning": "우뚝 솟은, 장엄한, 고상한",
+    "sentence": "",
+    "translation": "우뚝 솟은, 장엄한, 고상한",
+    "category": "확장 단어",
+    "ipa": "/lˈɔfɾi/",
+    "kind": "word",
+    "gloss": "of imposing height; especially standing out above others; of high moral or intellectual value; elevated in nature or style- Oliver Franks; having or displaying great dignity or nobility",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01205473-s",
+        "eng-30-01588619-s",
+        "eng-30-01285136-s"
+      ]
+    }
+  },
+  {
+    "id": "d-insecure",
+    "word": "insecure",
+    "meaning": "안정성이 없는, 고정이 불안한",
+    "sentence": "",
+    "translation": "안정성이 없는, 고정이 불안한",
+    "category": "확장 단어",
+    "ipa": "/ˌɪnsəkjˈʊɹ/",
+    "kind": "word",
+    "gloss": "lacking in security or safety; not firm or firmly fixed; likely to fail or give way",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-02094755-a",
+        "eng-30-02095786-a"
+      ]
+    }
+  },
+  {
+    "id": "d-quench",
+    "word": "quench",
+    "meaning": "갈증을 풀다, 불을 끄다, 뜨거운 금속을 급랭하다",
+    "sentence": "",
+    "translation": "갈증을 풀다, 불을 끄다, 뜨거운 금속을 급랭하다",
+    "category": "확장 단어",
+    "ipa": "/kwˈɛntʃ/",
+    "kind": "word",
+    "gloss": "satisfy (thirst); put out, as of fires, flames, or lights; cool (hot metal) by plunging into cold water or other liquid",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01204021-v",
+        "eng-30-02761897-v",
+        "eng-30-00370773-v"
+      ]
+    }
+  },
+  {
+    "id": "d-synchronize",
+    "word": "synchronize",
+    "meaning": "시간이나 동작을 맞추다; 동시에 작동하다",
+    "sentence": "",
+    "translation": "시간이나 동작을 맞추다; 동시에 작동하다",
+    "category": "확장 단어",
+    "ipa": "/sˈɪŋkɹənˌaɪz/",
+    "kind": "word",
+    "gloss": "make synchronous and adjust in time or manner; cause to indicate the same time or rate; operate simultaneously",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00393953-v",
+        "eng-30-00464828-v",
+        "eng-30-00464996-v"
+      ]
+    }
+  },
+  {
+    "id": "d-etch",
+    "word": "etch",
+    "meaning": "새기다; 표정이나 윤곽을 뚜렷하게 드러내다",
+    "sentence": "",
+    "translation": "새기다; 표정이나 윤곽을 뚜렷하게 드러내다",
+    "category": "확장 단어",
+    "ipa": "/ˈɛtʃ/",
+    "kind": "word",
+    "gloss": "make an etching of; cause to stand out or be clearly defined or visible",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01750421-v",
+        "eng-30-02199119-v"
+      ]
+    }
+  },
+  {
+    "id": "d-stonewall",
+    "word": "stonewall",
+    "meaning": "협조를 거부하며 시간을 끌다; 논의나 조사를 방해하다",
+    "sentence": "",
+    "translation": "협조를 거부하며 시간을 끌다; 논의나 조사를 방해하다",
+    "category": "확장 단어",
+    "ipa": "/stˈoʊnwˌɔl/",
+    "kind": "word",
+    "gloss": "engage in delaying tactics or refuse to cooperate; obstruct or hinder any discussion",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00460132-v",
+        "eng-30-01034932-v"
+      ]
+    }
+  },
+  {
+    "id": "d-harmonize",
+    "word": "harmonize",
+    "meaning": "조화시키다; 이해관계를 조정하다; 서로 어울리다",
+    "sentence": "",
+    "translation": "조화시키다; 이해관계를 조정하다; 서로 어울리다",
+    "category": "확장 단어",
+    "ipa": "/hˈɑɹmənˌaɪz/",
+    "kind": "word",
+    "gloss": "bring into consonance or accord; bring (several things) into consonance or relate harmoniously; go together",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00482473-v",
+        "eng-30-00483181-v",
+        "eng-30-02700104-v"
+      ]
+    }
+  },
+  {
+    "id": "d-sanitize",
+    "word": "sanitize",
+    "meaning": "불쾌하거나 민감한 내용을 없애 순화하다",
+    "sentence": "",
+    "translation": "불쾌하거나 민감한 내용을 없애 순화하다",
+    "category": "확장 단어",
+    "ipa": "/sˈænətˌaɪz/",
+    "kind": "word",
+    "gloss": "make less offensive or more acceptable by removing objectionable features",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00554468-v"
+      ]
+    }
+  },
+  {
+    "id": "d-pretentious",
+    "word": "pretentious",
+    "meaning": "허세 부리는; 실제보다 대단한 척하는",
+    "sentence": "",
+    "translation": "허세 부리는; 실제보다 대단한 척하는",
+    "category": "확장 단어",
+    "ipa": "/pɹitˈɛntʃəs/",
+    "kind": "word",
+    "gloss": "making claim to or creating an appearance of (often undeserved) importance or distinction",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01849288-a"
+      ]
+    }
+  },
+  {
+    "id": "d-sift",
+    "word": "sift",
+    "meaning": "살펴서 추리다; 체로 치다; 꼼꼼히 걸러내다",
+    "sentence": "",
+    "translation": "살펴서 추리다; 체로 치다; 꼼꼼히 걸러내다",
+    "category": "확장 단어",
+    "ipa": "/sˈɪft/",
+    "kind": "word",
+    "gloss": "distinguish and separate out; separate by passing through a sieve or other straining device to separate out coarser elements; check and sort carefully",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00675768-v",
+        "eng-30-01460029-v",
+        "eng-30-01460594-v"
+      ]
+    }
+  },
+  {
+    "id": "d-solicit",
+    "word": "solicit",
+    "meaning": "간청하다; 무언가를 요청하거나 모금하다",
+    "sentence": "",
+    "translation": "간청하다; 무언가를 요청하거나 모금하다",
+    "category": "확장 단어",
+    "ipa": "/səlˈɪsət/",
+    "kind": "word",
+    "gloss": "make a solicitation or petition for something desired; make a solicitation or entreaty for something; request urgently or persistently",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00753734-v",
+        "eng-30-00782057-v"
+      ]
+    }
+  },
+  {
+    "id": "d-profess",
+    "word": "profess",
+    "meaning": "주장하다; 신념을 공언하다; 솔직히 밝히다",
+    "sentence": "",
+    "translation": "주장하다; 신념을 공언하다; 솔직히 밝히다",
+    "category": "확장 단어",
+    "ipa": "/pɹəfˈɛs/",
+    "kind": "word",
+    "gloss": "state insincerely; confess one's faith in, or allegiance to; state freely",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00756649-v",
+        "eng-30-00760735-v",
+        "eng-30-01010690-v"
+      ]
+    }
+  },
+  {
+    "id": "d-plead",
+    "word": "plead",
+    "meaning": "간청하다; 법정에서 유무죄를 답변하다; 항변 사유로 내세우다",
+    "sentence": "",
+    "translation": "간청하다; 법정에서 유무죄를 답변하다; 항변 사유로 내세우다",
+    "category": "확장 단어",
+    "ipa": "/plˈid/",
+    "kind": "word",
+    "gloss": "appeal or request earnestly; enter a plea, as in courts of law; offer as an excuse or plea",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00759501-v",
+        "eng-30-00760576-v",
+        "eng-30-00894365-v"
+      ]
+    }
+  },
+  {
+    "id": "d-evade",
+    "word": "evade",
+    "meaning": "책임 등을 회피하다; 이해나 설명을 벗어나다",
+    "sentence": "",
+    "translation": "책임 등을 회피하다; 이해나 설명을 벗어나다",
+    "category": "확장 단어",
+    "ipa": "/əvˈeɪd/",
+    "kind": "word",
+    "gloss": "avoid or try to avoid fulfilling, answering, or performing (duties, questions, or issues); escape, either physically or mentally",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00809654-v",
+        "eng-30-02074377-v"
+      ]
+    }
+  },
+  {
+    "id": "d-attest",
+    "word": "attest",
+    "meaning": "진위를 증명하다; 사용례를 확인하다; 증거가 되다",
+    "sentence": "",
+    "translation": "진위를 증명하다; 사용례를 확인하다; 증거가 되다",
+    "category": "확장 단어",
+    "ipa": "/ətˈɛst/",
+    "kind": "word",
+    "gloss": "authenticate, affirm to be true, genuine, or correct, as in an official capacity; establish or verify the usage of; provide evidence for; stand as proof of; show by one's behavior, attitude, or external attributes",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00820352-v",
+        "eng-30-00820611-v",
+        "eng-30-00820976-v"
+      ]
+    }
+  },
+  {
+    "id": "d-induct",
+    "word": "induct",
+    "meaning": "입문시키다; 공식적으로 취임시키다; 회원으로 받아들이다",
+    "sentence": "",
+    "translation": "입문시키다; 공식적으로 취임시키다; 회원으로 받아들이다",
+    "category": "확장 단어",
+    "ipa": "/ɪndˈʌkt/",
+    "kind": "word",
+    "gloss": "introduce or initiate; place ceremoniously or formally in an office or position; admit as a member",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00829761-v",
+        "eng-30-02384275-v",
+        "eng-30-02384554-v"
+      ]
+    }
+  },
+  {
+    "id": "d-dissimilar",
+    "word": "dissimilar",
+    "meaning": "서로 다른; 비슷하지 않은",
+    "sentence": "",
+    "translation": "서로 다른; 비슷하지 않은",
+    "category": "확장 단어",
+    "ipa": "/dɪssˈɪmələɹ/",
+    "kind": "word",
+    "gloss": "not similar",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-02073113-a"
+      ]
+    }
+  },
+  {
+    "id": "d-symbolize",
+    "word": "symbolize",
+    "meaning": "상징하다; 상징으로 표현하다",
+    "sentence": "",
+    "translation": "상징하다; 상징으로 표현하다",
+    "category": "확장 단어",
+    "ipa": "/sˈɪmbəlˌaɪz/",
+    "kind": "word",
+    "gloss": "express indirectly by an image, form, or model; be a symbol; represent or identify by using a symbol; use symbols",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00836236-v",
+        "eng-30-00987597-v"
+      ]
+    }
+  },
+  {
+    "id": "d-condemn",
+    "word": "condemn",
+    "meaning": "사용 부적합 판정을 내리다; 형을 선고하다; 공익 목적으로 토지를 수용하다",
+    "sentence": "",
+    "translation": "사용 부적합 판정을 내리다; 형을 선고하다; 공익 목적으로 토지를 수용하다",
+    "category": "확장 단어",
+    "ipa": "/kəndˈɛm/",
+    "kind": "word",
+    "gloss": "declare or judge unfit for use or habitation; pronounce a sentence on (somebody) in a court of law; appropriate (property) for public use",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00856578-v",
+        "eng-30-00906735-v",
+        "eng-30-02273768-v"
+      ]
+    }
+  },
+  {
+    "id": "d-vindicate",
+    "word": "vindicate",
+    "meaning": "정당성을 입증하다; 결백을 밝히다; 권리를 옹호하다",
+    "sentence": "",
+    "translation": "정당성을 입증하다; 결백을 밝히다; 권리를 옹호하다",
+    "category": "확장 단어",
+    "ipa": "/vˈɪndəkˌeɪt/",
+    "kind": "word",
+    "gloss": "show to be right by providing justification or proof; clear of accusation, blame, suspicion, or doubt with supporting proof; maintain, uphold, or defend",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00896141-v",
+        "eng-30-00904494-v",
+        "eng-30-00904690-v"
+      ]
+    }
+  },
+  {
+    "id": "d-meaningless",
+    "word": "meaningless",
+    "meaning": "무의미한; 알맹이가 없는",
+    "sentence": "",
+    "translation": "무의미한; 알맹이가 없는",
+    "category": "확장 단어",
+    "ipa": "/mˈinɪŋləs/",
+    "kind": "word",
+    "gloss": "having no meaning or direction or purpose",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01497736-a"
+      ]
+    }
+  },
+  {
+    "id": "d-devour",
+    "word": "devour",
+    "meaning": "게걸스럽게 먹다; 완전히 집어삼키다; 탐독하다",
+    "sentence": "",
+    "translation": "게걸스럽게 먹다; 완전히 집어삼키다; 탐독하다",
+    "category": "확장 단어",
+    "ipa": "/dəvˈaʊəɹ/",
+    "kind": "word",
+    "gloss": "eat greedily; destroy completely; enjoy avidly",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01196653-v",
+        "eng-30-01565360-v",
+        "eng-30-01820798-v"
+      ]
+    }
+  },
+  {
+    "id": "d-detach",
+    "word": "detach",
+    "meaning": "떼어 내다; 분리되다; 부대를 분리해 파견하다",
+    "sentence": "",
+    "translation": "떼어 내다; 분리되다; 부대를 분리해 파견하다",
+    "category": "확장 단어",
+    "ipa": "/dətˈætʃ/",
+    "kind": "word",
+    "gloss": "cause to become detached or separated; take off; come to be detached; separate (a small unit) from a larger, especially for a special assignment",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01298668-v",
+        "eng-30-01299758-v",
+        "eng-30-02031622-v"
+      ]
+    }
+  },
+  {
+    "id": "d-excavate",
+    "word": "excavate",
+    "meaning": "파내다; 구멍을 파다; 파서 발굴하다",
+    "sentence": "",
+    "translation": "파내다; 구멍을 파다; 파서 발굴하다",
+    "category": "확장 단어",
+    "ipa": "/ˈɛkskəvˌeɪt/",
+    "kind": "word",
+    "gloss": "remove the inner part or the core of; form by hollowing; recover through digging",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01310660-v",
+        "eng-30-01311378-v",
+        "eng-30-02143539-v"
+      ]
+    }
+  },
+  {
+    "id": "d-engrave",
+    "word": "engrave",
+    "meaning": "새기다; 각인하다; 인쇄용 판을 판각하다",
+    "sentence": "",
+    "translation": "새기다; 각인하다; 인쇄용 판을 판각하다",
+    "category": "확장 단어",
+    "ipa": "/ɪnɡɹˈeɪv/",
+    "kind": "word",
+    "gloss": "carve, cut, or etch into a material or surface; carve or cut a design or letters into; carve or cut into a block used for printing or print from such a block",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01321895-v",
+        "eng-30-01322223-v",
+        "eng-30-01749790-v"
+      ]
+    }
+  },
+  {
+    "id": "d-relinquish",
+    "word": "relinquish",
+    "meaning": "손을 놓다; 소유물이나 권리를 내주다; 생각을 버리다",
+    "sentence": "",
+    "translation": "손을 놓다; 소유물이나 권리를 내주다; 생각을 버리다",
+    "category": "확장 단어",
+    "ipa": "/ɹəlˈɪŋkwɪʃ/",
+    "kind": "word",
+    "gloss": "release, as from one's grip; part with a possession or right; do without or cease to hold or adhere to",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01474550-v",
+        "eng-30-02316304-v",
+        "eng-30-02534062-v"
+      ]
+    }
+  },
+  {
+    "id": "d-unprofessional",
+    "word": "unprofessional",
+    "meaning": "전문적이지 않은; 전문가답지 못한",
+    "sentence": "",
+    "translation": "전문적이지 않은; 전문가답지 못한",
+    "category": "확장 단어",
+    "ipa": "/ˌʌnpɹəfˈɛʃənəl/",
+    "kind": "word",
+    "gloss": "not characteristic of or befitting a profession or one engaged in a profession",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01870321-a"
+      ]
+    }
+  },
+  {
+    "id": "d-shaky",
+    "word": "shaky",
+    "meaning": "위태로운; 흔들리는; 휘청거리는",
+    "sentence": "",
+    "translation": "위태로운; 흔들리는; 휘청거리는",
+    "category": "확장 단어",
+    "ipa": "/ʃˈeɪki/",
+    "kind": "word",
+    "gloss": "not secure; beset with difficulties; inclined to shake as from weakness or defect; vibrating slightly and irregularly; as e.g. with fear or cold or like the leaves of an aspen in a breeze",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-02095037-s",
+        "eng-30-02292797-s",
+        "eng-30-02304565-s"
+      ]
+    }
+  },
+  {
+    "id": "d-recast",
+    "word": "recast",
+    "meaning": "이미지를 새로 만들다; 다시 주조하다; 다른 배역으로 바꾸다",
+    "sentence": "",
+    "translation": "이미지를 새로 만들다; 다시 주조하다; 다른 배역으로 바꾸다",
+    "category": "확장 단어",
+    "ipa": "/ɹikˈæst/",
+    "kind": "word",
+    "gloss": "cast or model anew; cast again; cast again, in a different role",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01658586-v",
+        "eng-30-01663205-v",
+        "eng-30-01710934-v"
+      ]
+    }
+  },
+  {
+    "id": "d-unsatisfactory",
+    "word": "unsatisfactory",
+    "meaning": "만족스럽지 못한; 불만족스러운",
+    "sentence": "",
+    "translation": "만족스럽지 못한; 불만족스러운",
+    "category": "확장 단어",
+    "ipa": "/ˌʌnsˌæɾəsfˈæktəɹi/",
+    "kind": "word",
+    "gloss": "not giving satisfaction",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-02082218-a"
+      ]
+    }
+  },
+  {
+    "id": "d-ascend",
+    "word": "ascend",
+    "meaning": "올라가다; 위쪽으로 뻗다; 왕위에 오르다",
+    "sentence": "",
+    "translation": "올라가다; 위쪽으로 뻗다; 왕위에 오르다",
+    "category": "확장 단어",
+    "ipa": "/əsˈɛnd/",
+    "kind": "word",
+    "gloss": "travel up,; slope upwards; become king or queen",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01969216-v",
+        "eng-30-02037472-v",
+        "eng-30-02381571-v"
+      ]
+    }
+  },
+  {
+    "id": "d-banish",
+    "word": "banish",
+    "meaning": "몰아내다; 떨쳐 버리다; 추방하다",
+    "sentence": "",
+    "translation": "몰아내다; 떨쳐 버리다; 추방하다",
+    "category": "확장 단어",
+    "ipa": "/bˈænɪʃ/",
+    "kind": "word",
+    "gloss": "drive away; expel, as if by official decree",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-02003359-v",
+        "eng-30-02503803-v"
+      ]
+    }
+  },
+  {
+    "id": "d-solemn",
+    "word": "solemn",
+    "meaning": "진지한; 엄숙한; 근엄한",
+    "sentence": "",
+    "translation": "진지한; 엄숙한; 근엄한",
+    "category": "확장 단어",
+    "ipa": "/sˈɑləm/",
+    "kind": "word",
+    "gloss": "characterized by a firm and humorless belief in the validity of your opinions; dignified and somber in manner or character and committed to keeping promises",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-02118840-s",
+        "eng-30-02119213-s"
+      ]
+    }
+  },
+  {
+    "id": "d-lavish",
+    "word": "lavish",
+    "meaning": "아낌없이 주는; 칭찬에 후한; 호화롭고 풍성한",
+    "sentence": "",
+    "translation": "아낌없이 주는; 칭찬에 후한; 호화롭고 풍성한",
+    "category": "확장 단어",
+    "ipa": "/lˈævɪʃ/",
+    "kind": "word",
+    "gloss": "very generous; characterized by extravagance and profusion",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01111965-s",
+        "eng-30-02025274-s"
+      ]
+    }
+  },
+  {
+    "id": "d-inherit",
+    "word": "inherit",
+    "meaning": "상속받다; 유전으로 물려받다; 전임자에게서 넘겨받다",
+    "sentence": "",
+    "translation": "상속받다; 유전으로 물려받다; 전임자에게서 넘겨받다",
+    "category": "확장 단어",
+    "ipa": "/ɪnhˈɛɹət/",
+    "kind": "word",
+    "gloss": "obtain from someone after their death; receive by genetic transmission; receive from a predecessor",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-02315525-v",
+        "eng-30-02315759-v",
+        "eng-30-02315938-v"
+      ]
+    }
+  },
+  {
+    "id": "d-stagnate",
+    "word": "stagnate",
+    "meaning": "흐르지 않고 고이다; 고이게 하다; 발전 없이 정체되다",
+    "sentence": "",
+    "translation": "흐르지 않고 고이다; 고이게 하다; 발전 없이 정체되다",
+    "category": "확장 단어",
+    "ipa": "/stˈæɡnˌeɪt/",
+    "kind": "word",
+    "gloss": "cease to flow; stand without moving; cause to stagnate; stand still",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-02724835-v",
+        "eng-30-02725067-v",
+        "eng-30-02725286-v"
+      ]
+    }
+  },
+  {
+    "id": "d-inhabit",
+    "word": "inhabit",
+    "meaning": "거주하다; 깃들어 있다; 마음속에 자리 잡다",
+    "sentence": "",
+    "translation": "거주하다; 깃들어 있다; 마음속에 자리 잡다",
+    "category": "확장 단어",
+    "ipa": "/ɪnhˈæbət/",
+    "kind": "word",
+    "gloss": "inhabit or live in; be an inhabitant of; be present in; exist or be situated within",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-02649830-v",
+        "eng-30-02654416-v",
+        "eng-30-02755773-v"
+      ]
+    }
+  },
+  {
+    "id": "d-capricious",
+    "word": "capricious",
+    "meaning": "변덕스러운; 변화무쌍한",
+    "sentence": "",
+    "translation": "변덕스러운; 변화무쌍한",
+    "category": "확장 단어",
+    "ipa": "/kəpɹˈɪʃəs/",
+    "kind": "word",
+    "gloss": "determined by chance or impulse or whim rather than by necessity or reason; changeable",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00719442-s",
+        "eng-30-01842304-s"
+      ]
+    }
+  },
+  {
+    "id": "d-temperamental",
+    "word": "temperamental",
+    "meaning": "작동이 불안정한; 감정 기복이 심한; 기질에서 비롯된",
+    "sentence": "",
+    "translation": "작동이 불안정한; 감정 기복이 심한; 기질에서 비롯된",
+    "category": "확장 단어",
+    "ipa": "/tˌɛmpəɹəmˈɛntəl/",
+    "kind": "word",
+    "gloss": "likely to perform unpredictably- Osbert Lancaster; subject to sharply varying moods; relating to or caused by temperament",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00725227-s",
+        "eng-30-00856325-s",
+        "eng-30-02810552-a"
+      ]
+    }
+  },
+  {
+    "id": "d-unsound",
+    "word": "unsound",
+    "meaning": "재정적으로 건전하지 않은; 구조가 부실한; 논리가 잘못된",
+    "sentence": "",
+    "translation": "재정적으로 건전하지 않은; 구조가 부실한; 논리가 잘못된",
+    "category": "확장 단어",
+    "ipa": "/ˌʌnsˈaʊnd/",
+    "kind": "word",
+    "gloss": "not sound financially; not in good condition; damaged or decayed; containing or based on a fallacy",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-02274253-a",
+        "eng-30-02275629-a",
+        "eng-30-02500179-s"
+      ]
+    }
+  },
+  {
+    "id": "d-arduous",
+    "word": "arduous",
+    "meaning": "고된; 몹시 힘든",
+    "sentence": "",
+    "translation": "고된; 몹시 힘든",
+    "category": "확장 단어",
+    "ipa": "/ˈɑɹdʒəwəs/",
+    "kind": "word",
+    "gloss": "difficult to accomplish; demanding considerable mental effort and skill; characterized by effort to the point of exhaustion; especially physical effort; taxing to the utmost; testing powers of endurance- F.D.Roosevelt",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00745858-s",
+        "eng-30-00836544-s",
+        "eng-30-00837977-s"
+      ]
+    }
+  },
+  {
+    "id": "d-negligent",
+    "word": "negligent",
+    "meaning": "보살핌을 소홀히 하는; 부주의한; 태만한",
+    "sentence": "",
+    "translation": "보살핌을 소홀히 하는; 부주의한; 태만한",
+    "category": "확장 단어",
+    "ipa": "/nˈɛɡlədʒənt/",
+    "kind": "word",
+    "gloss": "characterized by neglect and undue lack of concern",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00754873-a"
+      ]
+    }
+  },
+  {
+    "id": "d-tactful",
+    "word": "tactful",
+    "meaning": "사려 깊은; 상황에 맞게 말과 행동을 잘하는",
+    "sentence": "",
+    "translation": "사려 깊은; 상황에 맞게 말과 행동을 잘하는",
+    "category": "확장 단어",
+    "ipa": "/tˈæktfəl/",
+    "kind": "word",
+    "gloss": "showing skill and sensitivity in dealing with people; having or showing a sense of what is fitting and considerate in dealing with others",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00759169-s",
+        "eng-30-02384383-a"
+      ]
+    }
+  },
+  {
+    "id": "d-devious",
+    "word": "devious",
+    "meaning": "길이 구불구불한; 수단이 교활한; 속을 알 수 없는",
+    "sentence": "",
+    "translation": "길이 구불구불한; 수단이 교활한; 속을 알 수 없는",
+    "category": "확장 단어",
+    "ipa": "/dˈiviəs/",
+    "kind": "word",
+    "gloss": "deviating from a straight course; indirect in departing from the accepted or proper way; misleading; characterized by insincerity or deceit; evasive",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00763013-s",
+        "eng-30-00768098-s",
+        "eng-30-02466382-s"
+      ]
+    }
+  },
+  {
+    "id": "d-tortuous",
+    "word": "tortuous",
+    "meaning": "뒤얽힌; 복잡한; 구불구불한",
+    "sentence": "",
+    "translation": "뒤얽힌; 복잡한; 구불구불한",
+    "category": "확장 단어",
+    "ipa": "/tˈɔɹtʃəwəs/",
+    "kind": "word",
+    "gloss": "not straightforward; highly complex or intricate and occasionally devious- Sir Walter Scott; marked by repeated turns and bends",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00769121-s",
+        "eng-30-02176841-s",
+        "eng-30-02313784-s"
+      ]
+    }
+  },
+  {
+    "id": "d-discerning",
+    "word": "discerning",
+    "meaning": "통찰력 있는; 안목과 분별력이 뛰어난",
+    "sentence": "",
+    "translation": "통찰력 있는; 안목과 분별력이 뛰어난",
+    "category": "확장 단어",
+    "ipa": "/dəsˈɜɹnɪŋ/",
+    "kind": "word",
+    "gloss": "having or revealing keen insight and good judgment; able to make or detect effects of great subtlety; sensitive",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00771373-a",
+        "eng-30-00775135-s"
+      ]
+    }
+  },
+  {
+    "id": "d-appreciative",
+    "word": "appreciative",
+    "meaning": "가치를 알아보는; 호평하는; 고마워하는",
+    "sentence": "",
+    "translation": "가치를 알아보는; 호평하는; 고마워하는",
+    "category": "확장 단어",
+    "ipa": "/əpɹˈiʃiəɾɪv/",
+    "kind": "word",
+    "gloss": "having or showing appreciation or a favorable critical judgment or opinion; feeling or expressive of gratitude",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00774676-s",
+        "eng-30-01146732-s"
+      ]
+    }
+  },
+  {
+    "id": "d-indistinct",
+    "word": "indistinct",
+    "meaning": "흐릿한; 어렴풋한; 막연한",
+    "sentence": "",
+    "translation": "흐릿한; 어렴풋한; 막연한",
+    "category": "확장 단어",
+    "ipa": "/ˌɪndəstˈɪŋkt/",
+    "kind": "word",
+    "gloss": "not clearly defined or easy to perceive or understand",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00781168-a"
+      ]
+    }
+  },
+  {
+    "id": "d-oppressive",
+    "word": "oppressive",
+    "meaning": "억압적인; 답답한; 마음을 짓누르는",
+    "sentence": "",
+    "translation": "억압적인; 답답한; 마음을 짓누르는",
+    "category": "확장 단어",
+    "ipa": "/əpɹˈɛsɪv/",
+    "kind": "word",
+    "gloss": "marked by unjust severity or arbitrary behavior; weighing heavily on the senses or spirit",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00788474-s",
+        "eng-30-01189998-s"
+      ]
+    }
+  },
+  {
+    "id": "d-submissive",
+    "word": "submissive",
+    "meaning": "순종적인; 고분고분한",
+    "sentence": "",
+    "translation": "순종적인; 고분고분한",
+    "category": "확장 단어",
+    "ipa": "/səbmˈɪsɪv/",
+    "kind": "word",
+    "gloss": "inclined or willing to submit to orders or wishes of others or showing such inclination",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00788821-a"
+      ]
+    }
+  },
+  {
+    "id": "d-meek",
+    "word": "meek",
+    "meaning": "온순한; 순종적인; 겸손한",
+    "sentence": "",
+    "translation": "온순한; 순종적인; 겸손한",
+    "category": "확장 단어",
+    "ipa": "/mˈik/",
+    "kind": "word",
+    "gloss": "evidencing little spirit or courage; overly submissive or compliant- Orville Prescott; humble in spirit or manner; suggesting retiring mildness or even cowed submissiveness; very docile- Langston Hughes",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00789494-s",
+        "eng-30-01893510-s",
+        "eng-30-02328916-s"
+      ]
+    }
+  },
+  {
+    "id": "d-supreme",
+    "word": "supreme",
+    "meaning": "최고의; 극도의",
+    "sentence": "",
+    "translation": "최고의; 극도의",
+    "category": "확장 단어",
+    "ipa": "/səpɹˈim/",
+    "kind": "word",
+    "gloss": "greatest in status or authority or power; greatest or maximal in degree; extreme; highest in excellence or achievement",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00792641-s",
+        "eng-30-01495912-s",
+        "eng-30-02344512-s"
+      ]
+    }
+  },
+  {
+    "id": "d-disorderly",
+    "word": "disorderly",
+    "meaning": "질서를 지키지 않는; 어질러진",
+    "sentence": "",
+    "translation": "질서를 지키지 않는; 어질러진",
+    "category": "확장 단어",
+    "ipa": "/dɪsˈɔɹdəɹli/",
+    "kind": "word",
+    "gloss": "undisciplined and unruly; in utter disorder",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01666275-a",
+        "eng-30-02425529-s"
+      ]
+    }
+  },
+  {
+    "id": "d-uneventful",
+    "word": "uneventful",
+    "meaning": "별다른 일이 없는; 별 탈 없이 순조로운",
+    "sentence": "",
+    "translation": "별다른 일이 없는; 별 탈 없이 순조로운",
+    "category": "확장 단어",
+    "ipa": "/ˌʌnəvˈɛntfəl/",
+    "kind": "word",
+    "gloss": "marked by no noteworthy or significant events",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00804502-a"
+      ]
+    }
+  },
+  {
+    "id": "d-obligatory",
+    "word": "obligatory",
+    "meaning": "의무적인; 반드시 해야 하는; 관례상 요구되는",
+    "sentence": "",
+    "translation": "의무적인; 반드시 해야 하는; 관례상 요구되는",
+    "category": "확장 단어",
+    "ipa": "/əblˈɪɡətˌɔɹi/",
+    "kind": "word",
+    "gloss": "morally or legally constraining or binding; required by obligation or compulsion or convention",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00848074-a",
+        "eng-30-01580968-s"
+      ]
+    }
+  },
+  {
+    "id": "d-indispensable",
+    "word": "indispensable",
+    "meaning": "불가피한; 필수적인; 없어서는 안 되는",
+    "sentence": "",
+    "translation": "불가피한; 필수적인; 없어서는 안 되는",
+    "category": "확장 단어",
+    "ipa": "/ˌɪndəspˈɛnsəbəl/",
+    "kind": "word",
+    "gloss": "unavoidable; not to be dispensed with; essential; absolutely necessary; vitally necessary",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00849108-s",
+        "eng-30-00903668-a",
+        "eng-30-01580306-s"
+      ]
+    }
+  },
+  {
+    "id": "d-ineligible",
+    "word": "ineligible",
+    "meaning": "자격이 없는; 규칙상 허용되지 않는",
+    "sentence": "",
+    "translation": "자격이 없는; 규칙상 허용되지 않는",
+    "category": "확장 단어",
+    "ipa": "/ɪnˈɛlədʒəbəl/",
+    "kind": "word",
+    "gloss": "not eligible; prohibited by official rules",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00852988-a",
+        "eng-30-01404042-s"
+      ]
+    }
+  },
+  {
+    "id": "d-snappy",
+    "word": "snappy",
+    "meaning": "빠르고 경쾌한; 상쾌하게 쌀쌀한; 재치 있고 세련된",
+    "sentence": "",
+    "translation": "빠르고 경쾌한; 상쾌하게 쌀쌀한; 재치 있고 세련된",
+    "category": "확장 단어",
+    "ipa": "/snˈæpi/",
+    "kind": "word",
+    "gloss": "quick and energetic; pleasantly cold and invigorating; smart and fashionable",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00874226-s",
+        "eng-30-01252714-s",
+        "eng-30-02280680-s"
+      ]
+    }
+  },
+  {
+    "id": "d-vigorous",
+    "word": "vigorous",
+    "meaning": "활기찬; 힘찬; 활발한",
+    "sentence": "",
+    "translation": "활기찬; 힘찬; 활발한",
+    "category": "확장 단어",
+    "ipa": "/vˈɪɡəɹəs/",
+    "kind": "word",
+    "gloss": "characterized by forceful and energetic action or activity",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00875422-s"
+      ]
+    }
+  },
+  {
+    "id": "d-marketable",
+    "word": "marketable",
+    "meaning": "판매할 수 있는; 고용시장에서 수요가 있는; 팔 만한",
+    "sentence": "",
+    "translation": "판매할 수 있는; 고용시장에서 수요가 있는; 팔 만한",
+    "category": "확장 단어",
+    "ipa": "/mˈɑɹkəɾəbəl/",
+    "kind": "word",
+    "gloss": "capable of being marketed; being in demand by especially employers; fit to be offered for sale",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00877119-s",
+        "eng-30-02061998-s",
+        "eng-30-02062133-s"
+      ]
+    }
+  },
+  {
+    "id": "d-evasive",
+    "word": "evasive",
+    "meaning": "요점을 피하는; 위험을 회피하는",
+    "sentence": "",
+    "translation": "요점을 피하는; 위험을 회피하는",
+    "category": "확장 단어",
+    "ipa": "/əvˈeɪsɪv/",
+    "kind": "word",
+    "gloss": "deliberately vague or ambiguous; avoiding or escaping from difficulty or danger especially enemy fire",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00896182-s",
+        "eng-30-01888284-s"
+      ]
+    }
+  },
+  {
+    "id": "d-unequivocal",
+    "word": "unequivocal",
+    "meaning": "명백한; 분명한; 확실한",
+    "sentence": "",
+    "translation": "명백한; 분명한; 확실한",
+    "category": "확장 단어",
+    "ipa": "/ˌʌnəkwˈɪvəkəl/",
+    "kind": "word",
+    "gloss": "admitting of no doubt or misunderstanding; having only one meaning or interpretation and leading to only one conclusion",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00896555-a"
+      ]
+    }
+  },
+  {
+    "id": "d-unquestionable",
+    "word": "unquestionable",
+    "meaning": "의심할 여지가 없는; 진품이 확실한; 이의를 제기할 수 없는",
+    "sentence": "",
+    "translation": "의심할 여지가 없는; 진품이 확실한; 이의를 제기할 수 없는",
+    "category": "확장 단어",
+    "ipa": "/ˌʌnkwˈɛstʃənəbəl/",
+    "kind": "word",
+    "gloss": "not open to question; not counterfeit or copied; incapable of being questioned",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00897363-s",
+        "eng-30-01115635-s",
+        "eng-30-01918184-a"
+      ]
+    }
+  },
+  {
+    "id": "d-admirable",
+    "word": "admirable",
+    "meaning": "감탄할 만한; 훌륭한; 존경할 만한",
+    "sentence": "",
+    "translation": "감탄할 만한; 훌륭한; 존경할 만한",
+    "category": "확장 단어",
+    "ipa": "/ˈædməɹəbəl/",
+    "kind": "word",
+    "gloss": "deserving of the highest esteem or admiration; inspiring admiration or approval",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00904290-s",
+        "eng-30-01807605-s"
+      ]
+    }
+  },
+  {
+    "id": "d-eerie",
+    "word": "eerie",
+    "meaning": "으스스한; 기묘한",
+    "sentence": "",
+    "translation": "으스스한; 기묘한",
+    "category": "확장 단어",
+    "ipa": "/ˈɪɹi/",
+    "kind": "word",
+    "gloss": "inspiring a feeling of fear; strange and frightening; suggestive of the supernatural; mysterious",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00968522-s",
+        "eng-30-01575299-s"
+      ]
+    }
+  },
+  {
+    "id": "d-exotic",
+    "word": "exotic",
+    "meaning": "이색적인; 이국적인; 외래의",
+    "sentence": "",
+    "translation": "이색적인; 이국적인; 외래의",
+    "category": "확장 단어",
+    "ipa": "/ɪɡzˈɑɾɪk/",
+    "kind": "word",
+    "gloss": "strikingly strange or unusual; being or from or characteristic of another place or part of the world",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00968730-s",
+        "eng-30-01035007-s"
+      ]
+    }
+  },
+  {
+    "id": "d-quaint",
+    "word": "quaint",
+    "meaning": "흥미롭게 색다른; 별난; 고풍스러운",
+    "sentence": "",
+    "translation": "흥미롭게 색다른; 별난; 고풍스러운",
+    "category": "확장 단어",
+    "ipa": "/kwˈeɪnt/",
+    "kind": "word",
+    "gloss": "strange in an interesting or pleasing way; very strange or unusual; odd or even incongruous in character or appearance- Bill Beatty- Sir Walter Scott; attractively old-fashioned (but not necessarily authentic)",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00969556-s",
+        "eng-30-00969763-s",
+        "eng-30-00973192-s"
+      ]
+    }
+  },
+  {
+    "id": "d-meticulous",
+    "word": "meticulous",
+    "meaning": "매우 꼼꼼한; 세밀하고 철저한",
+    "sentence": "",
+    "translation": "매우 꼼꼼한; 세밀하고 철저한",
+    "category": "확장 단어",
+    "ipa": "/mətˈɪkjələs/",
+    "kind": "word",
+    "gloss": "marked by extreme care in treatment of details; marked by precise accordance with details",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00984879-s",
+        "eng-30-01838529-s"
+      ]
+    }
+  },
+  {
+    "id": "d-weighty",
+    "word": "weighty",
+    "meaning": "무거운; 마음을 무겁게 하는; 설득력 있는",
+    "sentence": "",
+    "translation": "무거운; 마음을 무겁게 하는; 설득력 있는",
+    "category": "확장 단어",
+    "ipa": "/wˈeɪɾi/",
+    "kind": "word",
+    "gloss": "having relatively great weight; heavy; weighing heavily on the spirit; causing anxiety or worry; powerfully persuasive",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01187611-a",
+        "eng-30-01190168-s",
+        "eng-30-01770392-s"
+      ]
+    }
+  },
+  {
+    "id": "d-slender",
+    "word": "slender",
+    "meaning": "가냘픈; 양이 적은; 가늘고 긴",
+    "sentence": "",
+    "translation": "가냘픈; 양이 적은; 가늘고 긴",
+    "category": "확장 단어",
+    "ipa": "/slˈɛndəɹ/",
+    "kind": "word",
+    "gloss": "being of delicate or slender build- Frank Norris; small in quantity; having little width in proportion to the length or height",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00990855-s",
+        "eng-30-01394744-s",
+        "eng-30-02415025-s"
+      ]
+    }
+  },
+  {
+    "id": "d-unfavorable",
+    "word": "unfavorable",
+    "meaning": "진행을 방해하는; 불리한; 호의적이지 않은",
+    "sentence": "",
+    "translation": "진행을 방해하는; 불리한; 호의적이지 않은",
+    "category": "확장 단어",
+    "ipa": "/ˌʌnfˈeɪvəɹəbəl/",
+    "kind": "word",
+    "gloss": "(of winds or weather) tending to hinder or oppose; not encouraging or approving or pleasing,; not favorable",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00995468-a",
+        "eng-30-00996448-a",
+        "eng-30-01129644-s"
+      ]
+    }
+  },
+  {
+    "id": "d-indulgent",
+    "word": "indulgent",
+    "meaning": "호의적인; 지나치게 너그러운; 응석을 잘 받아 주는",
+    "sentence": "",
+    "translation": "호의적인; 지나치게 너그러운; 응석을 잘 받아 주는",
+    "category": "확장 단어",
+    "ipa": "/ɪndˈʌldʒənt/",
+    "kind": "word",
+    "gloss": "being favorably inclined; characterized by or given to yielding to the wishes of someone; tolerant or lenient",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00996343-s",
+        "eng-30-01297315-a",
+        "eng-30-01763159-s"
+      ]
+    }
+  },
+  {
+    "id": "d-clumsy",
+    "word": "clumsy",
+    "meaning": "표현이 어색한; 동작이 서투른; 일솜씨가 부족한",
+    "sentence": "",
+    "translation": "표현이 어색한; 동작이 서투른; 일솜씨가 부족한",
+    "category": "확장 단어",
+    "ipa": "/klˈʌmzi/",
+    "kind": "word",
+    "gloss": "not elegant or graceful in expression; lacking grace in movement or posture; showing lack of skill or aptitude",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01001180-s",
+        "eng-30-01140896-s",
+        "eng-30-02229324-s"
+      ]
+    }
+  },
+  {
+    "id": "d-limitless",
+    "word": "limitless",
+    "meaning": "한없는; 끝이 없는",
+    "sentence": "",
+    "translation": "한없는; 끝이 없는",
+    "category": "확장 단어",
+    "ipa": "/lˈɪmətləs/",
+    "kind": "word",
+    "gloss": "seemingly boundless in amount, number, degree, or especially extent; having no limits in range or scope- Philip Rahv; without limits in extent or size or quantity",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01007657-s",
+        "eng-30-01415605-a",
+        "eng-30-01499269-s"
+      ]
+    }
+  },
+  {
+    "id": "d-inflexible",
+    "word": "inflexible",
+    "meaning": "잘 휘지 않는; 확고한; 융통성 없는",
+    "sentence": "",
+    "translation": "잘 휘지 않는; 확고한; 융통성 없는",
+    "category": "확장 단어",
+    "ipa": "/ɪnflˈɛksəbəl/",
+    "kind": "word",
+    "gloss": "resistant to being bent; incapable of change; incapable of adapting or changing to meet circumstances",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01023289-a",
+        "eng-30-01024597-a",
+        "eng-30-01029151-s"
+      ]
+    }
+  },
+  {
+    "id": "d-unsteady",
+    "word": "unsteady",
+    "meaning": "불안정한; 흔들리는; 떨리는",
+    "sentence": "",
+    "translation": "불안정한; 흔들리는; 떨리는",
+    "category": "확장 단어",
+    "ipa": "/ˌʌnstˈɛdi/",
+    "kind": "word",
+    "gloss": "not firmly or solidly positioned; subject to change or variation",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01061310-s",
+        "eng-30-02303077-a"
+      ]
+    }
+  },
+  {
+    "id": "d-icy",
+    "word": "icy",
+    "meaning": "얼음으로 덮인; 몹시 차가운; 냉담한",
+    "sentence": "",
+    "translation": "얼음으로 덮인; 몹시 차가운; 냉담한",
+    "category": "확장 단어",
+    "ipa": "/ˈaɪsi/",
+    "kind": "word",
+    "gloss": "covered with or containing or consisting of ice; extremely cold; devoid of warmth and cordiality; expressive of unfriendliness or disdain",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01079240-s",
+        "eng-30-01252151-s",
+        "eng-30-01258264-s"
+      ]
+    }
+  },
+  {
+    "id": "d-joyless",
+    "word": "joyless",
+    "meaning": "기쁨이 없는; 즐겁지 않은",
+    "sentence": "",
+    "translation": "기쁨이 없는; 즐겁지 않은",
+    "category": "확장 단어",
+    "ipa": "/dʒˈɔɪləs/",
+    "kind": "word",
+    "gloss": "not experiencing or inspiring joy",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01368192-a"
+      ]
+    }
+  },
+  {
+    "id": "d-fraught",
+    "word": "fraught",
+    "meaning": "가득한; 위험을 수반하는; 긴장과 괴로움이 가득한",
+    "sentence": "",
+    "translation": "가득한; 위험을 수반하는; 긴장과 괴로움이 가득한",
+    "category": "확장 단어",
+    "ipa": "/fɹˈɔt/",
+    "kind": "word",
+    "gloss": "filled with or attended with; marked by distress",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01084900-s",
+        "eng-30-02457932-s"
+      ]
+    }
+  },
+  {
+    "id": "d-amiss",
+    "word": "amiss",
+    "meaning": "잘못하여; 부적절하게; 언짢게",
+    "sentence": "",
+    "translation": "잘못하여; 부적절하게; 언짢게",
+    "category": "확장 단어",
+    "ipa": "/əmˈɪs/",
+    "kind": "word",
+    "gloss": "in an improper or mistaken or unfortunate manner; away from the correct or expected course",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00010276-r",
+        "eng-30-00271998-r"
+      ]
+    }
+  },
+  {
+    "id": "d-mediocre",
+    "word": "mediocre",
+    "meaning": "그저 그런; 썩 좋지 않은; 평범한",
+    "sentence": "",
+    "translation": "그저 그런; 썩 좋지 않은; 평범한",
+    "category": "확장 단어",
+    "ipa": "/mˌidiˈoʊkəɹ/",
+    "kind": "word",
+    "gloss": "poor to middling in quality; lacking exceptional quality or ability; moderate to inferior in quality",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01128253-s",
+        "eng-30-01673061-s",
+        "eng-30-02347564-s"
+      ]
+    }
+  },
+  {
+    "id": "d-disrespectful",
+    "word": "disrespectful",
+    "meaning": "존중이 없는; 무례한",
+    "sentence": "",
+    "translation": "존중이 없는; 무례한",
+    "category": "확장 단어",
+    "ipa": "/dˌɪsɹəspˈɛktfəl/",
+    "kind": "word",
+    "gloss": "exhibiting lack of respect; rude and discourteous",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01994602-a"
+      ]
+    }
+  },
+  {
+    "id": "d-wholesome",
+    "word": "wholesome",
+    "meaning": "건강한; 건전한; 몸에 좋은",
+    "sentence": "",
+    "translation": "건강한; 건전한; 몸에 좋은",
+    "category": "확장 단어",
+    "ipa": "/hˈoʊlsəm/",
+    "kind": "word",
+    "gloss": "sound or exhibiting soundness in body or mind; conducive to or characteristic of physical or moral well-being",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01172692-s",
+        "eng-30-02557357-a"
+      ]
+    }
+  },
+  {
+    "id": "d-practically",
+    "word": "practically",
+    "meaning": "거의; 사실상",
+    "sentence": "",
+    "translation": "거의; 사실상",
+    "category": "확장 단어",
+    "ipa": "/pɹˈæktəkəli/",
+    "kind": "word",
+    "gloss": "almost; nearly",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00053744-r"
+      ]
+    }
+  },
+  {
+    "id": "d-peculiarly",
+    "word": "peculiarly",
+    "meaning": "이상하게; 유난히; 특유하게",
+    "sentence": "",
+    "translation": "이상하게; 유난히; 특유하게",
+    "category": "확장 단어",
+    "ipa": "/pəkjˈuljəɹli/",
+    "kind": "word",
+    "gloss": "in a manner differing from the usual or expected; to a distinctly greater extent or degree than is common; uniquely or characteristically- John Knowles",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00035491-r",
+        "eng-30-00084223-r",
+        "eng-30-00248488-r"
+      ]
+    }
+  },
+  {
+    "id": "d-squarely",
+    "word": "squarely",
+    "meaning": "정확히 정면으로; 회피하지 않고; 전적으로",
+    "sentence": "",
+    "translation": "정확히 정면으로; 회피하지 않고; 전적으로",
+    "category": "확장 단어",
+    "ipa": "/skwˈɛɹli/",
+    "kind": "word",
+    "gloss": "firmly and solidly; directly and without evasion; not roundabout",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00051268-r",
+        "eng-30-00051590-r"
+      ]
+    }
+  },
+  {
+    "id": "d-bitterly",
+    "word": "bitterly",
+    "meaning": "분개하여; 몹시; 매섭게",
+    "sentence": "",
+    "translation": "분개하여; 몹시; 매섭게",
+    "category": "확장 단어",
+    "ipa": "/bˈɪɾəɹli/",
+    "kind": "word",
+    "gloss": "with bitterness, in a resentful manner; indicating something hard to accept; extremely and sharply",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00052762-r",
+        "eng-30-00052882-r",
+        "eng-30-00422435-r"
+      ]
+    }
+  },
+  {
+    "id": "d-soundly",
+    "word": "soundly",
+    "meaning": "완전히; 깊이; 푹",
+    "sentence": "",
+    "translation": "완전히; 깊이; 푹",
+    "category": "확장 단어",
+    "ipa": "/sˈaʊndli/",
+    "kind": "word",
+    "gloss": "completely and absolutely (`good' is sometimes used informally for `thoroughly'); deeply or completely",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00057388-r",
+        "eng-30-00057892-r"
+      ]
+    }
+  },
+  {
+    "id": "d-unpalatable",
+    "word": "unpalatable",
+    "meaning": "맛없는; 받아들이기 힘든",
+    "sentence": "",
+    "translation": "맛없는; 받아들이기 힘든",
+    "category": "확장 단어",
+    "ipa": "/ˌʌnpˈæləɾəbəl/",
+    "kind": "word",
+    "gloss": "not pleasant or acceptable to the taste or mind",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01716491-a"
+      ]
+    }
+  },
+  {
+    "id": "d-faintly",
+    "word": "faintly",
+    "meaning": "희미하게; 아주 조금",
+    "sentence": "",
+    "translation": "희미하게; 아주 조금",
+    "category": "확장 단어",
+    "ipa": "/fˈeɪntli/",
+    "kind": "word",
+    "gloss": "to a faint degree or weakly perceived",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00070366-r"
+      ]
+    }
+  },
+  {
+    "id": "d-dearly",
+    "word": "dearly",
+    "meaning": "큰 대가를 치러; 깊이 사랑하여; 간절히",
+    "sentence": "",
+    "translation": "큰 대가를 치러; 깊이 사랑하여; 간절히",
+    "category": "확장 단어",
+    "ipa": "/dˈɪɹli/",
+    "kind": "word",
+    "gloss": "at a great cost; with affection; in a sincere and heartfelt manner",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00077619-r",
+        "eng-30-00077747-r",
+        "eng-30-00077912-r"
+      ]
+    }
+  },
+  {
+    "id": "d-acutely",
+    "word": "acutely",
+    "meaning": "예리하게; 절실히; 매우 날카롭게",
+    "sentence": "",
+    "translation": "예리하게; 절실히; 매우 날카롭게",
+    "category": "확장 단어",
+    "ipa": "/əkjˈutli/",
+    "kind": "word",
+    "gloss": "in a shrewd manner; in an acute manner; changing suddenly in direction and degree",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00272587-r",
+        "eng-30-00502325-r",
+        "eng-30-00503102-r"
+      ]
+    }
+  },
+  {
+    "id": "d-loosely",
+    "word": "loosely",
+    "meaning": "성기게; 힘을 빼고; 느슨하게",
+    "sentence": "",
+    "translation": "성기게; 힘을 빼고; 느슨하게",
+    "category": "확장 단어",
+    "ipa": "/lˈusli/",
+    "kind": "word",
+    "gloss": "knitted in a loose manner; in a relaxed manner; not rigid; in a loose manner",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00153473-r",
+        "eng-30-00179442-r",
+        "eng-30-00511481-r"
+      ]
+    }
+  },
+  {
+    "id": "d-amply",
+    "word": "amply",
+    "meaning": "충분히; 넉넉하게",
+    "sentence": "",
+    "translation": "충분히; 넉넉하게",
+    "category": "확장 단어",
+    "ipa": "/ˈæmpəli/",
+    "kind": "word",
+    "gloss": "sufficiently; more than adequately; to an ample degree or in an ample manner",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00178909-r",
+        "eng-30-00397016-r"
+      ]
+    }
+  },
+  {
+    "id": "d-irregularly",
+    "word": "irregularly",
+    "meaning": "불규칙하게; 불규칙한 모양으로",
+    "sentence": "",
+    "translation": "불규칙하게; 불규칙한 모양으로",
+    "category": "확장 단어",
+    "ipa": "/ɪɹɹˈɛɡjələɹli/",
+    "kind": "word",
+    "gloss": "in an irregular manner; having an irregular form",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00195185-r",
+        "eng-30-00331697-r",
+        "eng-30-00331940-r"
+      ]
+    }
+  },
+  {
+    "id": "d-snugly",
+    "word": "snugly",
+    "meaning": "꼭 맞게; 안전하게 보호되어; 따뜻하고 아늑하게",
+    "sentence": "",
+    "translation": "꼭 맞게; 안전하게 보호되어; 따뜻하고 아늑하게",
+    "category": "확장 단어",
+    "ipa": "/snˈʌɡli/",
+    "kind": "word",
+    "gloss": "fitting closely; safely protected; warmly and comfortably sheltered",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00193316-r",
+        "eng-30-00193407-r",
+        "eng-30-00193511-r"
+      ]
+    }
+  },
+  {
+    "id": "d-hopelessly",
+    "word": "hopelessly",
+    "meaning": "절망하여; 어찌할 도리가 없이; 어쩔 수 없을 정도로",
+    "sentence": "",
+    "translation": "절망하여; 어찌할 도리가 없이; 어쩔 수 없을 정도로",
+    "category": "확장 단어",
+    "ipa": "/hˈoʊpləsli/",
+    "kind": "word",
+    "gloss": "without hope; desperate because there seems no possibility of comfort or success; in a hopeless manner",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00200392-r",
+        "eng-30-00200614-r"
+      ]
+    }
+  },
+  {
+    "id": "d-palpable",
+    "word": "palpable",
+    "meaning": "감각으로 느낄 수 있는; 명백한; 만져서 확인할 수 있는",
+    "sentence": "",
+    "translation": "감각으로 느낄 수 있는; 명백한; 만져서 확인할 수 있는",
+    "category": "확장 단어",
+    "ipa": "/pˈælpəbəl/",
+    "kind": "word",
+    "gloss": "capable of being perceived; especially capable of being handled or touched or felt; can be felt by palpation",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01717117-a",
+        "eng-30-01747713-s"
+      ]
+    }
+  },
+  {
+    "id": "d-underfoot",
+    "word": "underfoot",
+    "meaning": "발밑에; 발에 밟혀; 거추장스럽게",
+    "sentence": "",
+    "translation": "발밑에; 발에 밟혀; 거추장스럽게",
+    "category": "확장 단어",
+    "ipa": "/ˌʌndəɹfˈʊt/",
+    "kind": "word",
+    "gloss": "under the feet; in the way and hindering progress",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00244918-r",
+        "eng-30-00245035-r"
+      ]
+    }
+  },
+  {
+    "id": "d-compactly",
+    "word": "compactly",
+    "meaning": "공간을 적게 차지하도록; 간결하게; 빽빽하게",
+    "sentence": "",
+    "translation": "공간을 적게 차지하도록; 간결하게; 빽빽하게",
+    "category": "확장 단어",
+    "ipa": "/kəmpˈæktli/",
+    "kind": "word",
+    "gloss": "taking up no more space than necessary; with concise and precise brevity; to the point; in a compact manner or state",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00287601-r",
+        "eng-30-00290308-r",
+        "eng-30-00300002-r"
+      ]
+    }
+  },
+  {
+    "id": "d-feeble",
+    "word": "feeble",
+    "meaning": "힘이 미약한; 목소리가 약한; 설득력이 빈약한",
+    "sentence": "",
+    "translation": "힘이 미약한; 목소리가 약한; 설득력이 빈약한",
+    "category": "확장 단어",
+    "ipa": "/fˈibəl/",
+    "kind": "word",
+    "gloss": "lacking strength or vigor; pathetically lacking in force or effectiveness",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-02325097-s",
+        "eng-30-02325304-s"
+      ]
+    }
+  },
+  {
+    "id": "d-serviceable",
+    "word": "serviceable",
+    "meaning": "실용적인; 사용 가능한; 쓸모 있는",
+    "sentence": "",
+    "translation": "실용적인; 사용 가능한; 쓸모 있는",
+    "category": "확장 단어",
+    "ipa": "/sˈɜɹvəsəbəl/",
+    "kind": "word",
+    "gloss": "intended or able to serve a purpose without elaboration; ready for service or able to give long service; capable of being put to good use",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-01835843-s",
+        "eng-30-02123812-a",
+        "eng-30-02496534-s"
+      ]
+    }
+  },
+  {
+    "id": "d-aloft",
+    "word": "aloft",
+    "meaning": "상공에; 하늘 높이; 돛대 위로",
+    "sentence": "",
+    "translation": "상공에; 하늘 높이; 돛대 위로",
+    "category": "확장 단어",
+    "ipa": "/əlˈɔft/",
+    "kind": "word",
+    "gloss": "in the higher atmosphere above the earth; at or to great height; high up in or into the air; at or on or to the masthead or upper rigging of a ship",
+    "source": {
+      "publisher": "Princeton WordNet 3.0",
+      "url": "https://wordnet.princeton.edu/",
+      "wordnetIds": [
+        "eng-30-00498499-r",
+        "eng-30-00498610-r",
+        "eng-30-00499084-r"
+      ]
+    }
   }
 ]

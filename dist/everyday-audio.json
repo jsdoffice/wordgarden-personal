@@ -5006,6 +5006,2506 @@
       "src": "audio/everyday-v1-20.m4a",
       "start": 167.35,
       "end": 170.45
+    },
+    "everyday-1001": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 0.3,
+      "end": 2.475
+    },
+    "everyday-1002": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 2.775,
+      "end": 5.15
+    },
+    "everyday-1003": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 5.45,
+      "end": 7.4
+    },
+    "everyday-1004": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 7.7,
+      "end": 9.575
+    },
+    "everyday-1005": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 9.875,
+      "end": 12.325
+    },
+    "everyday-1006": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 12.625,
+      "end": 14.825
+    },
+    "everyday-1007": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 15.125,
+      "end": 17.15
+    },
+    "everyday-1008": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 17.45,
+      "end": 19.925
+    },
+    "everyday-1009": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 20.225,
+      "end": 23.3
+    },
+    "everyday-1010": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 23.6,
+      "end": 25.45
+    },
+    "everyday-1011": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 25.75,
+      "end": 28.6
+    },
+    "everyday-1012": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 28.9,
+      "end": 31.075
+    },
+    "everyday-1013": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 31.375,
+      "end": 33.7
+    },
+    "everyday-1014": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 34.0,
+      "end": 36.225
+    },
+    "everyday-1015": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 36.525,
+      "end": 39.1
+    },
+    "everyday-1016": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 39.4,
+      "end": 41.775
+    },
+    "everyday-1017": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 42.075,
+      "end": 44.15
+    },
+    "everyday-1018": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 44.45,
+      "end": 46.7
+    },
+    "everyday-1019": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 47.0,
+      "end": 49.15
+    },
+    "everyday-1020": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 49.45,
+      "end": 51.375
+    },
+    "everyday-1021": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 51.675,
+      "end": 54.525
+    },
+    "everyday-1022": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 54.825,
+      "end": 57.075
+    },
+    "everyday-1023": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 57.375,
+      "end": 59.65
+    },
+    "everyday-1024": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 59.95,
+      "end": 62.025
+    },
+    "everyday-1025": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 62.325,
+      "end": 64.375
+    },
+    "everyday-1026": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 64.675,
+      "end": 67.15
+    },
+    "everyday-1027": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 67.45,
+      "end": 69.925
+    },
+    "everyday-1028": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 70.225,
+      "end": 73.125
+    },
+    "everyday-1029": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 73.425,
+      "end": 75.625
+    },
+    "everyday-1030": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 75.925,
+      "end": 78.475
+    },
+    "everyday-1031": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 78.775,
+      "end": 81.475
+    },
+    "everyday-1032": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 81.775,
+      "end": 84.2
+    },
+    "everyday-1033": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 84.5,
+      "end": 86.65
+    },
+    "everyday-1034": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 86.95,
+      "end": 90.575
+    },
+    "everyday-1035": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 90.875,
+      "end": 93.125
+    },
+    "everyday-1036": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 93.425,
+      "end": 95.625
+    },
+    "everyday-1037": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 95.925,
+      "end": 98.9
+    },
+    "everyday-1038": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 99.2,
+      "end": 101.425
+    },
+    "everyday-1039": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 101.725,
+      "end": 106.15
+    },
+    "everyday-1040": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 106.45,
+      "end": 109.515
+    },
+    "everyday-1041": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 109.815,
+      "end": 112.19
+    },
+    "everyday-1042": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 112.49,
+      "end": 115.64
+    },
+    "everyday-1043": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 115.94,
+      "end": 118.915
+    },
+    "everyday-1044": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 119.215,
+      "end": 122.94
+    },
+    "everyday-1045": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 123.24,
+      "end": 125.64
+    },
+    "everyday-1046": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 125.94,
+      "end": 128.115
+    },
+    "everyday-1047": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 128.415,
+      "end": 131.165
+    },
+    "everyday-1048": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 131.465,
+      "end": 134.19
+    },
+    "everyday-1049": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 134.49,
+      "end": 137.515
+    },
+    "everyday-1050": {
+      "src": "audio/everyday-v2-01.m4a",
+      "start": 137.815,
+      "end": 140.565
+    },
+    "everyday-1051": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 0.3,
+      "end": 4.01
+    },
+    "everyday-1052": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 4.31,
+      "end": 6.485
+    },
+    "everyday-1053": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 6.785,
+      "end": 9.46
+    },
+    "everyday-1054": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 9.76,
+      "end": 12.535
+    },
+    "everyday-1055": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 12.835,
+      "end": 16.06
+    },
+    "everyday-1056": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 16.36,
+      "end": 18.235
+    },
+    "everyday-1057": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 18.535,
+      "end": 20.81
+    },
+    "everyday-1058": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 21.11,
+      "end": 23.91
+    },
+    "everyday-1059": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 24.21,
+      "end": 26.51
+    },
+    "everyday-1060": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 26.81,
+      "end": 28.91
+    },
+    "everyday-1061": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 29.21,
+      "end": 31.635
+    },
+    "everyday-1062": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 31.935,
+      "end": 34.485
+    },
+    "everyday-1063": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 34.785,
+      "end": 36.985
+    },
+    "everyday-1064": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 37.285,
+      "end": 39.31
+    },
+    "everyday-1065": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 39.61,
+      "end": 43.035
+    },
+    "everyday-1066": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 43.335,
+      "end": 45.385
+    },
+    "everyday-1067": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 45.685,
+      "end": 48.385
+    },
+    "everyday-1068": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 48.685,
+      "end": 51.01
+    },
+    "everyday-1069": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 51.31,
+      "end": 54.26
+    },
+    "everyday-1070": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 54.56,
+      "end": 57.085
+    },
+    "everyday-1071": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 57.385,
+      "end": 60.56
+    },
+    "everyday-1072": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 60.86,
+      "end": 63.985
+    },
+    "everyday-1073": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 64.285,
+      "end": 66.46
+    },
+    "everyday-1074": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 66.76,
+      "end": 69.06
+    },
+    "everyday-1075": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 69.36,
+      "end": 74.16
+    },
+    "everyday-1076": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 74.46,
+      "end": 76.61
+    },
+    "everyday-1077": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 76.91,
+      "end": 80.635
+    },
+    "everyday-1078": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 80.935,
+      "end": 83.51
+    },
+    "everyday-1079": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 83.81,
+      "end": 86.46
+    },
+    "everyday-1080": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 86.76,
+      "end": 89.885
+    },
+    "everyday-1081": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 90.185,
+      "end": 92.735
+    },
+    "everyday-1082": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 93.035,
+      "end": 95.435
+    },
+    "everyday-1083": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 95.735,
+      "end": 98.135
+    },
+    "everyday-1084": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 98.435,
+      "end": 100.66
+    },
+    "everyday-1085": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 100.96,
+      "end": 103.71
+    },
+    "everyday-1086": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 104.01,
+      "end": 107.06
+    },
+    "everyday-1087": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 107.36,
+      "end": 109.835
+    },
+    "everyday-1088": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 110.135,
+      "end": 112.185
+    },
+    "everyday-1089": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 112.485,
+      "end": 114.685
+    },
+    "everyday-1090": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 114.985,
+      "end": 117.135
+    },
+    "everyday-1091": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 117.435,
+      "end": 121.11
+    },
+    "everyday-1092": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 121.41,
+      "end": 125.01
+    },
+    "everyday-1093": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 125.31,
+      "end": 128.185
+    },
+    "everyday-1094": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 128.485,
+      "end": 131.035
+    },
+    "everyday-1095": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 131.335,
+      "end": 133.16
+    },
+    "everyday-1096": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 133.46,
+      "end": 135.91
+    },
+    "everyday-1097": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 136.21,
+      "end": 138.035
+    },
+    "everyday-1098": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 138.335,
+      "end": 142.185
+    },
+    "everyday-1099": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 142.485,
+      "end": 144.585
+    },
+    "everyday-1100": {
+      "src": "audio/everyday-v2-02.m4a",
+      "start": 144.885,
+      "end": 147.76
+    },
+    "everyday-1101": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 0.3,
+      "end": 2.425
+    },
+    "everyday-1102": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 2.725,
+      "end": 5.28
+    },
+    "everyday-1103": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 5.58,
+      "end": 8.53
+    },
+    "everyday-1104": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 8.83,
+      "end": 11.405
+    },
+    "everyday-1105": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 11.705,
+      "end": 13.58
+    },
+    "everyday-1106": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 13.88,
+      "end": 16.155
+    },
+    "everyday-1107": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 16.455,
+      "end": 18.93
+    },
+    "everyday-1108": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 19.23,
+      "end": 21.855
+    },
+    "everyday-1109": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 22.155,
+      "end": 24.905
+    },
+    "everyday-1110": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 25.205,
+      "end": 27.855
+    },
+    "everyday-1111": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 28.155,
+      "end": 32.085
+    },
+    "everyday-1112": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 32.385,
+      "end": 35.335
+    },
+    "everyday-1113": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 35.635,
+      "end": 38.435
+    },
+    "everyday-1114": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 38.735,
+      "end": 42.61
+    },
+    "everyday-1115": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 42.91,
+      "end": 45.485
+    },
+    "everyday-1116": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 45.785,
+      "end": 49.185
+    },
+    "everyday-1117": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 49.485,
+      "end": 52.635
+    },
+    "everyday-1118": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 52.935,
+      "end": 58.01
+    },
+    "everyday-1119": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 58.31,
+      "end": 60.785
+    },
+    "everyday-1120": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 61.085,
+      "end": 64.385
+    },
+    "everyday-1121": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 64.685,
+      "end": 67.61
+    },
+    "everyday-1122": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 67.91,
+      "end": 71.885
+    },
+    "everyday-1123": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 72.185,
+      "end": 74.76
+    },
+    "everyday-1124": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 75.06,
+      "end": 78.785
+    },
+    "everyday-1125": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 79.085,
+      "end": 81.26
+    },
+    "everyday-1126": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 81.56,
+      "end": 84.06
+    },
+    "everyday-1127": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 84.36,
+      "end": 86.735
+    },
+    "everyday-1128": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 87.035,
+      "end": 89.485
+    },
+    "everyday-1129": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 89.785,
+      "end": 92.91
+    },
+    "everyday-1130": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 93.21,
+      "end": 96.035
+    },
+    "everyday-1131": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 96.335,
+      "end": 98.76
+    },
+    "everyday-1132": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 99.06,
+      "end": 101.285
+    },
+    "everyday-1133": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 101.585,
+      "end": 104.735
+    },
+    "everyday-1134": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 105.035,
+      "end": 107.86
+    },
+    "everyday-1135": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 108.16,
+      "end": 110.485
+    },
+    "everyday-1136": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 110.785,
+      "end": 113.285
+    },
+    "everyday-1137": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 113.585,
+      "end": 115.685
+    },
+    "everyday-1138": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 115.985,
+      "end": 118.71
+    },
+    "everyday-1139": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 119.01,
+      "end": 121.46
+    },
+    "everyday-1140": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 121.76,
+      "end": 124.185
+    },
+    "everyday-1141": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 124.485,
+      "end": 128.16
+    },
+    "everyday-1142": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 128.46,
+      "end": 130.585
+    },
+    "everyday-1143": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 130.885,
+      "end": 132.86
+    },
+    "everyday-1144": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 133.16,
+      "end": 135.365
+    },
+    "everyday-1145": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 135.665,
+      "end": 137.865
+    },
+    "everyday-1146": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 138.165,
+      "end": 140.09
+    },
+    "everyday-1147": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 140.39,
+      "end": 142.64
+    },
+    "everyday-1148": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 142.94,
+      "end": 144.865
+    },
+    "everyday-1149": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 145.165,
+      "end": 147.74
+    },
+    "everyday-1150": {
+      "src": "audio/everyday-v2-03.m4a",
+      "start": 148.04,
+      "end": 150.24
+    },
+    "everyday-1151": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 0.3,
+      "end": 2.75
+    },
+    "everyday-1152": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 3.05,
+      "end": 5.025
+    },
+    "everyday-1153": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 5.325,
+      "end": 7.755
+    },
+    "everyday-1154": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 8.055,
+      "end": 10.93
+    },
+    "everyday-1155": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 11.23,
+      "end": 13.63
+    },
+    "everyday-1156": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 13.93,
+      "end": 17.375
+    },
+    "everyday-1157": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 17.675,
+      "end": 21.375
+    },
+    "everyday-1158": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 21.675,
+      "end": 24.84
+    },
+    "everyday-1159": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 25.14,
+      "end": 28.09
+    },
+    "everyday-1160": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 28.39,
+      "end": 32.14
+    },
+    "everyday-1161": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 32.44,
+      "end": 35.19
+    },
+    "everyday-1162": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 35.49,
+      "end": 38.515
+    },
+    "everyday-1163": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 38.815,
+      "end": 41.765
+    },
+    "everyday-1164": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 42.065,
+      "end": 44.59
+    },
+    "everyday-1165": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 44.89,
+      "end": 47.79
+    },
+    "everyday-1166": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 48.09,
+      "end": 51.335
+    },
+    "everyday-1167": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 51.635,
+      "end": 54.56
+    },
+    "everyday-1168": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 54.86,
+      "end": 58.235
+    },
+    "everyday-1169": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 58.535,
+      "end": 60.81
+    },
+    "everyday-1170": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 61.11,
+      "end": 65.12
+    },
+    "everyday-1171": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 65.42,
+      "end": 70.47
+    },
+    "everyday-1172": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 70.77,
+      "end": 73.795
+    },
+    "everyday-1173": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 74.095,
+      "end": 76.27
+    },
+    "everyday-1174": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 76.57,
+      "end": 79.07
+    },
+    "everyday-1175": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 79.37,
+      "end": 81.37
+    },
+    "everyday-1176": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 81.67,
+      "end": 84.78
+    },
+    "everyday-1177": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 85.08,
+      "end": 87.655
+    },
+    "everyday-1178": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 87.955,
+      "end": 89.955
+    },
+    "everyday-1179": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 90.255,
+      "end": 92.805
+    },
+    "everyday-1180": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 93.105,
+      "end": 95.68
+    },
+    "everyday-1181": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 95.98,
+      "end": 98.305
+    },
+    "everyday-1182": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 98.605,
+      "end": 101.08
+    },
+    "everyday-1183": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 101.38,
+      "end": 104.555
+    },
+    "everyday-1184": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 104.855,
+      "end": 107.405
+    },
+    "everyday-1185": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 107.705,
+      "end": 109.78
+    },
+    "everyday-1186": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 110.08,
+      "end": 113.055
+    },
+    "everyday-1187": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 113.355,
+      "end": 117.03
+    },
+    "everyday-1188": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 117.33,
+      "end": 121.33
+    },
+    "everyday-1189": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 121.63,
+      "end": 124.38
+    },
+    "everyday-1190": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 124.68,
+      "end": 126.755
+    },
+    "everyday-1191": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 127.055,
+      "end": 129.505
+    },
+    "everyday-1192": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 129.805,
+      "end": 131.605
+    },
+    "everyday-1193": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 131.905,
+      "end": 134.005
+    },
+    "everyday-1194": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 134.305,
+      "end": 136.805
+    },
+    "everyday-1195": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 137.105,
+      "end": 139.58
+    },
+    "everyday-1196": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 139.88,
+      "end": 141.83
+    },
+    "everyday-1197": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 142.13,
+      "end": 144.735
+    },
+    "everyday-1198": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 145.035,
+      "end": 147.36
+    },
+    "everyday-1199": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 147.66,
+      "end": 151.66
+    },
+    "everyday-1200": {
+      "src": "audio/everyday-v2-04.m4a",
+      "start": 151.96,
+      "end": 154.385
+    },
+    "everyday-1201": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 0.3,
+      "end": 3.05
+    },
+    "everyday-1202": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 3.35,
+      "end": 5.95
+    },
+    "everyday-1203": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 6.25,
+      "end": 8.275
+    },
+    "everyday-1204": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 8.575,
+      "end": 10.4
+    },
+    "everyday-1205": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 10.7,
+      "end": 13.05
+    },
+    "everyday-1206": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 13.35,
+      "end": 15.2
+    },
+    "everyday-1207": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 15.5,
+      "end": 19.0
+    },
+    "everyday-1208": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 19.3,
+      "end": 21.5
+    },
+    "everyday-1209": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 21.8,
+      "end": 23.725
+    },
+    "everyday-1210": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 24.025,
+      "end": 26.8
+    },
+    "everyday-1211": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 27.1,
+      "end": 29.275
+    },
+    "everyday-1212": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 29.575,
+      "end": 32.1
+    },
+    "everyday-1213": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 32.4,
+      "end": 34.375
+    },
+    "everyday-1214": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 34.675,
+      "end": 37.7
+    },
+    "everyday-1215": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 38.0,
+      "end": 40.675
+    },
+    "everyday-1216": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 40.975,
+      "end": 43.675
+    },
+    "everyday-1217": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 43.975,
+      "end": 46.45
+    },
+    "everyday-1218": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 46.75,
+      "end": 49.55
+    },
+    "everyday-1219": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 49.85,
+      "end": 52.475
+    },
+    "everyday-1220": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 52.775,
+      "end": 55.025
+    },
+    "everyday-1221": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 55.325,
+      "end": 57.325
+    },
+    "everyday-1222": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 57.625,
+      "end": 60.175
+    },
+    "everyday-1223": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 60.475,
+      "end": 62.6
+    },
+    "everyday-1224": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 62.9,
+      "end": 65.85
+    },
+    "everyday-1225": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 66.15,
+      "end": 68.525
+    },
+    "everyday-1226": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 68.825,
+      "end": 71.71
+    },
+    "everyday-1227": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 72.01,
+      "end": 74.76
+    },
+    "everyday-1228": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 75.06,
+      "end": 77.61
+    },
+    "everyday-1229": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 77.91,
+      "end": 80.635
+    },
+    "everyday-1230": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 80.935,
+      "end": 83.385
+    },
+    "everyday-1231": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 83.685,
+      "end": 85.835
+    },
+    "everyday-1232": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 86.135,
+      "end": 88.51
+    },
+    "everyday-1233": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 88.81,
+      "end": 92.935
+    },
+    "everyday-1234": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 93.235,
+      "end": 96.085
+    },
+    "everyday-1235": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 96.385,
+      "end": 100.36
+    },
+    "everyday-1236": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 100.66,
+      "end": 102.86
+    },
+    "everyday-1237": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 103.16,
+      "end": 106.235
+    },
+    "everyday-1238": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 106.535,
+      "end": 109.085
+    },
+    "everyday-1239": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 109.385,
+      "end": 113.66
+    },
+    "everyday-1240": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 113.96,
+      "end": 116.285
+    },
+    "everyday-1241": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 116.585,
+      "end": 119.435
+    },
+    "everyday-1242": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 119.735,
+      "end": 122.285
+    },
+    "everyday-1243": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 122.585,
+      "end": 125.335
+    },
+    "everyday-1244": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 125.635,
+      "end": 127.885
+    },
+    "everyday-1245": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 128.185,
+      "end": 131.085
+    },
+    "everyday-1246": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 131.385,
+      "end": 133.835
+    },
+    "everyday-1247": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 134.135,
+      "end": 136.385
+    },
+    "everyday-1248": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 136.685,
+      "end": 139.235
+    },
+    "everyday-1249": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 139.535,
+      "end": 141.985
+    },
+    "everyday-1250": {
+      "src": "audio/everyday-v2-05.m4a",
+      "start": 142.285,
+      "end": 145.085
+    },
+    "everyday-1251": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 0.3,
+      "end": 2.2
+    },
+    "everyday-1252": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 2.5,
+      "end": 5.275
+    },
+    "everyday-1253": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 5.575,
+      "end": 7.975
+    },
+    "everyday-1254": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 8.275,
+      "end": 11.73
+    },
+    "everyday-1255": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 12.03,
+      "end": 14.08
+    },
+    "everyday-1256": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 14.38,
+      "end": 16.73
+    },
+    "everyday-1257": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 17.03,
+      "end": 19.255
+    },
+    "everyday-1258": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 19.555,
+      "end": 21.555
+    },
+    "everyday-1259": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 21.855,
+      "end": 24.63
+    },
+    "everyday-1260": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 24.93,
+      "end": 27.955
+    },
+    "everyday-1261": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 28.255,
+      "end": 31.505
+    },
+    "everyday-1262": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 31.805,
+      "end": 34.105
+    },
+    "everyday-1263": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 34.405,
+      "end": 37.555
+    },
+    "everyday-1264": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 37.855,
+      "end": 40.705
+    },
+    "everyday-1265": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 41.005,
+      "end": 44.355
+    },
+    "everyday-1266": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 44.655,
+      "end": 47.905
+    },
+    "everyday-1267": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 48.205,
+      "end": 50.43
+    },
+    "everyday-1268": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 50.73,
+      "end": 53.205
+    },
+    "everyday-1269": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 53.505,
+      "end": 58.325
+    },
+    "everyday-1270": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 58.625,
+      "end": 61.125
+    },
+    "everyday-1271": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 61.425,
+      "end": 63.55
+    },
+    "everyday-1272": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 63.85,
+      "end": 66.55
+    },
+    "everyday-1273": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 66.85,
+      "end": 68.9
+    },
+    "everyday-1274": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 69.2,
+      "end": 71.425
+    },
+    "everyday-1275": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 71.725,
+      "end": 73.925
+    },
+    "everyday-1276": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 74.225,
+      "end": 76.425
+    },
+    "everyday-1277": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 76.725,
+      "end": 78.525
+    },
+    "everyday-1278": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 78.825,
+      "end": 81.425
+    },
+    "everyday-1279": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 81.725,
+      "end": 84.15
+    },
+    "everyday-1280": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 84.45,
+      "end": 88.95
+    },
+    "everyday-1281": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 89.25,
+      "end": 91.725
+    },
+    "everyday-1282": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 92.025,
+      "end": 95.54
+    },
+    "everyday-1283": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 95.84,
+      "end": 100.34
+    },
+    "everyday-1284": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 100.64,
+      "end": 103.39
+    },
+    "everyday-1285": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 103.69,
+      "end": 107.89
+    },
+    "everyday-1286": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 108.19,
+      "end": 110.065
+    },
+    "everyday-1287": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 110.365,
+      "end": 112.515
+    },
+    "everyday-1288": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 112.815,
+      "end": 114.69
+    },
+    "everyday-1289": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 114.99,
+      "end": 117.265
+    },
+    "everyday-1290": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 117.565,
+      "end": 119.44
+    },
+    "everyday-1291": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 119.74,
+      "end": 122.09
+    },
+    "everyday-1292": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 122.39,
+      "end": 126.52
+    },
+    "everyday-1293": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 126.82,
+      "end": 129.195
+    },
+    "everyday-1294": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 129.495,
+      "end": 131.945
+    },
+    "everyday-1295": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 132.245,
+      "end": 134.245
+    },
+    "everyday-1296": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 134.545,
+      "end": 137.445
+    },
+    "everyday-1297": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 137.745,
+      "end": 139.97
+    },
+    "everyday-1298": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 140.27,
+      "end": 142.62
+    },
+    "everyday-1299": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 142.92,
+      "end": 145.87
+    },
+    "everyday-1300": {
+      "src": "audio/everyday-v2-06.m4a",
+      "start": 146.17,
+      "end": 148.97
+    },
+    "everyday-1301": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 0.3,
+      "end": 2.9
+    },
+    "everyday-1302": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 3.2,
+      "end": 5.7
+    },
+    "everyday-1303": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 6.0,
+      "end": 8.425
+    },
+    "everyday-1304": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 8.725,
+      "end": 11.3
+    },
+    "everyday-1305": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 11.6,
+      "end": 14.575
+    },
+    "everyday-1306": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 14.875,
+      "end": 17.45
+    },
+    "everyday-1307": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 17.75,
+      "end": 19.825
+    },
+    "everyday-1308": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 20.125,
+      "end": 22.525
+    },
+    "everyday-1309": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 22.825,
+      "end": 25.4
+    },
+    "everyday-1310": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 25.7,
+      "end": 27.625
+    },
+    "everyday-1311": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 27.925,
+      "end": 30.125
+    },
+    "everyday-1312": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 30.425,
+      "end": 32.525
+    },
+    "everyday-1313": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 32.825,
+      "end": 35.65
+    },
+    "everyday-1314": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 35.95,
+      "end": 38.275
+    },
+    "everyday-1315": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 38.575,
+      "end": 41.825
+    },
+    "everyday-1316": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 42.125,
+      "end": 45.725
+    },
+    "everyday-1317": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 46.025,
+      "end": 48.3
+    },
+    "everyday-1318": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 48.6,
+      "end": 50.45
+    },
+    "everyday-1319": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 50.75,
+      "end": 53.825
+    },
+    "everyday-1320": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 54.125,
+      "end": 56.825
+    },
+    "everyday-1321": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 57.125,
+      "end": 58.975
+    },
+    "everyday-1322": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 59.275,
+      "end": 61.47
+    },
+    "everyday-1323": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 61.77,
+      "end": 63.87
+    },
+    "everyday-1324": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 64.17,
+      "end": 68.52
+    },
+    "everyday-1325": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 68.82,
+      "end": 71.47
+    },
+    "everyday-1326": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 71.77,
+      "end": 73.945
+    },
+    "everyday-1327": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 74.245,
+      "end": 76.445
+    },
+    "everyday-1328": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 76.745,
+      "end": 79.095
+    },
+    "everyday-1329": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 79.395,
+      "end": 82.12
+    },
+    "everyday-1330": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 82.42,
+      "end": 85.37
+    },
+    "everyday-1331": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 85.67,
+      "end": 88.77
+    },
+    "everyday-1332": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 89.07,
+      "end": 92.595
+    },
+    "everyday-1333": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 92.895,
+      "end": 95.72
+    },
+    "everyday-1334": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 96.02,
+      "end": 98.27
+    },
+    "everyday-1335": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 98.57,
+      "end": 101.02
+    },
+    "everyday-1336": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 101.32,
+      "end": 105.795
+    },
+    "everyday-1337": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 106.095,
+      "end": 108.145
+    },
+    "everyday-1338": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 108.445,
+      "end": 110.995
+    },
+    "everyday-1339": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 111.295,
+      "end": 114.17
+    },
+    "everyday-1340": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 114.47,
+      "end": 116.395
+    },
+    "everyday-1341": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 116.695,
+      "end": 119.17
+    },
+    "everyday-1342": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 119.47,
+      "end": 121.77
+    },
+    "everyday-1343": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 122.07,
+      "end": 124.845
+    },
+    "everyday-1344": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 125.145,
+      "end": 127.27
+    },
+    "everyday-1345": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 127.57,
+      "end": 129.72
+    },
+    "everyday-1346": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 130.02,
+      "end": 132.77
+    },
+    "everyday-1347": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 133.07,
+      "end": 135.645
+    },
+    "everyday-1348": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 135.945,
+      "end": 138.345
+    },
+    "everyday-1349": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 138.645,
+      "end": 141.42
+    },
+    "everyday-1350": {
+      "src": "audio/everyday-v2-07.m4a",
+      "start": 141.72,
+      "end": 144.22
+    },
+    "everyday-1351": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 0.3,
+      "end": 2.925
+    },
+    "everyday-1352": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 3.225,
+      "end": 6.2
+    },
+    "everyday-1353": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 6.5,
+      "end": 8.95
+    },
+    "everyday-1354": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 9.25,
+      "end": 11.65
+    },
+    "everyday-1355": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 11.95,
+      "end": 15.1
+    },
+    "everyday-1356": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 15.4,
+      "end": 18.2
+    },
+    "everyday-1357": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 18.5,
+      "end": 22.025
+    },
+    "everyday-1358": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 22.325,
+      "end": 25.45
+    },
+    "everyday-1359": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 25.75,
+      "end": 28.5
+    },
+    "everyday-1360": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 28.8,
+      "end": 30.8
+    },
+    "everyday-1361": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 31.1,
+      "end": 33.8
+    },
+    "everyday-1362": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 34.1,
+      "end": 36.1
+    },
+    "everyday-1363": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 36.4,
+      "end": 38.85
+    },
+    "everyday-1364": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 39.15,
+      "end": 41.3
+    },
+    "everyday-1365": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 41.6,
+      "end": 45.525
+    },
+    "everyday-1366": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 45.825,
+      "end": 50.225
+    },
+    "everyday-1367": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 50.525,
+      "end": 54.2
+    },
+    "everyday-1368": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 54.5,
+      "end": 57.825
+    },
+    "everyday-1369": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 58.125,
+      "end": 60.025
+    },
+    "everyday-1370": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 60.325,
+      "end": 62.9
+    },
+    "everyday-1371": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 63.2,
+      "end": 66.4
+    },
+    "everyday-1372": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 66.7,
+      "end": 68.85
+    },
+    "everyday-1373": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 69.15,
+      "end": 71.5
+    },
+    "everyday-1374": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 71.8,
+      "end": 74.675
+    },
+    "everyday-1375": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 74.975,
+      "end": 78.0
+    },
+    "everyday-1376": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 78.3,
+      "end": 81.615
+    },
+    "everyday-1377": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 81.915,
+      "end": 83.965
+    },
+    "everyday-1378": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 84.265,
+      "end": 87.39
+    },
+    "everyday-1379": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 87.69,
+      "end": 90.515
+    },
+    "everyday-1380": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 90.815,
+      "end": 94.515
+    },
+    "everyday-1381": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 94.815,
+      "end": 97.49
+    },
+    "everyday-1382": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 97.79,
+      "end": 101.675
+    },
+    "everyday-1383": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 101.975,
+      "end": 104.55
+    },
+    "everyday-1384": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 104.85,
+      "end": 107.525
+    },
+    "everyday-1385": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 107.825,
+      "end": 110.15
+    },
+    "everyday-1386": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 110.45,
+      "end": 112.8
+    },
+    "everyday-1387": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 113.1,
+      "end": 116.81
+    },
+    "everyday-1388": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 117.11,
+      "end": 120.01
+    },
+    "everyday-1389": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 120.31,
+      "end": 122.76
+    },
+    "everyday-1390": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 123.06,
+      "end": 126.11
+    },
+    "everyday-1391": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 126.41,
+      "end": 128.81
+    },
+    "everyday-1392": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 129.11,
+      "end": 132.135
+    },
+    "everyday-1393": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 132.435,
+      "end": 134.86
+    },
+    "everyday-1394": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 135.16,
+      "end": 138.16
+    },
+    "everyday-1395": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 138.46,
+      "end": 140.635
+    },
+    "everyday-1396": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 140.935,
+      "end": 143.685
+    },
+    "everyday-1397": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 143.985,
+      "end": 147.11
+    },
+    "everyday-1398": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 147.41,
+      "end": 150.66
+    },
+    "everyday-1399": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 150.96,
+      "end": 154.785
+    },
+    "everyday-1400": {
+      "src": "audio/everyday-v2-08.m4a",
+      "start": 155.085,
+      "end": 157.71
+    },
+    "everyday-1401": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 0.3,
+      "end": 3.125
+    },
+    "everyday-1402": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 3.425,
+      "end": 5.725
+    },
+    "everyday-1403": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 6.025,
+      "end": 8.375
+    },
+    "everyday-1404": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 8.675,
+      "end": 11.7
+    },
+    "everyday-1405": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 12.0,
+      "end": 14.025
+    },
+    "everyday-1406": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 14.325,
+      "end": 17.05
+    },
+    "everyday-1407": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 17.35,
+      "end": 19.9
+    },
+    "everyday-1408": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 20.2,
+      "end": 25.79
+    },
+    "everyday-1409": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 26.09,
+      "end": 29.165
+    },
+    "everyday-1410": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 29.465,
+      "end": 32.415
+    },
+    "everyday-1411": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 32.715,
+      "end": 35.04
+    },
+    "everyday-1412": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 35.34,
+      "end": 38.615
+    },
+    "everyday-1413": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 38.915,
+      "end": 41.965
+    },
+    "everyday-1414": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 42.265,
+      "end": 44.39
+    },
+    "everyday-1415": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 44.69,
+      "end": 46.69
+    },
+    "everyday-1416": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 46.99,
+      "end": 49.265
+    },
+    "everyday-1417": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 49.565,
+      "end": 53.62
+    },
+    "everyday-1418": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 53.92,
+      "end": 56.12
+    },
+    "everyday-1419": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 56.42,
+      "end": 58.995
+    },
+    "everyday-1420": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 59.295,
+      "end": 61.72
+    },
+    "everyday-1421": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 62.02,
+      "end": 64.57
+    },
+    "everyday-1422": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 64.87,
+      "end": 68.87
+    },
+    "everyday-1423": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 69.17,
+      "end": 72.695
+    },
+    "everyday-1424": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 72.995,
+      "end": 77.595
+    },
+    "everyday-1425": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 77.895,
+      "end": 80.83
+    },
+    "everyday-1426": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 81.13,
+      "end": 84.03
+    },
+    "everyday-1427": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 84.33,
+      "end": 87.025
+    },
+    "everyday-1428": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 87.325,
+      "end": 90.345
+    },
+    "everyday-1429": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 90.645,
+      "end": 93.395
+    },
+    "everyday-1430": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 93.695,
+      "end": 96.02
+    },
+    "everyday-1431": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 96.32,
+      "end": 101.12
+    },
+    "everyday-1432": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 101.42,
+      "end": 103.745
+    },
+    "everyday-1433": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 104.045,
+      "end": 106.17
+    },
+    "everyday-1434": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 106.47,
+      "end": 108.52
+    },
+    "everyday-1435": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 108.82,
+      "end": 111.895
+    },
+    "everyday-1436": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 112.195,
+      "end": 114.12
+    },
+    "everyday-1437": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 114.42,
+      "end": 116.445
+    },
+    "everyday-1438": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 116.745,
+      "end": 120.445
+    },
+    "everyday-1439": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 120.745,
+      "end": 123.795
+    },
+    "everyday-1440": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 124.095,
+      "end": 127.02
+    },
+    "everyday-1441": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 127.32,
+      "end": 131.845
+    },
+    "everyday-1442": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 132.145,
+      "end": 134.12
+    },
+    "everyday-1443": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 134.42,
+      "end": 137.22
+    },
+    "everyday-1444": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 137.52,
+      "end": 140.59
+    },
+    "everyday-1445": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 140.89,
+      "end": 146.665
+    },
+    "everyday-1446": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 146.965,
+      "end": 150.09
+    },
+    "everyday-1447": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 150.39,
+      "end": 153.64
+    },
+    "everyday-1448": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 153.94,
+      "end": 157.09
+    },
+    "everyday-1449": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 157.39,
+      "end": 160.615
+    },
+    "everyday-1450": {
+      "src": "audio/everyday-v2-09.m4a",
+      "start": 160.915,
+      "end": 163.165
+    },
+    "everyday-1451": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 0.3,
+      "end": 2.725
+    },
+    "everyday-1452": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 3.025,
+      "end": 6.08
+    },
+    "everyday-1453": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 6.38,
+      "end": 9.03
+    },
+    "everyday-1454": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 9.33,
+      "end": 12.505
+    },
+    "everyday-1455": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 12.805,
+      "end": 15.005
+    },
+    "everyday-1456": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 15.305,
+      "end": 18.28
+    },
+    "everyday-1457": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 18.58,
+      "end": 21.455
+    },
+    "everyday-1458": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 21.755,
+      "end": 24.405
+    },
+    "everyday-1459": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 24.705,
+      "end": 26.83
+    },
+    "everyday-1460": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 27.13,
+      "end": 29.205
+    },
+    "everyday-1461": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 29.505,
+      "end": 31.93
+    },
+    "everyday-1462": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 32.23,
+      "end": 35.245
+    },
+    "everyday-1463": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 35.545,
+      "end": 37.395
+    },
+    "everyday-1464": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 37.695,
+      "end": 40.22
+    },
+    "everyday-1465": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 40.52,
+      "end": 43.37
+    },
+    "everyday-1466": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 43.67,
+      "end": 46.32
+    },
+    "everyday-1467": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 46.62,
+      "end": 50.82
+    },
+    "everyday-1468": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 51.12,
+      "end": 54.37
+    },
+    "everyday-1469": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 54.67,
+      "end": 59.02
+    },
+    "everyday-1470": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 59.32,
+      "end": 61.645
+    },
+    "everyday-1471": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 61.945,
+      "end": 65.32
+    },
+    "everyday-1472": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 65.62,
+      "end": 69.195
+    },
+    "everyday-1473": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 69.495,
+      "end": 73.445
+    },
+    "everyday-1474": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 73.745,
+      "end": 78.795
+    },
+    "everyday-1475": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 79.095,
+      "end": 81.72
+    },
+    "everyday-1476": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 82.02,
+      "end": 85.295
+    },
+    "everyday-1477": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 85.595,
+      "end": 90.395
+    },
+    "everyday-1478": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 90.695,
+      "end": 93.12
+    },
+    "everyday-1479": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 93.42,
+      "end": 97.915
+    },
+    "everyday-1480": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 98.215,
+      "end": 101.415
+    },
+    "everyday-1481": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 101.715,
+      "end": 104.215
+    },
+    "everyday-1482": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 104.515,
+      "end": 106.815
+    },
+    "everyday-1483": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 107.115,
+      "end": 109.665
+    },
+    "everyday-1484": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 109.965,
+      "end": 112.665
+    },
+    "everyday-1485": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 112.965,
+      "end": 115.64
+    },
+    "everyday-1486": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 115.94,
+      "end": 121.39
+    },
+    "everyday-1487": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 121.69,
+      "end": 123.84
+    },
+    "everyday-1488": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 124.14,
+      "end": 129.04
+    },
+    "everyday-1489": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 129.34,
+      "end": 132.49
+    },
+    "everyday-1490": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 132.79,
+      "end": 135.165
+    },
+    "everyday-1491": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 135.465,
+      "end": 137.74
+    },
+    "everyday-1492": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 138.04,
+      "end": 140.765
+    },
+    "everyday-1493": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 141.065,
+      "end": 144.24
+    },
+    "everyday-1494": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 144.54,
+      "end": 148.09
+    },
+    "everyday-1495": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 148.39,
+      "end": 151.14
+    },
+    "everyday-1496": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 151.44,
+      "end": 155.165
+    },
+    "everyday-1497": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 155.465,
+      "end": 158.415
+    },
+    "everyday-1498": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 158.715,
+      "end": 161.715
+    },
+    "everyday-1499": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 162.015,
+      "end": 164.24
+    },
+    "everyday-1500": {
+      "src": "audio/everyday-v2-10.m4a",
+      "start": 164.54,
+      "end": 167.115
     }
   },
   "files": [
@@ -5128,6 +7628,66 @@
       "bytes": 1387477,
       "duration": 170.75,
       "sha256": "ec44229d7354762077e9622e3097900e9536a1926c2b43698dd62a14926430c5"
+    },
+    {
+      "src": "audio/everyday-v2-01.m4a",
+      "bytes": 1144106,
+      "duration": 140.865,
+      "sha256": "bf9a8438eae7153b403816a728ae9016a9d95402466e43517c55941a1c744324"
+    },
+    {
+      "src": "audio/everyday-v2-02.m4a",
+      "bytes": 1205888,
+      "duration": 148.06,
+      "sha256": "c8c687f1492eb1d9d580b1a039beda2d0c4714712faf6c275684584c7116bfd3"
+    },
+    {
+      "src": "audio/everyday-v2-03.m4a",
+      "bytes": 1225685,
+      "duration": 150.54,
+      "sha256": "4b0b149cbec9007bf826ac9faea2c0a063f4ec673102a6ba56aafb9ba63a3cd2"
+    },
+    {
+      "src": "audio/everyday-v2-04.m4a",
+      "bytes": 1258794,
+      "duration": 154.685,
+      "sha256": "6a47de3959b5d27378b739c715ea9b352a948f05d7164db85a88bc8c597b3d1d"
+    },
+    {
+      "src": "audio/everyday-v2-05.m4a",
+      "bytes": 1184384,
+      "duration": 145.385,
+      "sha256": "b470726e1dd5d914b3cea0918c6487d6f36d15fa5224c8d529db6bea8f2e9d83"
+    },
+    {
+      "src": "audio/everyday-v2-06.m4a",
+      "bytes": 1215445,
+      "duration": 149.27,
+      "sha256": "ccc508df592148be242b1063dd076f43e49fba1c9f95bc9ff36aea70ce57f0d4"
+    },
+    {
+      "src": "audio/everyday-v2-07.m4a",
+      "bytes": 1173461,
+      "duration": 144.52,
+      "sha256": "389fb3b9968d512066921ef0a9e88a830524a362ee20f57b17b40e3e7fe101ea"
+    },
+    {
+      "src": "audio/everyday-v2-08.m4a",
+      "bytes": 1285418,
+      "duration": 158.01,
+      "sha256": "fc635a8212397987754c62468ce5037c7cfd0936bea09efcae0fc414d4f0894c"
+    },
+    {
+      "src": "audio/everyday-v2-09.m4a",
+      "bytes": 1329109,
+      "duration": 163.465,
+      "sha256": "162cbd67dd58c12c3588abdd9cd62d2c0bd91c8b22688a10d903522b2bf1cd47"
+    },
+    {
+      "src": "audio/everyday-v2-10.m4a",
+      "bytes": 1360512,
+      "duration": 167.415,
+      "sha256": "db277f1476599a5cf10b0c88369c431efcb4a157878ba7770cfec85f60252c0b"
     }
   ]
 }

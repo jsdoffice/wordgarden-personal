@@ -27,7 +27,7 @@
   }
   function sourceHTML(w) {
     if (isEveryday(w)) {
-      const officialHosts = new Set(['learnenglish.britishcouncil.org','learnenglishteens.britishcouncil.org','dictionary.cambridge.org','americanenglish.state.gov','www.americanenglish.org','americanenglish.org']);
+      const officialHosts = new Set(['learnenglish.britishcouncil.org','learnenglishteens.britishcouncil.org','dictionary.cambridge.org','americanenglish.state.gov','www.americanenglish.org','americanenglish.org','learningenglish.voanews.com']);
       const links = [...new Set(w.sourceIds || [])].map(id => (window.EVERYDAY_SOURCES || []).find(source => source.id === id)).filter(Boolean).flatMap(source => {
         try {
           const url = new URL(source.url);
@@ -35,7 +35,7 @@
           return [`<span><a href="${esc(url.href)}" target="_blank" rel="noopener noreferrer">${esc(source.title)} ↗</a> · ${esc(source.publisher)}</span>`];
         } catch { return []; }
       });
-      return `<div class="tr-source"><p class="tr-small">표현·용법 참고 자료입니다. 영어 문장과 한국어 번역은 자체 작성했으며, 아래 자료의 인용 원문이나 해당 기관이 검수한 예문은 아닙니다.</p>${links.join('')}</div>`;
+      return `<div class="tr-source"><p class="tr-small">${w.sourceUsage==='verbatim'?'VOA 학습 대화의 영어 원문입니다. 한국어 번역과 해설은 정보카에서 작성했습니다.':'표현·용법 참고 자료입니다. 영어 문장과 한국어 번역은 자체 작성했으며, 아래 자료의 인용 원문이나 해당 기관이 검수한 예문은 아닙니다.'}</p>${links.join('')}</div>`;
     }
     const s = w?.source; if (!s?.url) return '';
     let url; try { url = new URL(s.url); } catch { return ''; }
@@ -364,7 +364,7 @@
       clearInterval(interval); interval = setInterval(tick, 70);
       updatePlayer();
       if ('mediaSession' in navigator) {
-        if (typeof MediaMetadata === 'function') navigator.mediaSession.metadata = new MediaMetadata({title:current().english,artist:'정보카 · Michael · 미국 영어',album:collectionFor(current()) === 'everyday' ? '생활영어 1,000문장' : 'VOA 원문 번역 3,000문장'});
+        if (typeof MediaMetadata === 'function') navigator.mediaSession.metadata = new MediaMetadata({title:current().english,artist:'정보카 · Michael · 미국 영어',album:collectionFor(current()) === 'everyday' ? `생활영어 ${fmt((window.EVERYDAY_BANK||[]).length)}문장` : 'VOA 원문 번역 3,000문장'});
         for (const [name, action] of [['play', () => TranslationAudio.resume()], ['pause', () => TranslationAudio.pause()], ['nexttrack', () => TranslationAudio.step(1)], ['previoustrack', () => TranslationAudio.step(-1)]]) { try { navigator.mediaSession.setActionHandler(name, action); } catch {} }
       }
     } catch (error) {
