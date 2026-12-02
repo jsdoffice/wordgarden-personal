@@ -188,7 +188,7 @@
     TranslationAudio.stop();
     const render = ++lessonRender, questionIndex = s.index, draft = draftFor(w,s,questionIndex), isCurrent = () => currentQuestion(w,s,questionIndex,render);
     const source = tokenise(w.english).map((word, id) => ({id, word: word === 'I' ? word : word.toLowerCase()}));
-    let cards = draft.order?.length===source.length ? draft.order.map(id=>source[id]) : shuffle(source), selected = [...draft.selected], hinted = draft.hinted, submitted = false, advanced = false;
+    let cards = draft.order?.length===source.length ? draft.order.map(id=>source[id]) : shuffle(source), selected = [...draft.selected], hinted = draft.hinted, submitted = false, advanced = false, editingComplete = false;
     const saveDraft = () => {draft.order=cards.map(card=>card.id);draft.selected=[...selected];draft.hinted=hinted;};
     const canEdit = () => isCurrent() && !s.answered && !submitted;
     if (cards.every((card, i) => card.id === i)) cards = [...cards.slice(1), cards[0]];
@@ -199,7 +199,15 @@
     document.querySelector('#tr-help-panel').onkeydown=event=>{if(event.key==='Escape')closeCardHelp();};
     const draw = focusId => {
       saveDraft();
-      document.querySelector('#tr-answer').innerHTML = selected.length ? selected.map(id => `<button class="tr-token selected" data-tr-remove="${id}" lang="en" aria-label="${esc(source[id].word)} 빼기">${esc(source[id].word)}</button>`).join('') : '<span class="tr-placeholder">단어 카드를 눌러 문장을 완성하세요.</span>';
+      const all = selected.length === source.length;
+      if (!all) editingComplete = false;
+      const workspace = document.querySelector('#tr-workspace');
+      workspace.classList.toggle('is-complete',all);
+      workspace.classList.toggle('is-editing-complete',all && editingComplete);
+      const selectedCards = () => selected.map(id => `<button class="tr-token selected" data-tr-remove="${id}" lang="en" aria-label="${esc(source[id].word)} 빼기">${esc(source[id].word)}</button>`).join('');
+      document.querySelector('#tr-answer').innerHTML = all && !editingComplete
+        ? `<section class="tr-complete-preview"><h2>내가 만든 문장</h2><p class="tr-complete-text" lang="en">${esc(selected.map(id => source[id].word).join(' '))}</p><button type="button" class="secondary" id="tr-edit-complete">카드 수정</button></section>`
+        : selected.length ? `${all?'<div class="tr-complete-edit-tools"><button type="button" class="secondary" id="tr-preview-complete">문장 보기</button></div>':''}${selectedCards()}` : '<span class="tr-placeholder">단어 카드를 눌러 문장을 완성하세요.</span>';
       document.querySelector('#tr-bank').innerHTML = cards.map(card => `<button class="tr-token ${selected.includes(card.id) ? 'used' : ''}" data-tr-add="${card.id}" lang="en" ${selected.includes(card.id) ? 'disabled' : ''} aria-label="${esc(card.word)} 추가">${esc(card.word)}</button>`).join('');
       document.querySelector('#tr-card-status').textContent = `${selected.length} / ${source.length}개 카드 선택${hinted ? ' · 힌트 사용' : ''}`;
       document.querySelector('#tr-undo').disabled = !selected.length;
@@ -207,6 +215,8 @@
       document.querySelector('#tr-check').disabled = selected.length !== source.length;
       document.querySelectorAll('[data-tr-add]').forEach(b => b.onclick = () => { const id = Number(b.dataset.trAdd); if (!canEdit() || selected.includes(id) || !source[id]) return; selected.push(id); draw(); });
       document.querySelectorAll('[data-tr-remove]').forEach(b => b.onclick = () => { if (!canEdit()) return; const id = Number(b.dataset.trRemove); selected = selected.filter(n => n !== id); draw(id); });
+      document.querySelector('#tr-edit-complete')?.addEventListener('click', () => { if (!canEdit()) return;editingComplete = true;draw();document.querySelectorAll('[data-tr-remove]')[0]?.focus({preventScroll:true}); });
+      document.querySelector('#tr-preview-complete')?.addEventListener('click', () => { if (!canEdit()) return;editingComplete = false;draw();document.querySelector('#tr-edit-complete')?.focus({preventScroll:true}); });
       if (focusId !== undefined) document.querySelector(`[data-tr-add="${focusId}"]`)?.focus({preventScroll:true});
       fitLesson();
     };
