@@ -182,7 +182,7 @@ body.lesson-mode .tr-cards-lesson .tr-workspace.is-complete .tr-answer{display:f
 body.lesson-mode .tr-cards-lesson .is-complete .tr-token.selected{font-size:var(--complete-card-font,20px);min-height:var(--complete-card-height,44px);padding:var(--complete-card-pad-y,4px) var(--complete-card-pad-x,5px);border-width:1px;border-bottom-width:2px;border-radius:8px;line-height:1.2}
 body.lesson-mode .tr-cards-lesson .tr-workspace.is-complete .tr-answer[data-complete-fit=overflow]{overflow:auto}
 
-/* Use local Gothic/sans faces for English, including older shorthand font rules. */
-:root{--font-english:Arial,"Helvetica Neue",sans-serif}
+/* Use local serif faces for English, including older shorthand font rules. */
+:root{--font-english:Georgia,"Times New Roman",serif}
 [lang=en]{font-family:var(--font-english)!important}
 .tr-token,.question,.quiz input,.word-row strong,.wb-workspace .wb-heading h2,.tr-correct,#tr-typed-answer,.tr-now p:first-child,.sentence-browser .sentence-english,.pron-target-en,.practice-sentence,.practice-word,.lab-example,.lab-formula,.lab-card h3,#menuAudioCurrent{font-family:var(--font-english)}
