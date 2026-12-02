@@ -36,7 +36,7 @@
   }
   function sentenceExplanation(english,korean='',item={},warning='',extraNote='') {
     if(!english)return '';
-    const note=Array.isArray(item)?[item[1],item[3],item[5]].filter(Boolean).join(' · '):item.note||'';
+    const note=Array.isArray(item)?[item[1],item[3],item[5]].filter(Boolean).join(' · '):[item.title,item.formula,item.meaning,item.note,warning&&item.example?'맞는 문장: '+item.example:'',warning&&item.translation?'맞는 문장 해석: '+item.translation:''].filter(Boolean).join('\n');
     return window.SentenceExplanation?.button({english,korean,note:[note,extraNote].filter(Boolean).join('\n'),references:sourcesFor(item),...(warning?{warning}:{})})||'';
   }
 
