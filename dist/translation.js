@@ -16,6 +16,59 @@
   let lessonRender = 0;
   const lessonDrafts = new WeakMap();
   const currentQuestion = (item, quizSession, index, render) => session === quizSession && quizSession.index === index && quizSession.items[index]?.id === item.id && render === lessonRender && document.querySelector('.tr-quiz')?.dataset.lessonRender === String(render);
+  const completeFitKeys = ['font','pad-x','pad-y','height','gap'];
+  const completeFitSteps = [[20,5,4,44,4],[18,3,3,44,3],[16,2,2,44,2],[16,2,2,38,2]];
+  let completeFit = null, completeFitFrame = null;
+  function clearCompleteCardFit() {
+    if (completeFitFrame) window.cancelAnimationFrame?.(completeFitFrame.id);
+    completeFitFrame = null;
+    if (!completeFit) return;
+    completeFit.resize?.disconnect();completeFit.mutation?.disconnect();
+    for (const key of completeFitKeys) completeFit.answer.style.removeProperty?.('--complete-card-'+key);
+    completeFit.answer.removeAttribute('data-complete-fit');
+    completeFit = null;
+  }
+  function scheduleCompleteCardFit() {
+    const fit = completeFit;
+    if (!fit) return;
+    if (!fit.valid()) { clearCompleteCardFit();return; }
+    if (completeFitFrame) return;
+    const ticket = {id:null};completeFitFrame = ticket;
+    const measure = () => {
+      if (completeFitFrame !== ticket || completeFit !== fit) return;
+      completeFitFrame = null;
+      if (!fit.valid()) { clearCompleteCardFit();return; }
+      const answer = fit.answer;
+      answer.removeAttribute('data-complete-fit');
+      if (!(answer.clientHeight > 0 && answer.clientWidth > 0)) return;
+      let fits = false;
+      for (const values of completeFitSteps) {
+        completeFitKeys.forEach((key,index) => answer.style.setProperty('--complete-card-'+key,values[index]+'px'));
+        fits = answer.scrollHeight <= answer.clientHeight && answer.scrollWidth <= answer.clientWidth;
+        if (fits) break;
+      }
+      answer.setAttribute('data-complete-fit',fits?'fit':'overflow');
+      answer.scrollTop = 0;answer.scrollLeft = 0;
+    };
+    if (window.requestAnimationFrame) ticket.id = window.requestAnimationFrame(measure);else measure();
+  }
+  function watchCompleteCards(answer, valid) {
+    clearCompleteCardFit();
+    const fit = {answer,valid};completeFit = fit;
+    if (window.ResizeObserver) {
+      fit.resize = new window.ResizeObserver(() => { if (completeFit === fit) scheduleCompleteCardFit(); });
+      fit.resize.observe(answer);
+    }
+    if (window.MutationObserver) {
+      fit.mutation = new window.MutationObserver(() => { if (completeFit === fit && !valid()) clearCompleteCardFit(); });
+      fit.mutation.observe(main,{childList:true});
+    }
+    scheduleCompleteCardFit();
+  }
+  window.addEventListener('resize',scheduleCompleteCardFit);
+  window.visualViewport?.addEventListener('resize',scheduleCompleteCardFit);
+  document.fonts?.ready?.then(scheduleCompleteCardFit);
+  document.fonts?.addEventListener?.('loadingdone',scheduleCompleteCardFit);
   function draftFor(item, quizSession, index) {
     let drafts = lessonDrafts.get(quizSession);
     if (!drafts) { drafts = new Map(); lessonDrafts.set(quizSession, drafts); }
@@ -184,11 +237,12 @@
   }
 
   window.renderTranslationQuiz = function (w, s) {
+    clearCompleteCardFit();
     window.MobileUI?.cardMode(false);window.MobileUI?.lessonMode?.(true);
     TranslationAudio.stop();
     const render = ++lessonRender, questionIndex = s.index, draft = draftFor(w,s,questionIndex), isCurrent = () => currentQuestion(w,s,questionIndex,render);
     const source = tokenise(w.english).map((word, id) => ({id, word: word === 'I' ? word : word.toLowerCase()}));
-    let cards = draft.order?.length===source.length ? draft.order.map(id=>source[id]) : shuffle(source), selected = [...draft.selected], hinted = draft.hinted, submitted = false, advanced = false, editingComplete = false;
+    let cards = draft.order?.length===source.length ? draft.order.map(id=>source[id]) : shuffle(source), selected = [...draft.selected], hinted = draft.hinted, submitted = false, advanced = false;
     const saveDraft = () => {draft.order=cards.map(card=>card.id);draft.selected=[...selected];draft.hinted=hinted;};
     const canEdit = () => isCurrent() && !s.answered && !submitted;
     if (cards.every((card, i) => card.id === i)) cards = [...cards.slice(1), cards[0]];
@@ -200,14 +254,11 @@
     const draw = focusId => {
       saveDraft();
       const all = selected.length === source.length;
-      if (!all) editingComplete = false;
       const workspace = document.querySelector('#tr-workspace');
       workspace.classList.toggle('is-complete',all);
-      workspace.classList.toggle('is-editing-complete',all && editingComplete);
       const selectedCards = () => selected.map(id => `<button class="tr-token selected" data-tr-remove="${id}" lang="en" aria-label="${esc(source[id].word)} 빼기">${esc(source[id].word)}</button>`).join('');
-      document.querySelector('#tr-answer').innerHTML = all && !editingComplete
-        ? `<section class="tr-complete-preview"><h2>내가 만든 문장</h2><p class="tr-complete-text" lang="en">${esc(selected.map(id => source[id].word).join(' '))}</p><button type="button" class="secondary" id="tr-edit-complete">카드 수정</button></section>`
-        : selected.length ? `${all?'<div class="tr-complete-edit-tools"><button type="button" class="secondary" id="tr-preview-complete">문장 보기</button></div>':''}${selectedCards()}` : '<span class="tr-placeholder">단어 카드를 눌러 문장을 완성하세요.</span>';
+      const answer = document.querySelector('#tr-answer');
+      answer.innerHTML = selected.length ? selectedCards() : '<span class="tr-placeholder">단어 카드를 눌러 문장을 완성하세요.</span>';
       document.querySelector('#tr-bank').innerHTML = cards.map(card => `<button class="tr-token ${selected.includes(card.id) ? 'used' : ''}" data-tr-add="${card.id}" lang="en" ${selected.includes(card.id) ? 'disabled' : ''} aria-label="${esc(card.word)} 추가">${esc(card.word)}</button>`).join('');
       document.querySelector('#tr-card-status').textContent = `${selected.length} / ${source.length}개 카드 선택${hinted ? ' · 힌트 사용' : ''}`;
       document.querySelector('#tr-undo').disabled = !selected.length;
@@ -215,10 +266,10 @@
       document.querySelector('#tr-check').disabled = selected.length !== source.length;
       document.querySelectorAll('[data-tr-add]').forEach(b => b.onclick = () => { const id = Number(b.dataset.trAdd); if (!canEdit() || selected.includes(id) || !source[id]) return; selected.push(id); draw(); });
       document.querySelectorAll('[data-tr-remove]').forEach(b => b.onclick = () => { if (!canEdit()) return; const id = Number(b.dataset.trRemove); selected = selected.filter(n => n !== id); draw(id); });
-      document.querySelector('#tr-edit-complete')?.addEventListener('click', () => { if (!canEdit()) return;editingComplete = true;draw();document.querySelectorAll('[data-tr-remove]')[0]?.focus({preventScroll:true}); });
-      document.querySelector('#tr-preview-complete')?.addEventListener('click', () => { if (!canEdit()) return;editingComplete = false;draw();document.querySelector('#tr-edit-complete')?.focus({preventScroll:true}); });
       if (focusId !== undefined) document.querySelector(`[data-tr-add="${focusId}"]`)?.focus({preventScroll:true});
       fitLesson();
+      if (all) watchCompleteCards(answer,() => canEdit() && selected.length === source.length && answer.isConnected !== false && document.querySelector('#tr-answer') === answer);
+      else clearCompleteCardFit();
     };
     const submit = skipped => {
       if (submitted || s.answered || !isCurrent()) return;
@@ -227,6 +278,7 @@
       const ok = !skipped && accepts(w, text);
       submitted = true;
       if (!recordLearning(w, ok)) { submitted = false; return; }
+      clearCompleteCardFit();
       s.answered = true;lockLessonMethods();closeCardHelp();document.querySelector('#tr-help-toggle').disabled=true;
       document.querySelectorAll('.tr-question button').forEach(b => b.disabled = true);
       document.querySelector('.tr-quiz').classList.add('is-answered');document.querySelector('#tr-workspace').hidden=true;document.querySelector('#tr-question-controls').hidden=true;
@@ -267,6 +319,7 @@
     speechSynthesis.speak(utterance);
   }
   window.renderTypingQuiz = function (w, s) {
+    clearCompleteCardFit();
     window.MobileUI?.cardMode(false);window.MobileUI?.lessonMode?.(true);
     TranslationAudio.stop();
     const render = ++lessonRender, questionIndex = s.index, draft = draftFor(w,s,questionIndex), isCurrent = () => currentQuestion(w,s,questionIndex,render);
