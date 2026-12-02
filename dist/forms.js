@@ -30,6 +30,11 @@
       } catch { return []; }
     }).join('');
   }
+  function sentenceExplanation(item) {
+    const references=(item.sourceIds||[]).map(id=>(window.FORM_SOURCES||[]).find(ref=>ref.id===id)).filter(ref=>{try{const u=new URL(ref.url);return u.protocol==='https:'&&!u.username&&!u.password&&['dictionary.cambridge.org','learnenglish.britishcouncil.org'].includes(u.hostname);}catch{return false;}});
+    const custom=(state.custom||[]).some(row=>row.id===item.id),isMeaningFallback=custom&&!item.exampleTranslation&&normal(item.sentence)!==normal(item.word)&&normal(item.translation)===normal(item.meaning);
+    return window.SentenceExplanation?.button({english:item.sentence||item.word,korean:isMeaningFallback?'':item.exampleTranslation||item.translation||'',note:[item.explanation,item.category,item.kind==='grammar-gap'?'문법 참고 자료를 바탕으로 예문·번역·문제는 자체 작성했습니다.':''].filter(Boolean).join('\n'),references})||'';
+  }
   function choicesFor(item) {
     if (Array.isArray(item.choices) && item.choices.length === 4) return TranslationCards.shuffle(item.choices);
     const answer = normal(item.word), meaning = normal(item.meaning), seen = new Set([answer]);
@@ -88,7 +93,7 @@
       document.querySelector('#answerForm').hidden = true;
       document.querySelector('#word-choice-panel').hidden = true;
       document.querySelector('.word-mode-buttons').hidden = true;
-      document.querySelector('#feedback').innerHTML = `<div class="feedback ${ok?'':'wrong'}"><div>${ok?'잘했어요!':'다음에 다시 기억해 봐요.'}</div><strong lang="en">${esc(item.word)}</strong> <span>· ${esc(item.meaning)}</span><p lang="en">${esc(item.sentence||item.word)}</p><p>${esc(item.translation||'')}</p><details class="word-result-details"><summary>해설·내 답·출처</summary>${!ok&&value?`<p>내 답: ${esc(value)}</p>`:''}${item.explanation?`<p class="form-explanation">${esc(item.explanation)}</p>`:''}${isForm?`<div class="form-references"><span>문법 참고 자료</span>${references(item)}<p>예문·번역·문제는 자체 작성했어요.</p></div>`:''}</details></div><div class="actions"><button class="listen" id="listen">발음 듣기</button>${!isForm?`<button class="text-btn" id="saveWord">${state.progress[item.id].star?'★ 저장됨':'☆ 단어 저장'}</button>`:''}</div><button class="primary" id="next">${s.index+1===s.items.length?'학습 결과 보기':'다음 문제'}</button>`;
+      document.querySelector('#feedback').innerHTML = `<div class="feedback ${ok?'':'wrong'}"><div>${ok?'잘했어요!':'다음에 다시 기억해 봐요.'}</div><strong lang="en">${esc(item.word)}</strong> <span>· ${esc(item.meaning)}</span><p lang="en">${esc(item.sentence||item.word)}</p><p>${esc(item.translation||'')}</p><details class="word-result-details"><summary>해설·내 답·출처</summary>${!ok&&value?`<p>내 답: ${esc(value)}</p>`:''}${item.explanation?`<p class="form-explanation">${esc(item.explanation)}</p>`:''}${isForm?`<div class="form-references"><span>문법 참고 자료</span>${references(item)}<p>예문·번역·문제는 자체 작성했어요.</p></div>`:''}</details></div><div class="actions"><button class="listen" id="listen">발음 듣기</button>${sentenceExplanation(item)}${!isForm?`<button class="text-btn" id="saveWord">${state.progress[item.id].star?'★ 저장됨':'☆ 단어 저장'}</button>`:''}</div><button class="primary" id="next">${s.index+1===s.items.length?'학습 결과 보기':'다음 문제'}</button>`;
       document.querySelector('#listen').onclick = () => { if(isCurrent()) speak(item.sentence||item.word); };
       document.querySelector('#saveWord')?.addEventListener('click',event => { if(!isCurrent())return;state.progress[item.id].star=!state.progress[item.id].star;save();event.currentTarget.textContent=state.progress[item.id].star?'★ 저장됨':'☆ 단어 저장'; });
       document.querySelector('#next').onclick = advance;

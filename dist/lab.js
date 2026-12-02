@@ -34,6 +34,11 @@
     if (!text) return '';
     return `<button type="button" class="lab-listen" data-lab-speech="${esc(text)}" aria-label="${esc(label)}"><span aria-hidden="true">◖</span> ${esc(label)}</button>`;
   }
+  function sentenceExplanation(english,korean='',item={},warning='',extraNote='') {
+    if(!english)return '';
+    const note=Array.isArray(item)?[item[1],item[3],item[5]].filter(Boolean).join(' · '):item.note||'';
+    return window.SentenceExplanation?.button({english,korean,note:[note,extraNote].filter(Boolean).join('\n'),references:sourcesFor(item),...(warning?{warning}:{})})||'';
+  }
 
   function topicOf(entry) {
     return entry.item.category || (entry.section === 'rules' ? source.ruleTopics?.[entry.index] : '') || '기타';
@@ -51,7 +56,9 @@
     if (!quiz || !Array.isArray(quiz.options)) return '';
     const key = `${section}-${index}`, answer = quizAnswers.get(key), answered = answer !== undefined;
     const correct = answer === quiz.answer;
-    return `<fieldset class="lab-mini-quiz"><legend>확인 문제</legend><p class="lab-quiz-question" lang="en">${highlight(quiz.question)}</p><div class="lab-quiz-options">${quiz.options.map((option, i) => `<button type="button" data-lab-quiz="${esc(key)}" data-option="${i}" ${answered?'disabled':''} data-result="${answered && i===quiz.answer?'correct':answered && i===answer?'wrong':''}"><b>${String.fromCharCode(65+i)}</b>${esc(option)}</button>`).join('')}</div><div class="lab-quiz-feedback" role="status" ${answered?'':'hidden'}>${answered?`<strong>${correct?'정답이에요.':'다시 확인해 보세요.'} 정답 ${String.fromCharCode(65+quiz.answer)} · ${esc(quiz.options[quiz.answer])}</strong><p>${esc(quiz.explanation)}</p><button type="button" class="text-btn" data-lab-retry="${esc(key)}">다시 풀기 ↻</button>`:''}</div></fieldset>`;
+    const complete=quiz.question.replace(/_{2,}/g,()=>quiz.options[quiz.answer]),same=value=>String(value||'').trim().replace(/\s+/g,' ').toLowerCase()===complete.trim().replace(/\s+/g,' ').toLowerCase();
+    const explanation=answered?sentenceExplanation(complete,same(item.example)||same(item.correct)?item.translation||'':'',item,'',quiz.explanation):'';
+    return `<fieldset class="lab-mini-quiz"><legend>확인 문제</legend><p class="lab-quiz-question" lang="en">${highlight(quiz.question)}</p><div class="lab-quiz-options">${quiz.options.map((option, i) => `<button type="button" data-lab-quiz="${esc(key)}" data-option="${i}" ${answered?'disabled':''} data-result="${answered && i===quiz.answer?'correct':answered && i===answer?'wrong':''}"><b>${String.fromCharCode(65+i)}</b>${esc(option)}</button>`).join('')}</div><div class="lab-quiz-feedback" role="status" ${answered?'':'hidden'}>${answered?`<strong>${correct?'정답이에요.':'다시 확인해 보세요.'} 정답 ${String.fromCharCode(65+quiz.answer)} · ${esc(quiz.options[quiz.answer])}</strong><p>${esc(quiz.explanation)}</p>${explanation}<button type="button" class="text-btn" data-lab-retry="${esc(key)}">다시 풀기 ↻</button>`:''}</div></fieldset>`;
   }
 
   function listCard({ section, item, index }) {
@@ -62,7 +69,7 @@
       return open + `<div class="lab-pattern-meta"><span>${highlight(item.category)}</span><span>${esc(item.level)} 중심</span></div><div class="lab-card-top"><h3 lang="en">${highlight(item.title)}</h3>${badge}</div>
         <p class="lab-meaning">${highlight(item.meaning)}</p><p class="lab-formula" lang="en">${highlight(item.formula)}</p>
         <h4 class="lab-pattern-caption">이렇게 말해 보세요 <span>영한 예문 3개</span></h4>
-        <ol class="lab-pattern-examples">${(item.examples||[]).map(([en,ko],i)=>`<li><p lang="en">${highlight(en)}</p><p class="lab-translation" lang="ko">${highlight(ko)}</p>${speech(en,`예문 ${i+1} 듣기`)}</li>`).join('')}</ol>
+        <ol class="lab-pattern-examples">${(item.examples||[]).map(([en,ko],i)=>`<li><p lang="en">${highlight(en)}</p><p class="lab-translation" lang="ko">${highlight(ko)}</p>${speech(en,`예문 ${i+1} 듣기`)}${sentenceExplanation(en,ko,item)}</li>`).join('')}</ol>
         <p class="lab-note"><strong>쓰임과 주의점</strong> ${highlight(item.note)}</p>
         ${references(item)}</article>`;
     }
@@ -73,29 +80,29 @@
         <p class="lab-meaning">${highlight(meaning)}</p>
         ${englishGloss ? `<p class="lab-gloss">${highlight(englishGloss)}</p>` : ''}
         ${example ? `<p class="lab-example" lang="en">${highlight(example)}</p>` : ''}${translation ? `<p class="lab-translation">${highlight(translation)}</p>` : ''}
-        <div class="lab-card-actions">${speech(word, '단어·표현 듣기')}${speech(example)}</div></article>`;
+        <div class="lab-card-actions">${speech(word, '단어·표현 듣기')}${speech(example)}${sentenceExplanation(example,translation||'',item)}</div></article>`;
     }
     const heading = `<div class="lab-card-top"><h3>${highlight(item.title)}</h3>${badge}</div>`;
     if (section === 'grammar') {
       return open + heading + `<p class="lab-formula">${highlight(item.formula)}</p>
         <p class="lab-meaning">${highlight(item.meaning)}</p>
-        <div class="lab-example-pair"><p class="lab-example">${highlight(item.example)}</p><p class="lab-translation">${highlight(item.translation)}</p>${speech(item.example)}</div>
-        ${item.moreExamples?.length ? `<ol class="lab-more-examples">${item.moreExamples.map(([en, ko]) => `<li><p>${highlight(en)}</p><p class="lab-translation">${highlight(ko)}</p>${speech(en)}</li>`).join('')}</ol>` : ''}
+        <div class="lab-example-pair"><p class="lab-example">${highlight(item.example)}</p><p class="lab-translation">${highlight(item.translation)}</p>${speech(item.example)}${sentenceExplanation(item.example,item.translation||'',item)}</div>
+        ${item.moreExamples?.length ? `<ol class="lab-more-examples">${item.moreExamples.map(([en, ko]) => `<li><p>${highlight(en)}</p><p class="lab-translation">${highlight(ko)}</p>${speech(en)}${sentenceExplanation(en,ko,item)}</li>`).join('')}</ol>` : ''}
         ${item.note ? `<p class="lab-note"><strong>기억하기</strong> ${highlight(item.note)}</p>` : ''}${miniQuiz(item, section, index)}</article>`;
     }
     if (section === 'groups') {
       return open + heading + `<p class="lab-meaning">${highlight(item.meaning)}</p>
-        <div class="lab-compare-list">${(item.rows || []).map(([term, use, example]) => `<div class="lab-compare-row"><strong>${highlight(term)}</strong><div><p>${highlight(use)}</p><p class="lab-compare-example">${highlight(example)}</p>${speech(example, '표현 듣기')}</div></div>`).join('')}</div>
+        <div class="lab-compare-list">${(item.rows || []).map(([term, use, example]) => `<div class="lab-compare-row"><strong>${highlight(term)}</strong><div><p>${highlight(use)}</p><p class="lab-compare-example">${highlight(example)}</p>${speech(example, '표현 듣기')}${sentenceExplanation(example,'',item,'',use)}</div></div>`).join('')}</div>
         ${item.note ? `<p class="lab-note"><strong>기억하기</strong> ${highlight(item.note)}</p>` : ''}${miniQuiz(item, section, index)}</article>`;
     }
     const correct = item.correct || item.example;
     return open + `<p class="lab-rule-topic">${highlight(topicOf({section,item,index}))}</p>` + heading + `<p class="lab-formula">${highlight(item.formula)}</p>
       <p class="lab-meaning">${highlight(item.meaning)}</p>
-      ${correct ? `<div class="lab-correct"><span class="lab-example-label">✓ 맞는 문장</span><p>${highlight(correct)}</p>${speech(correct)}</div>` : ''}
-      ${item.correct && item.example && item.correct !== item.example ? `<p class="lab-example">${highlight(item.example)}</p>` : ''}
+      ${correct ? `<div class="lab-correct"><span class="lab-example-label">✓ 맞는 문장</span><p>${highlight(correct)}</p>${speech(correct)}${sentenceExplanation(correct,item.translation||'',item)}</div>` : ''}
+      ${item.correct && item.example && item.correct !== item.example ? `<p class="lab-example">${highlight(item.example)}</p>${sentenceExplanation(item.example,'',item)}` : ''}
       ${item.translation ? `<p class="lab-translation">${highlight(item.translation)}</p>` : ''}
-      ${item.moreExamples?.length ? `<ol class="lab-more-examples">${item.moreExamples.map(([en,ko])=>`<li><p lang="en">${highlight(en)}</p><p class="lab-translation" lang="ko">${highlight(ko)}</p>${speech(en)}</li>`).join('')}</ol>` : ''}
-      ${item.wrong ? `<div class="lab-wrong"><span class="lab-example-label">✕ 틀린 문장</span><p>${highlight(item.wrong)}</p></div>` : ''}
+      ${item.moreExamples?.length ? `<ol class="lab-more-examples">${item.moreExamples.map(([en,ko])=>`<li><p lang="en">${highlight(en)}</p><p class="lab-translation" lang="ko">${highlight(ko)}</p>${speech(en)}${sentenceExplanation(en,ko,item)}</li>`).join('')}</ol>` : ''}
+      ${item.wrong ? `<div class="lab-wrong"><span class="lab-example-label">✕ 틀린 문장</span><p>${highlight(item.wrong)}</p>${sentenceExplanation(item.wrong,'',item,'문법적으로 틀린 예문입니다. 올바른 예문과 학습 메모를 함께 확인하세요.')}</div>` : ''}
       ${item.note ? `<p class="lab-note"><strong>기억하기</strong> ${highlight(item.note)}</p>` : ''}${miniQuiz(item, section, index)}${references(item)}</article>`;
   }
 
@@ -126,8 +133,8 @@
     return`${item.note?`<h4>기억하기</h4><p class="lab-reference-note">${highlight(item.note)}</p>`:''}${refs.length?`<h4>용법 참고</h4><div class="lab-reference-links">${refs.map(ref=>`<a href="${esc(ref.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(ref.publisher)}</span>${esc(ref.title)} <span aria-hidden="true">↗</span></a>`).join('')}</div><p class="lab-origin">예문·설명은 정보카에서 작성했어요.</p>`:''}`;
   }
 
-  function exampleContent(example,index){
-    return`<div class="lab-inline-example lab-single-example ${example.wrong?'is-wrong':''}">${example.term?`<h4>${highlight(example.term)}</h4><p class="lab-example-use">${highlight(example.use)}</p>`:''}<div class="lab-example-line"><span class="lab-example-number">${index+1}</span>${example.wrong?'<span class="lab-example-status">✕ 틀린 문장</span>':example.correct?'<span class="lab-example-status">✓ 맞는 문장</span>':''}</div><p class="lab-example" lang="en">${highlight(example.en)}</p>${example.ko?`<p class="lab-translation" lang="ko">${highlight(example.ko)}</p>`:''}${example.wrong?'':speech(example.en)}</div>`;
+  function exampleContent(example,index,item){
+    return`<div class="lab-inline-example lab-single-example ${example.wrong?'is-wrong':''}">${example.term?`<h4>${highlight(example.term)}</h4><p class="lab-example-use">${highlight(example.use)}</p>`:''}<div class="lab-example-line"><span class="lab-example-number">${index+1}</span>${example.wrong?'<span class="lab-example-status">✕ 틀린 문장</span>':example.correct?'<span class="lab-example-status">✓ 맞는 문장</span>':''}</div><p class="lab-example" lang="en">${highlight(example.en)}</p>${example.ko?`<p class="lab-translation" lang="ko">${highlight(example.ko)}</p>`:''}${example.wrong?'':speech(example.en)}${sentenceExplanation(example.en,example.ko||'',item,example.wrong?'문법적으로 틀린 예문입니다. 올바른 예문과 학습 메모를 함께 확인하세요.':'',example.use||'')}</div>`;
   }
 
   function compactCard(entry){
@@ -137,7 +144,7 @@
     const core=isWord?`${item[4]?`<p class="lab-pronunciation">${highlight(item[4])}</p>`:''}${item[3]?`<p class="lab-type">${highlight(item[3])}</p>`:''}<p class="lab-card-meaning">${highlight(item[1])}</p>${item[5]?`<p class="lab-gloss">${highlight(item[5])}</p>`:''}${speech(item[0],'표현 듣기')}`:`<p class="lab-card-meaning">${highlight(item.meaning)}</p>${item.formula?`<p class="lab-formula" lang="en">${highlight(item.formula)}</p>`:''}`;
     const meta=section==='rules'||section==='patterns'?topicOf(entry):(view.query?source.sections.find(s=>s.id===section).label:'');
     const overlay=view.overlay?`<section class="lab-card-overlay" role="dialog" aria-modal="false" aria-label="${view.overlay==='quiz'?'확인 문제':'참고 자료'}" data-no-swipe><div class="lab-overlay-heading"><h3>${view.overlay==='quiz'?'확인 문제':'참고 자료'}</h3><button type="button" data-lab-overlay-close aria-label="본문으로 돌아가기">닫기 ×</button></div><div class="lab-overlay-body">${view.overlay==='quiz'?miniQuiz(item,section,index):referenceContent(item)}</div></section>`:'';
-    return`<article class="lab-card lab-focus-card ${view.overlay?'has-overlay':''}" data-lab-entry="${esc(section)}-${index}"><div class="lab-focus-heading" ${view.overlay?'aria-hidden="true"':''}>${meta?`<p class="lab-card-meta">${highlight(meta)}${item.level?` <span>· ${esc(item.level)}</span>`:''}</p>`:''}<h2 class="lab-card-title" ${isWord||section==='patterns'?'lang="en"':''}>${highlight(titleText)}</h2></div><div class="lab-card-body lab-reading-body" id="lab-card-body" tabindex="0" aria-label="핵심과 전체 예문" ${view.overlay?'aria-hidden="true" inert':''}><section class="lab-core-content">${core}</section>${examples.length?`<section class="lab-inline-examples" aria-label="${section==='groups'?'비교 표현':'전체 예문'}"><h3>${section==='groups'?'비교 표현':'예문'} <span>${examples.length}개</span></h3>${examples.map(exampleContent).join('')}</section>`:''}</div>${hasQuiz||hasReference?`<div class="lab-focus-actions" ${view.overlay?'aria-hidden="true" inert':''}>${hasQuiz?'<button type="button" data-lab-open="quiz">확인 문제</button>':''}${hasReference?'<button type="button" data-lab-open="reference">참고·출처</button>':''}</div>`:''}${overlay}</article>`;
+    return`<article class="lab-card lab-focus-card ${view.overlay?'has-overlay':''}" data-lab-entry="${esc(section)}-${index}"><div class="lab-focus-heading" ${view.overlay?'aria-hidden="true"':''}>${meta?`<p class="lab-card-meta">${highlight(meta)}${item.level?` <span>· ${esc(item.level)}</span>`:''}</p>`:''}<h2 class="lab-card-title" ${isWord||section==='patterns'?'lang="en"':''}>${highlight(titleText)}</h2></div><div class="lab-card-body lab-reading-body" id="lab-card-body" tabindex="0" aria-label="핵심과 전체 예문" ${view.overlay?'aria-hidden="true" inert':''}><section class="lab-core-content">${core}</section>${examples.length?`<section class="lab-inline-examples" aria-label="${section==='groups'?'비교 표현':'전체 예문'}"><h3>${section==='groups'?'비교 표현':'예문'} <span>${examples.length}개</span></h3>${examples.map((example,index)=>exampleContent(example,index,item)).join('')}</section>`:''}</div>${hasQuiz||hasReference?`<div class="lab-focus-actions" ${view.overlay?'aria-hidden="true" inert':''}>${hasQuiz?'<button type="button" data-lab-open="quiz">확인 문제</button>':''}${hasReference?'<button type="button" data-lab-open="reference">참고·출처</button>':''}</div>`:''}${overlay}</article>`;
   }
 
   const entryKey=entry=>entry?`${entry.section}-${entry.index}`:'';

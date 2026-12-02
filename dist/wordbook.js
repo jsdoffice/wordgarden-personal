@@ -86,10 +86,17 @@ window.Wordbook = (() => {
     render();
     if(window.ResizeObserver){resizeObserver=new ResizeObserver(scheduleFit);resizeObserver.observe(document.querySelector('.wb-workspace'));}
   }
+  function sentenceExplanation(word,english,korean) {
+    const data=window.WORDBOOK_DATA?.[keyOf(word.word)]||{},info=metadata(word);
+    const verbatim=data.sourceUsage==='verbatim'&&(data.examples||[]).some(pair=>pair[0]===english),custom=state.custom.some(row=>keyOf(row.word)===keyOf(word.word)&&row.sentence===english);
+    const references=[];
+    if(verbatim&&data.sourceUrl)try{const u=new URL(data.sourceUrl);if(u.protocol==='https:'&&!u.username&&!u.password&&['wordnet.princeton.edu','wordnetweb.princeton.edu'].includes(u.hostname))references.push({url:u.href,title:'WordNet 원문 용례',publisher:'Princeton University'});}catch{}
+    return window.SentenceExplanation?.button({english,korean,note:[word.word+' · '+info.meaning,info.pos.join(' · '),verbatim?'Princeton WordNet 원문 용례 · 한국어 번역: 정보카':custom?'직접 추가한 영한 예문입니다.':'정보카에서 작성한 영한 예문입니다.'].filter(Boolean).join('\n'),references},'설명')||'';
+  }
   function exampleMarkup(word,cardMode) {
     const pairs=examples(word);
     const label=window.WORDBOOK_DATA?.[keyOf(word.word)]?.sourceUsage==='verbatim'?'예문·용례':'문장으로 익히기';
-    const content=pairs.length?`<ol class="wb-examples">${pairs.map(([en,ko],index)=>`<li id="wb-example-${esc(word.id)}-${index}"><div><p lang="en">${esc(en)}</p><p lang="ko">${esc(ko)}</p></div><button class="wb-icon" data-wb-listen-example="${esc(word.id)}" data-example-index="${index}" aria-label="${esc(word.word)} 예문 ${index+1} 듣기">${icon('audio')}</button></li>`).join('')}</ol>`:`<p class="wb-empty-examples">연결된 영한 예문이 아직 없어요.${word.id.startsWith('c')?' 단어를 추가할 때 예문과 한국어 번역을 함께 입력할 수 있어요.':''}</p>`;
+    const content=pairs.length?`<ol class="wb-examples">${pairs.map(([en,ko],index)=>`<li id="wb-example-${esc(word.id)}-${index}"><div><p lang="en">${esc(en)}</p><p lang="ko">${esc(ko)}</p></div><button class="wb-icon" data-wb-listen-example="${esc(word.id)}" data-example-index="${index}" aria-label="${esc(word.word)} 예문 ${index+1} 듣기">${icon('audio')}</button>${sentenceExplanation(word,en,ko)}</li>`).join('')}</ol>`:`<p class="wb-empty-examples">연결된 영한 예문이 아직 없어요.${word.id.startsWith('c')?' 단어를 추가할 때 예문과 한국어 번역을 함께 입력할 수 있어요.':''}</p>`;
     return cardMode?`<div class="wb-example-section"><div class="wb-example-heading"><h3>${label} <span>${pairs.length}개</span></h3><div class="wb-example-tabs" role="group" aria-label="이 카드의 예문 선택">${pairs.map((pair,index)=>`<button type="button" data-wb-example-tab="${index}" aria-label="예문 ${index+1} / ${pairs.length}" aria-controls="wb-example-${esc(word.id)}-${index}" aria-pressed="${index===ui.exampleIndex}">${index+1}</button>`).join('')}</div></div>${content}</div>`:`<section class="wb-inline-examples" aria-label="${esc(word.word)} 영한 예문"><h3>${label==='예문·용례'?'영한 예문·용례':'영한 예문'} <span>${pairs.length}개</span></h3>${content}</section>`;
   }
   function wordMarkup(word,cardMode,grouped) {

@@ -2,11 +2,12 @@
 (() => {
   'use strict';
   if (window.AppUpdates) return;
-  const release=document.documentElement?.dataset.release||'v47-serif-english-20261202';
+  const release=document.documentElement?.dataset.release||'v48-sentence-explanations-20261202';
   let seenController=Boolean(navigator.serviceWorker?.controller);
   let registration=null,pending=false,reloading=false,checking=false,lastCheck=0,phase='idle',detail='',failures=0;
   const watched=new WeakSet();
   function safe(){
+    if(document.querySelector('dialog[open]'))return false;
     if(document.body.classList.contains('lesson-mode')||document.body.classList.contains('menu-audio-playing')||window.TranslationAudio?.playing||window.speechSynthesis?.speaking)return false;
     const stop=document.getElementById('pronStop'),cancel=document.getElementById('pronCancel'),recording=document.getElementById('pronRecording');
     if(stop&&!stop.disabled&&!stop.hidden||cancel&&!cancel.hidden||recording&&!recording.paused&&!recording.ended)return false;
