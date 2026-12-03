@@ -3,7 +3,7 @@
 
   const view = { section: 'rules', query: '', topic: '', visible: 40, mode: 'card', position: 0, tools: false, overlay: '' };
   const quizAnswers = new Map();
-  let source, entries = [], swipeCleanup=null;
+  let source, entries = [], swipeCleanup=null,audioFocus=null,audioText='',audioOwner='';
   const number = value => value.toLocaleString('ko-KR');
 
   function loadLibrary() {
@@ -110,6 +110,7 @@
     return view.query ? entries.filter(entry => entry.search.includes(view.query.toLocaleLowerCase())) : entries.filter(entry => entry.section === view.section && (!view.topic || topicOf(entry) === view.topic));
   }
 
+  function displayEntries(){const items=matching();return view.mode==='card'&&audioFocus&&!items.some(entry=>entryKey(entry)===entryKey(audioFocus))?[audioFocus,...items]:items;}
   function examplesFor({section,item}) {
     if(Array.isArray(item))return item[2]?[{en:item[2],ko:item[6]||''}]:[];
     if(section==='patterns')return(item.examples||[]).map(([en,ko])=>({en,ko}));
@@ -148,11 +149,11 @@
   }
 
   const entryKey=entry=>entry?`${entry.section}-${entry.index}`:'';
-  function resetCard(){view.position=0;view.overlay='';}
+  function resetCard(){view.position=0;view.overlay='';audioFocus=null;audioText='';audioOwner='';}
   function cardMotion(root){
     const stage=root.querySelector('#lab-results'),target=()=>stage?.querySelector('.lab-focus-card')||null,key=()=>target()?.dataset.labEntry||'';
-    const isActive=()=>Boolean(root.isConnected&&document.querySelector('#main .wg-lab')===root&&view.mode==='card'&&!view.tools&&!view.overlay&&target()?.isConnected!==false&&key()&&key()===entryKey(matching()[view.position]));
-    const canMove=direction=>isActive()&&[-1,1].includes(direction)&&view.position+direction>=0&&view.position+direction<matching().length;
+    const isActive=()=>Boolean(root.isConnected&&document.querySelector('#main .wg-lab')===root&&view.mode==='card'&&!view.tools&&!view.overlay&&target()?.isConnected!==false&&key()&&key()===entryKey(displayEntries()[view.position]));
+    const canMove=direction=>isActive()&&[-1,1].includes(direction)&&view.position+direction>=0&&view.position+direction<displayEntries().length;
     return{target,key,isActive,canMove};
   }
   function moveCore(root,delta){
@@ -168,7 +169,7 @@
   function render(root){
     if(!root?.isConnected)return;
     window.MobileUI?.cancelMotion?.();
-    const selected=source.sections.find(section=>section.id===view.section)||source.sections[0],results=matching(),stage=root.querySelector('#lab-results');
+    const selected=source.sections.find(section=>section.id===view.section)||source.sections[0],results=displayEntries(),stage=root.querySelector('#lab-results');
     const oldCard=stage.querySelector('.lab-focus-card'),oldBody=stage.querySelector('#lab-card-body');
     const oldKey=oldCard?.dataset.labEntry||'',oldTop=oldBody?.scrollTop||0;
     view.position=Math.max(0,Math.min(view.position,results.length-1));
@@ -190,25 +191,25 @@
     const nav=root.querySelector('#lab-card-nav');nav.hidden=view.mode!=='card'||!results.length;
     root.querySelector('#lab-previous').disabled=view.position===0||view.tools||Boolean(view.overlay);
     root.querySelector('#lab-next').disabled=view.position>=results.length-1||view.tools||Boolean(view.overlay);
-    window.MenuAudio?.refresh();
+    markAudio(root);window.MenuAudio?.refresh();
   }
 
   function changeQuery(root,query,focus){view.query=String(query).trim();view.topic='';view.visible=40;resetCard();const input=root.querySelector('#lab-search');input.value=query;render(root);if(focus)input.focus();}
-  function closeOverlay(root){const prior=view.overlay;view.overlay='';render(root);root.querySelector(`[data-lab-open="${prior}"]`)?.focus({preventScroll:true});}
+  function closeOverlay(root){const prior=view.overlay;view.overlay='';render(root);window.MenuAudio?.follow?.();root.querySelector(`[data-lab-open="${prior}"]`)?.focus({preventScroll:true});}
   window.labPage=function labPage(){
     if(typeof swipeCleanup==='function')swipeCleanup();swipeCleanup=null;
     if(!loadLibrary()){window.MobileUI?.cardMode(false);main.innerHTML='<section class="card"><h1>영어 연구실</h1><p>자료를 불러오지 못했어요.</p></section>';return;}
-    view.tools=false;view.overlay='';
+    view.tools=false;view.overlay='';audioFocus=null;audioText='';audioOwner='';
     main.innerHTML=`<div class="wg-lab ${view.mode==='card'?'is-card':'is-list'}"><header class="lab-header focus-browser-toolbar"><div class="lab-view-switch" role="group" aria-label="보기 방식"><button type="button" data-lab-mode="card" aria-pressed="${view.mode==='card'}">카드</button><button type="button" data-lab-mode="list" aria-pressed="${view.mode==='list'}">목록</button></div><button type="button" id="lab-tools-toggle" class="lab-tools-toggle" aria-expanded="false" aria-controls="lab-tools">도구</button></header><div class="lab-result-line focus-browser-context"><h1 id="lab-section-title"></h1><span id="lab-count" role="status" aria-live="polite" aria-atomic="true"></span></div><section class="lab-tools" id="lab-tools" tabindex="-1" aria-label="학습 자료 도구" hidden><div class="lab-tools-heading focus-tools-heading"><strong>도구</strong><button type="button" data-lab-tools-close aria-label="학습 자료 도구 닫기">×</button></div><label class="lab-search-label" for="lab-search">표현·뜻 검색</label><div class="lab-search-box"><input id="lab-search" type="search" autocomplete="off" maxlength="160" placeholder="한국어 또는 영어" value="${esc(view.query)}"><button type="button" id="lab-clear" data-lab-clear aria-label="검색어 지우기">×</button></div><div id="lab-categories" class="lab-categories" role="group" aria-label="자료 분류"></div><label id="lab-topic-wrap" class="lab-topic-filter" hidden>주제<select id="lab-topic" aria-controls="lab-results"></select></label><div class="focus-tools-actions"><button type="button" class="secondary focus-tools-action" data-lab-repeat-audio data-menu-audio-open>전체 반복듣기</button></div><a class="lab-credits-link" href="data-credits.html" target="_blank" rel="noopener">자료 출처·이용 조건 ↗</a><button type="button" class="lab-tools-apply" data-lab-tools-close>결과 보기</button></section><section class="lab-results" id="lab-results" aria-label="학습 카드, 좌우로 밀어서 이동" tabindex="0"></section><div id="lab-more" class="lab-more"></div><nav class="lab-card-nav" id="lab-card-nav" aria-label="카드 이동"><button type="button" id="lab-previous">‹ 이전</button><button type="button" id="lab-next">다음 ›</button></nav></div>`;
     const root=main.querySelector('.wg-lab');
     root.querySelector('#lab-search').addEventListener('input',event=>changeQuery(root,event.target.value,false));
     root.querySelector('#lab-topic').addEventListener('change',event=>{view.topic=event.target.value;view.visible=40;resetCard();render(root);});
-    root.querySelector('#lab-tools-toggle').onclick=()=>{view.tools=!view.tools;view.overlay='';render(root);root.querySelector(view.tools?'#lab-tools':'#lab-tools-toggle').focus({preventScroll:true});};
+    root.querySelector('#lab-tools-toggle').onclick=()=>{view.tools=!view.tools;view.overlay='';render(root);if(!view.tools)window.MenuAudio?.follow?.();root.querySelector(view.tools?'#lab-tools':'#lab-tools-toggle').focus({preventScroll:true});};
     root.querySelector('#lab-previous').onclick=()=>move(root,-1);root.querySelector('#lab-next').onclick=()=>move(root,1);
     root.addEventListener('click',event=>{
       const button=event.target.closest('button');if(!button||!root.contains(button))return;
-      if(button.hasAttribute('data-lab-mode')){view.mode=button.dataset.labMode;view.tools=false;view.overlay='';render(root);}
-      else if(button.hasAttribute('data-lab-tools-close')){view.tools=false;render(root);root.querySelector('#lab-tools-toggle').focus({preventScroll:true});}
+      if(button.hasAttribute('data-lab-mode')){audioFocus=null;audioText='';audioOwner='';view.mode=button.dataset.labMode;view.tools=false;view.overlay='';render(root);if(view.mode==='card')window.MenuAudio?.follow?.();}
+      else if(button.hasAttribute('data-lab-tools-close')){view.tools=false;render(root);window.MenuAudio?.follow?.();root.querySelector('#lab-tools-toggle').focus({preventScroll:true});}
       else if(button.hasAttribute('data-lab-repeat-audio')){view.tools=false;render(root);window.MenuAudio?.openPanel?.();}
       else if(button.hasAttribute('data-lab-open')){view.overlay=button.dataset.labOpen;render(root);root.querySelector('[data-lab-overlay-close]')?.focus({preventScroll:true});}
       else if(button.hasAttribute('data-lab-overlay-close'))closeOverlay(root);
@@ -227,13 +228,35 @@
     swipeCleanup=window.MobileUI?.bindSwipe(root.querySelector('#lab-results'),{prev:()=>moveCore(root,-1),next:()=>moveCore(root,1),motion});
   };
   window.openPatternLibrary=function(){view.section='patterns';view.query='';view.topic='';view.visible=40;resetCard();show('lab');};
-  window.LabAudio={items:()=>{if(!loadLibrary())return[];return matching().flatMap(entry=>examplesFor(entry).filter(example=>!example.wrong&&example.en).map((example,index)=>({id:entryKey(entry)+':example:'+index,english:example.en,tts:true})));}};
+  const audioKey=value=>String(value||'').trim().replace(/\s+/g,' ').toLowerCase();
+  function markAudio(root){
+    const card=root?.querySelector('.lab-focus-card');if(!card)return;
+    const active=card.dataset.labEntry===audioOwner;
+    if(active)card.setAttribute('aria-current','true');else card.removeAttribute('aria-current');
+    card.querySelectorAll('.lab-inline-example').forEach(row=>{const current=active&&!row.classList.contains('is-wrong')&&audioKey(row.querySelector('.lab-example')?.textContent)===audioText;if(current)row.setAttribute('aria-current','true');else row.removeAttribute('aria-current');if(current){const body=root.querySelector('#lab-card-body');if(body&&body.clientHeight){const box=body.getBoundingClientRect(),r=row.getBoundingClientRect();if(r.top<box.top)body.scrollTop+=r.top-box.top;else if(r.bottom>box.bottom)body.scrollTop+=Math.min(r.top-box.top,r.bottom-box.bottom);}}});
+  }
+  function followAudio(item,context={}){
+    const root=document.querySelector('#main .wg-lab');if(!root||!loadLibrary())return false;
+    if(view.mode!=='card')return true;
+    if(view.tools||view.overlay||document.body.classList.contains('lesson-mode'))return false;
+    const text=audioKey(item?.english);if(!text)return false;
+    const owns=entry=>Array.isArray(entry.item)&&audioKey(entry.item[0])===text||examplesFor(entry).some(example=>!example.wrong&&audioKey(example.en)===text);
+    const id=item.audioOwnerPage==='lab'?item.audioOwnerId:String(item.id||'').replace(/:example:\d+$/,'');
+    const card=root.querySelector('.lab-focus-card'),candidates=matching(),target=entries.find(entry=>entryKey(entry)===id&&owns(entry))||entries.find(entry=>entryKey(entry)===card?.dataset.labEntry&&owns(entry))||candidates.find(owns)||entries.find(owns);
+    if(!target)return false;
+    audioFocus=candidates.some(entry=>entryKey(entry)===entryKey(target))?null:target;audioOwner=entryKey(target);audioText=text;
+    const results=displayEntries(),position=results.findIndex(entry=>entryKey(entry)===audioOwner);if(position<0)return false;
+    if(card?.dataset.labEntry!==audioOwner){window.MobileUI?.cancelMotion?.();view.position=position;render(root);}
+    else markAudio(root);
+    return true;
+  }
+  window.LabAudio={followAudio,items:()=>{if(!loadLibrary())return[];return matching().flatMap(entry=>examplesFor(entry).filter(example=>!example.wrong&&example.en).map((example,index)=>({id:entryKey(entry)+':example:'+index,english:example.en,tts:true,audioOwnerPage:'lab',audioOwnerId:entryKey(entry),audioExampleIndex:index})));}};
   window.openGrammarLibrary=function(){view.section='rules';view.query='';view.topic='';view.visible=40;resetCard();show('lab');};
   document.addEventListener('keydown',event=>{
     const root=document.querySelector('#main .wg-lab');if(!root)return;
     const input=root.querySelector('#lab-search');
     if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'){event.preventDefault();view.tools=true;view.overlay='';render(root);input.focus();input.select();}
     else if(event.key==='Escape'&&view.overlay){event.preventDefault();closeOverlay(root);}
-    else if(event.key==='Escape'&&view.tools){event.preventDefault();view.tools=false;render(root);root.querySelector('#lab-tools-toggle').focus();}
+    else if(event.key==='Escape'&&view.tools){event.preventDefault();view.tools=false;render(root);window.MenuAudio?.follow?.();root.querySelector('#lab-tools-toggle').focus();}
   });
 })();

@@ -217,3 +217,6 @@ body.has-audio-player.lesson-mode main{overflow-y:auto;overscroll-behavior:conta
  #menuAudioBar #menuAudioStop{grid-column:4;grid-row:3;font-size:12px;padding:8px 4px}
  #menuAudioBar .menu-audio-repeat{grid-column:5;grid-row:3;flex-direction:column;justify-content:center;gap:2px;font-size:10px;line-height:1.2;min-width:44px}
 }
+
+/* Keep the currently spoken example clear within multi-example cards. */
+.wb-examples li[aria-current="true"],.lab-inline-example[aria-current="true"]{background:#edf7f0;border-radius:8px;outline:1px solid #bdd5c5;outline-offset:2px}

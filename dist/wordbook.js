@@ -1,6 +1,6 @@
 /* A single wordbook view: shared search/filter state, inline examples, stable headword navigation. */
 window.Wordbook = (() => {
-  const ui = {mode:'list',query:'',selected:'',filtersOpen:false,exampleIndex:0};
+  const ui = {mode:'list',query:'',selected:'',filtersOpen:false,exampleIndex:0,audioFocus:null,audioText:'',audioWordId:''};
   let swipeCleanup=null,resizeObserver=null,fitFrame=null;
   const icons={search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',list:'<path d="M8 6h12M8 12h12M8 18h12M3 6h.01M3 12h.01M3 18h.01"/>',card:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9h8M8 13h6"/>',audio:'<path d="m11 5-6 4H2v6h3l6 4Z"/><path d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/>',previous:'<path d="m14 5-7 7 7 7"/>',next:'<path d="m10 5 7 7-7 7"/>'};
   const icon=name=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]||''}</svg>`;
@@ -25,6 +25,11 @@ window.Wordbook = (() => {
         (wordFilter==='all'||wordFilter==='custom'||wordFilter==='saved'&&peers.some(w=>state.progress[w.id]?.star)||wordFilter==='learning'&&peers.some(w=>state.progress[w.id]));
     });
   }
+  function displayRows() {
+    const items=rows();
+    return ui.mode==='card'&&ui.audioFocus&&!items.some(word=>word.id===ui.audioFocus.id)?[ui.audioFocus,...items]:items;
+  }
+  function clearAudioFocus(){ui.audioFocus=null;ui.audioText='';ui.audioWordId='';}
   function metadata(word) {
     const data=window.WORDBOOK_DATA?.[keyOf(word.word)]||{};
     return {ipa:word.ipaInput||data.ipa||word.ipa?.replace(/^\/|\/$/g,'')||'',pos:word.posInput?[word.posInput]:data.pos||[],meaning:word.id.startsWith('c')?word.meaning:data.meaning||word.meaning};
@@ -63,21 +68,21 @@ window.Wordbook = (() => {
     if(panel)panel.hidden=!ui.filtersOpen;
     toggle?.setAttribute('aria-expanded',String(ui.filtersOpen));
     if(focus)(ui.filtersOpen?panel:toggle)?.focus({preventScroll:true});
-    scheduleFit();
+    scheduleFit();window.MenuAudio?.refresh?.();if(!ui.filtersOpen)window.MenuAudio?.follow?.();
   }
   function pageView() {
     resizeObserver?.disconnect();
     if(typeof swipeCleanup==='function')swipeCleanup();swipeCleanup=null;
-    ui.filtersOpen=false;
+    ui.filtersOpen=false;clearAudioFocus();
     main.innerHTML=title('MY VOCABULARY','나의 단어장',`${fmt(vocabulary().length)}개 단어·표현 · 소리와 문맥으로 기억해요.`)+`
       <section class="wb-workspace" aria-label="나의 단어장">
         <div class="wb-topbar focus-browser-toolbar"><div class="wb-modes" role="group" aria-label="단어장 보기 방식"><button data-wordbook-mode="card" aria-pressed="${ui.mode==='card'}">${icon('card')}<span>카드</span></button><button data-wordbook-mode="list" aria-pressed="${ui.mode==='list'}">${icon('list')}<span>목록</span></button></div><div class="wb-top-actions"><button type="button" class="wb-filter-toggle ${ui.query.trim()||wordFilter!=='all'?'has-filter':''}" id="wbFiltersToggle" aria-expanded="${ui.filtersOpen}" aria-controls="wbFiltersPanel"><span>도구</span></button></div></div>
         <section class="wb-search-panel" id="wbFiltersPanel" tabindex="-1" aria-label="단어장 도구" ${ui.filtersOpen?'':'hidden'}><div class="focus-tools-heading"><strong>도구</strong><button type="button" class="secondary" id="wbToolsClose" aria-label="단어장 도구 닫기">닫기 ×</button></div><label class="word-toolbar"><span class="wb-search-label">단어 찾기</span><input id="search" type="search" value="${esc(ui.query)}" placeholder="영어 단어 또는 뜻 검색" aria-label="단어 검색" autocomplete="off"></label><div class="wb-filters" role="group" aria-label="단어 필터">${labels.map(([key,label])=>`<button type="button" class="${wordFilter===key?'primary':'secondary'}" data-filter="${key}" aria-pressed="${wordFilter===key}">${label}</button>`).join('')}</div><div class="focus-tools-actions"><button type="button" class="wb-add-button focus-tools-action" id="addWord">+ 단어 추가</button><button type="button" class="secondary focus-tools-action" id="wbRepeatAudio" data-menu-audio-open>전체 반복듣기</button></div></section>
         <div id="wordbookCount" class="wb-result-count" role="status"></div><div id="wordList" class="wb-results"></div><p class="wb-card-hint wb-page-hint">미국 영어 기준 발음기호이며, 일부 단어는 강세 표시를 생략했어요.</p>
       </section>`;
-    document.querySelector('#search').oninput=e=>{ui.query=e.target.value;wordLimit=40;ui.selected='';render();};
-    document.querySelectorAll('[data-filter]').forEach(button=>button.onclick=()=>{window.MobileUI?.cancelMotion?.();wordFilter=button.dataset.filter;wordLimit=40;ui.selected='';render();});
-    document.querySelectorAll('[data-wordbook-mode]').forEach(button=>button.onclick=()=>{setTools(false);ui.mode=button.dataset.wordbookMode;render();});
+    document.querySelector('#search').oninput=e=>{clearAudioFocus();ui.query=e.target.value;wordLimit=40;ui.selected='';render();};
+    document.querySelectorAll('[data-filter]').forEach(button=>button.onclick=()=>{window.MobileUI?.cancelMotion?.();clearAudioFocus();wordFilter=button.dataset.filter;wordLimit=40;ui.selected='';render();});
+    document.querySelectorAll('[data-wordbook-mode]').forEach(button=>button.onclick=()=>{setTools(false);clearAudioFocus();ui.mode=button.dataset.wordbookMode;render();if(ui.mode==='card')window.MenuAudio?.follow?.();});
     document.querySelector('#wbFiltersToggle').onclick=()=>setTools(!ui.filtersOpen,true);
     document.querySelector('#wbToolsClose').onclick=()=>setTools(false,true);
     document.querySelector('#wbFiltersPanel').onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();setTools(false,true);}};
@@ -116,7 +121,7 @@ window.Wordbook = (() => {
     const workspace=document.querySelector('.wb-workspace'),cardMode=ui.mode==='card';
     workspace.classList.toggle('is-card-mode',cardMode);workspace.dataset.exampleLayout='all';workspace.dataset.density='normal';
     document.body.classList.toggle('card-mode',cardMode);window.MobileUI?.cardMode(cardMode);
-    const items=rows(),index=selection(items),grouped=groups();
+    const items=displayRows(),index=selection(items),grouped=groups();
     document.querySelectorAll('[data-wordbook-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.wordbookMode===ui.mode)));
     document.querySelectorAll('[data-filter]').forEach(button=>{const active=button.dataset.filter===wordFilter;button.setAttribute('aria-pressed',String(active));button.classList.toggle('primary',active);button.classList.toggle('secondary',!active);});
     document.querySelector('#wordbookCount').textContent=`${labels.find(([key])=>key===wordFilter)?.[1]||'전체'} · ${fmt(items.length)}개${ui.query.trim()?` · “${ui.query.trim()}” 검색 결과`:''}`;
@@ -148,9 +153,9 @@ window.Wordbook = (() => {
       else {const progress=state.progress[word.id]||{level:0,attempts:0,correct:0,due:Date.now()};state.progress[word.id]={...progress,star:true};}
       save();render();
     });
-    container.querySelectorAll('[data-wb-delete]').forEach(button=>button.onclick=()=>{if(confirm('직접 추가한 이 단어를 삭제할까요?')){state.custom=state.custom.filter(w=>w.id!==button.dataset.wbDelete);delete state.progress[button.dataset.wbDelete];save();render();}});
+    container.querySelectorAll('[data-wb-delete]').forEach(button=>button.onclick=()=>{if(confirm('직접 추가한 이 단어를 삭제할까요?')){clearAudioFocus();state.custom=state.custom.filter(w=>w.id!==button.dataset.wbDelete);delete state.progress[button.dataset.wbDelete];save();render();}});
     if(focus)document.querySelector('#wordbookCurrent')?.focus({preventScroll:true});
-    scheduleFit();
+    markAudio();scheduleFit();
     window.MenuAudio?.refresh();
   }
   function selectExample(card,tabs) {
@@ -171,5 +176,29 @@ window.Wordbook = (() => {
   function scheduleFit(){if(fitFrame!==null&&window.cancelAnimationFrame)cancelAnimationFrame(fitFrame);if(window.requestAnimationFrame)fitFrame=requestAnimationFrame(()=>{fitFrame=null;fitCard();});else fitCard();}
   window.addEventListener('resize',scheduleFit);window.visualViewport?.addEventListener('resize',scheduleFit);
   document.fonts?.ready.then(scheduleFit);document.fonts?.addEventListener('loadingdone',scheduleFit);
-  return {page:pageView,render,examples,metadata,rows,audioItems:()=>rows().flatMap(word=>[{id:word.id+':word',english:word.word,tts:true},...examples(word).map(([english],index)=>({id:word.id+':example:'+index,english,tts:true}))])};
+  const audioKey=value=>String(value||'').trim().replace(/\s+/g,' ').toLowerCase();
+  function markAudio(){
+    const card=document.querySelector('#wordList .wb-flashcard');if(!card)return;
+    const active=card.dataset.wordbookId===ui.audioWordId;
+    if(active)card.setAttribute('aria-current','true');else card.removeAttribute('aria-current');
+    card.querySelectorAll('.wb-examples li').forEach(row=>{const p=row.querySelector('[lang="en"]'),current=active&&audioKey(p?.textContent)===ui.audioText;if(current)row.setAttribute('aria-current','true');else row.removeAttribute('aria-current');});
+  }
+  function followAudio(item,context={}){
+    const container=document.querySelector('#wordList');if(!container)return false;
+    if(ui.mode!=='card')return true;
+    if(ui.filtersOpen||document.body.classList.contains('lesson-mode'))return false;
+    const text=audioKey(item?.english);if(!text)return false;
+    const owns=word=>audioKey(word.word)===text||examples(word).some(pair=>audioKey(pair[0])===text);
+    const id=item.audioOwnerPage==='words'?item.audioOwnerId:String(item.id||'').replace(/:(?:word|example:\d+)$/,'');
+    const current=container.querySelector('.wb-flashcard'),allWords=words(),candidates=rows();
+    const target=allWords.find(word=>word.id===id&&owns(word))||allWords.find(word=>word.id===current?.dataset.wordbookId&&owns(word))||candidates.find(owns)||vocabulary().find(owns);
+    if(!target)return false;
+    ui.audioFocus=candidates.some(word=>word.id===target.id)?null:target;
+    ui.audioText=text;ui.audioWordId=target.id;
+    const exampleIndex=examples(target).findIndex(pair=>audioKey(pair[0])===text);ui.exampleIndex=Math.max(0,exampleIndex);
+    if(current?.dataset.wordbookId!==target.id){window.MobileUI?.cancelMotion?.();ui.selected=selectionKey(target);render();}
+    else{markAudio();scheduleFit();}
+    return true;
+  }
+  return {page:pageView,render,examples,metadata,rows,followAudio,audioItems:()=>rows().flatMap(word=>[{id:word.id+':word',english:word.word,tts:true,audioOwnerPage:'words',audioOwnerId:word.id,audioExampleIndex:-1},...examples(word).map(([english],index)=>({id:word.id+':example:'+index,english,tts:true,audioOwnerPage:'words',audioOwnerId:word.id,audioExampleIndex:index}))])};
 })();

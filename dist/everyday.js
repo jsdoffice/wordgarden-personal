@@ -2,14 +2,35 @@
 (() => {
   'use strict';
   const E={topic:'',query:'',view:'card',index:0,visible:20,reveal:true,study:false,tools:false,render:0};
+  let audioRows=null,audioBank=null,audioIds=new Map(),audioTexts=new Map();
   const currentPage=render=>document.querySelector('.everyday-browser')?.dataset.browserRender===String(render);
   const bank=()=>window.EVERYDAY_BANK||[],sources=()=>window.EVERYDAY_SOURCES||[];
   const normal=text=>String(text||'').toLocaleLowerCase().trim();
   const filtered=()=>window.SentencePractice.filter(bank().filter(item=>(!E.topic||item.topic===E.topic)&&(!E.query||normal(`${item.english} ${item.korean} ${item.note}`).includes(normal(E.query)))));
+  const readingRows=()=>E.view==='card'&&audioRows?audioRows:filtered();
+  const audioText=value=>normal(value).replace(/\s+/g,' ');
+  function audioItem(value){
+    const data=bank();if(audioBank!==data){audioBank=data;audioIds=new Map(data.map(item=>[item.id,item]));audioTexts=new Map(data.map(item=>[audioText(item.english),item]));}
+    const raw=String(value?.sourceId||value?.id||'').replace(/^(?:ec|et)(?=\d{4}$)/,'everyday-');
+    if(/^(?:tr|tt)\d{4}$/.test(raw))return null;
+    return audioIds.get(raw)||audioTexts.get(audioText(value?.english))||null;
+  }
+  function followAudio(value,context={}){
+    const stage=document.querySelector('#everydayResults');
+    if(!stage||!currentPage(E.render)||E.study||E.tools||document.body.classList.contains('lesson-mode'))return false;
+    if(E.view!=='card')return true;
+    if(Array.from(stage.querySelectorAll('[data-everyday-details]')).some(detail=>detail.open))return false;
+    const target=audioItem(value);if(!target)return false;
+    const matches=filtered();let next=matches.findIndex(item=>item.id===target.id),selected=matches;
+    if(next<0){const seen=new Set();selected=(Array.isArray(context.queue)?context.queue:[]).map(audioItem).filter(item=>item&&!seen.has(item.id)&&seen.add(item.id));if(!selected.some(item=>item.id===target.id))selected.push(target);next=selected.findIndex(item=>item.id===target.id);}
+    const current=stage.querySelector('[data-everyday-id]')?.dataset.everydayId,prior=readingRows();
+    if(current===target.id&&E.index===next&&prior.length===selected.length&&prior.every((item,index)=>item.id===selected[index].id))return true;
+    audioRows=selected===matches?null:selected;E.index=next;renderResults();return true;
+  }
   const topicOptions=selected=>'<option value="">모든 상황</option>'+[...new Set(bank().map(item=>item.topic))].map(topic=>`<option value="${esc(topic)}" ${topic===selected?'selected':''}>${esc(topic)}</option>`).join('');
   function progressCount(){const progress=state.progress||{};return bank().filter(item=>{const n=item.id.replace(/^everyday-/,'');return progress[`ec${n}`]?.attempts>0||progress[`et${n}`]?.attempts>0;}).length;}
   function startPractice(sourceId){
-    const ids=new Set(filtered().map(item=>item.id));
+    const ids=new Set((sourceId?bank().filter(item=>item.id===sourceId):filtered()).map(item=>item.id));
     const items=(window.everydayLearningItems?.()||[]).filter(item=>ids.has(item.sourceId)&&(!sourceId||item.sourceId===sourceId));
     if(!items.length){toast('학습할 문장이 없어요.');return;}
     window.MobileUI?.cardMode(false);startTranslation(items,window.SentencePractice.getMode());
@@ -24,8 +45,8 @@
   function cardMotion(stage){
     const target=()=>stage?.querySelectorAll('.sentence-card')[0]||null;
     const key=()=>target()?.dataset.everydayId||null;
-    const isActive=()=>Boolean(stage&&stage.isConnected!==false&&document.querySelector('#everydayResults')===stage&&E.view==='card'&&!E.study&&!E.tools&&!Array.from(stage.querySelectorAll('[data-everyday-details]')).some(detail=>detail.open)&&key()&&key()===filtered()[E.index]?.id);
-    const canMove=direction=>isActive()&&(direction===-1||direction===1)&&E.index+direction>=0&&E.index+direction<filtered().length;
+    const isActive=()=>Boolean(stage&&stage.isConnected!==false&&document.querySelector('#everydayResults')===stage&&E.view==='card'&&!E.study&&!E.tools&&!Array.from(stage.querySelectorAll('[data-everyday-details]')).some(detail=>detail.open)&&key()&&key()===readingRows()[E.index]?.id);
+    const canMove=direction=>isActive()&&(direction===-1||direction===1)&&E.index+direction>=0&&E.index+direction<readingRows().length;
     return{target,key,isActive,canMove};
   }
   function turn(delta,motion=cardMotion(document.querySelector('#everydayResults'))){
@@ -45,7 +66,7 @@
       const active=name===kind&&open;E[name]=active;
       document.getElementById(panelId).hidden=!active;document.getElementById(toggleId).setAttribute('aria-expanded',String(active));
     }
-    document.getElementById(groups[kind][open?0:1]).focus({preventScroll:true});
+    document.getElementById(groups[kind][open?0:1]).focus({preventScroll:true});if(!open){window.MenuAudio?.refresh?.();window.MenuAudio?.follow?.();}
   }
   function syncStudySettings(){
     for(const button of document.querySelectorAll('[data-sentence-default]'))button.setAttribute('aria-pressed',String(button.dataset.sentenceDefault===window.SentencePractice.getMode()));
@@ -55,7 +76,7 @@
     const render=E.render,guard=callback=>(...args)=>{if(currentPage(render))return callback(...args);};
     if(!currentPage(render))return;
     window.MobileUI?.cancelMotion?.();syncStudySettings();
-    const items=filtered();E.index=Math.max(0,Math.min(E.index,items.length-1));
+    const items=readingRows();E.index=Math.max(0,Math.min(E.index,items.length-1));
     document.querySelector('#everydayCount').textContent=`${items.length.toLocaleString('ko-KR')}문장`;
     document.querySelector('#everydayLearnedCount').textContent=`${progressCount().toLocaleString('ko-KR')} / ${bank().length.toLocaleString('ko-KR')} 학습`;
     document.querySelector('#everydayPracticeInfo').textContent=items.length?`${items.length.toLocaleString('ko-KR')}문장 · 오늘의 학습에 반영`:'검색 결과가 없어요';
@@ -65,12 +86,12 @@
     const stage=document.querySelector('#everydayResults');
     document.querySelector('#everydayPrevious')?.addEventListener('click',guard(()=>animateTurn(-1,stage)));document.querySelector('#everydayNext')?.addEventListener('click',guard(()=>animateTurn(1,stage)));
     document.querySelector('#everydayMore')?.addEventListener('click',guard(()=>{E.visible+=20;renderResults();}));
-    document.querySelector('#everydayResetFilters')?.addEventListener('click',guard(()=>{E.topic='';E.query='';E.index=0;E.visible=20;window.SentencePractice.setLevel(0);everydayPage();}));
+    document.querySelector('#everydayResetFilters')?.addEventListener('click',guard(()=>{audioRows=null;E.topic='';E.query='';E.index=0;E.visible=20;window.SentencePractice.setLevel(0);everydayPage();}));
     for(const b of document.querySelectorAll('[data-everyday-listen]'))b.onclick=guard(()=>{const item=bank().find(row=>row.id===b.dataset.everydayListen);if(item)TranslationAudio.start([item],0,true);});
     for(const b of document.querySelectorAll('[data-everyday-score]'))b.onclick=guard(()=>window.Pronunciation.open('everyday',b.dataset.everydayScore));
     for(const b of document.querySelectorAll('[data-everyday-practice]'))b.onclick=guard(()=>startPractice(b.dataset.everydayPractice));
-    for(const b of document.querySelectorAll('[data-everyday-close-detail]'))b.onclick=guard(()=>{const detail=document.querySelector(`[data-everyday-details="${b.dataset.everydayCloseDetail}"]`);if(detail)detail.open=false;});
-    for(const id of ['everydayStart','everydayRandom','everydayOpenPronunciation','everydayOpenRepeatAudio'])document.getElementById(id).disabled=!items.length;
+    for(const b of document.querySelectorAll('[data-everyday-close-detail]'))b.onclick=guard(()=>{const detail=document.querySelector(`[data-everyday-details="${b.dataset.everydayCloseDetail}"]`);if(detail)detail.open=false;window.MenuAudio?.refresh?.();window.MenuAudio?.follow?.();});
+    for(const id of ['everydayStart','everydayRandom','everydayOpenRepeatAudio'])document.getElementById(id).disabled=!filtered().length;document.getElementById('everydayOpenPronunciation').disabled=!items.length;
     window.MenuAudio?.refresh();
   }
   window.everydayPage=function(){
@@ -86,16 +107,16 @@
     document.getElementById('everydayStudyToggle').onclick=guard(()=>setPanel('study',!E.study));document.getElementById('everydayStudyClose').onclick=guard(()=>setPanel('study',false));
     document.getElementById('everydayToolsToggle').onclick=guard(()=>setPanel('tools',!E.tools));for(const id of ['everydayToolsClose','everydayToolsDone'])document.getElementById(id).onclick=guard(()=>setPanel('tools',false));
     for(const [kind,id]of [['study','everydayStudyPanel'],['tools','everydayToolsPanel']])document.getElementById(id).onkeydown=guard(event=>{if(event.key==='Escape'){event.preventDefault();setPanel(kind,false);}});
-    document.querySelector('#everydayTopic').onchange=guard(e=>{E.topic=e.target.value;E.index=0;E.visible=20;renderResults();});document.querySelector('#everydaySearch').oninput=guard(e=>{E.query=e.target.value;E.index=0;E.visible=20;renderResults();});
+    document.querySelector('#everydayTopic').onchange=guard(e=>{audioRows=null;E.topic=e.target.value;E.index=0;E.visible=20;renderResults();});document.querySelector('#everydaySearch').oninput=guard(e=>{audioRows=null;E.query=e.target.value;E.index=0;E.visible=20;renderResults();});
     for(const button of document.querySelectorAll('[data-sentence-default]'))button.onclick=guard(()=>{if(window.SentencePractice.setMode(button.dataset.sentenceDefault)){window.MobileUI?.cancelMotion?.();syncStudySettings();}});
-    document.querySelector('#everydayLevel').onchange=guard(e=>{if(window.SentencePractice.setLevel(Number(e.target.value))){E.index=0;E.visible=20;renderResults();}});
+    document.querySelector('#everydayLevel').onchange=guard(e=>{if(window.SentencePractice.setLevel(Number(e.target.value))){audioRows=null;E.index=0;E.visible=20;renderResults();}});
     document.querySelector('#everydayStart').onclick=guard(()=>{setPanel('study',false);startPractice();});
-    for(const[id,view]of[['everydayCardView','card'],['everydayListView','list']])document.querySelector('#'+id).onclick=guard(()=>{E.view=view;E.index=0;E.visible=20;everydayPage();});
+    for(const[id,view]of[['everydayCardView','card'],['everydayListView','list']])document.querySelector('#'+id).onclick=guard(()=>{audioRows=null;E.view=view;E.index=0;E.visible=20;everydayPage();});
     document.querySelector('#everydayReveal').onchange=guard(e=>{E.reveal=e.target.checked;renderResults();});
-    document.querySelector('#everydayRandom').onclick=guard(()=>{const size=filtered().length;if(size){E.view='card';E.index=Math.floor(Math.random()*size);everydayPage();}});
+    document.querySelector('#everydayRandom').onclick=guard(()=>{const size=filtered().length;if(size){audioRows=null;E.view='card';E.index=Math.floor(Math.random()*size);everydayPage();}});
     document.querySelector('#everydayOpenRepeatAudio').onclick=guard(()=>{setPanel('tools',false);window.MenuAudio?.openPanel?.();});
-    document.querySelector('#everydayOpenPronunciation').onclick=guard(()=>{const id=filtered()[E.index]?.id;setPanel('tools',false);window.Pronunciation.open('everyday',id);});
+    document.querySelector('#everydayOpenPronunciation').onclick=guard(()=>{const id=readingRows()[E.index]?.id;setPanel('tools',false);window.Pronunciation.open('everyday',id);});
     renderResults();if(E.view==='card'){const stage=document.querySelector('#everydayResults'),motion=cardMotion(stage);window.MobileUI?.bindSwipe(stage,{prev:()=>turn(-1,motion),next:()=>turn(1,motion),motion});}
   };
-  window.Everyday={items:bank,filtered,topicOptions,audioUpdated(item,status){if(!document.querySelector('#everydayNow')||!(item?.sourceId||item?.id||'').startsWith('everyday-'))return;document.querySelector('#everydayNow').textContent=item.english;document.querySelector('#everydayNowKo').textContent=item.korean;document.querySelector('#everydayAudioStatus').textContent=status;document.querySelector('#everydayPlay').textContent=queueMatches(filtered())?(TranslationAudio.playing?'일시 정지':'이어 듣기'):'연속 듣기';}};
+  window.Everyday={items:bank,filtered,topicOptions,followAudio,audioUpdated(item,status){if(!document.querySelector('#everydayNow')||!(item?.sourceId||item?.id||'').startsWith('everyday-'))return;document.querySelector('#everydayNow').textContent=item.english;document.querySelector('#everydayNowKo').textContent=item.korean;document.querySelector('#everydayAudioStatus').textContent=status;document.querySelector('#everydayPlay').textContent=queueMatches(filtered())?(TranslationAudio.playing?'일시 정지':'이어 듣기'):'연속 듣기';}};
 })();

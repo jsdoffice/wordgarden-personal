@@ -107,18 +107,39 @@
   const levelBadge = item => window.SentencePractice?.label(item) || quizLevel(item);
   const modeLabel = mode => mode === 'typing' ? '직접 입력' : '카드 배열';
   let topic='all',search='',visible=12,view='card',cardIndex=0,reveal=true,filtersOpen=false,studyOpen=false,libraryRender=0;
+  let audioRows=null,audioBank=null,audioIds=new Map(),audioTexts=new Map();
   const currentLibrary = render => document.querySelector('.translation-browser')?.dataset.libraryRender===String(render);
   const bank=()=>window.TRANSLATION_BANK||[];
   const filtered=()=>filterLevel(bank()).filter(w=>(topic==='all'||w.topic===topic)&&(!search||`${w.english} ${w.korean} ${w.grammar}`.toLowerCase().includes(search.toLowerCase())));
-  window.TranslationLibrary={items:()=>filtered()};
+  const readingRows=()=>view==='card'&&audioRows?audioRows:filtered();
+  const audioText=value=>String(value||'').toLowerCase().trim().replace(/\s+/g,' ');
+  function audioItem(value){
+    const data=bank();if(audioBank!==data){audioBank=data;audioIds=new Map(data.map(item=>[item.id,item]));audioTexts=new Map(data.map(item=>[audioText(item.english),item]));}
+    const raw=String(value?.sourceId||value?.id||'').replace(/^tt(?=\d{4}$)/,'tr');
+    if(/^(?:everyday-|ec|et)\d{4}$/.test(raw))return null;
+    return audioIds.get(raw)||audioTexts.get(audioText(value?.english))||null;
+  }
+  function followAudio(value,context={}){
+    const stage=document.querySelector('#translationList');
+    if(!stage||!currentLibrary(libraryRender)||filtersOpen||studyOpen||document.body.classList.contains('lesson-mode'))return false;
+    if(view!=='card')return true;
+    if(Array.from(stage.querySelectorAll('[data-tr-details]')).some(detail=>detail.open))return false;
+    const target=audioItem(value);if(!target)return false;
+    const matches=filtered();let next=matches.findIndex(item=>item.id===target.id),selected=matches;
+    if(next<0){const seen=new Set();selected=(Array.isArray(context.queue)?context.queue:[]).map(audioItem).filter(item=>item&&!seen.has(item.id)&&seen.add(item.id));if(!selected.some(item=>item.id===target.id))selected.push(target);next=selected.findIndex(item=>item.id===target.id);}
+    const current=stage.querySelector('[data-tr-card]')?.dataset.trCard,prior=readingRows();
+    if(current===target.id&&cardIndex===next&&prior.length===selected.length&&prior.every((item,index)=>item.id===selected[index].id))return true;
+    audioRows=selected===matches?null:selected;cardIndex=next;window.MobileUI?.cancelMotion?.();renderLibrary();return true;
+  }
+  window.TranslationLibrary={items:()=>filtered(),followAudio};
   const progressCount=()=>bank().filter(w=>state.progress[w.id]?.attempts>0||state.progress[w.id.replace(/^tr/,'tt')]?.attempts>0).length;
   const badgeText=()=>`${progressCount().toLocaleString()} / ${bank().length.toLocaleString()} 학습`;
   function practiceRows(rows){if(!rows.length){toast('학습할 문장이 없어요.');return;}window.MobileUI?.cardMode(false);startTranslation(rows,defaultMode());}
   function cardMotion(stage){
     const target=()=>stage?.querySelectorAll('.sentence-card')[0]||null;
     const key=()=>target()?.dataset.trCard||null;
-    const isActive=()=>Boolean(stage&&stage.isConnected!==false&&document.querySelector('#translationList')===stage&&view==='card'&&!filtersOpen&&!studyOpen&&!Array.from(stage.querySelectorAll('[data-tr-details]')).some(detail=>detail.open)&&key()&&key()===filtered()[cardIndex]?.id);
-    const canMove=direction=>isActive()&&(direction===-1||direction===1)&&cardIndex+direction>=0&&cardIndex+direction<filtered().length;
+    const isActive=()=>Boolean(stage&&stage.isConnected!==false&&document.querySelector('#translationList')===stage&&view==='card'&&!filtersOpen&&!studyOpen&&!Array.from(stage.querySelectorAll('[data-tr-details]')).some(detail=>detail.open)&&key()&&key()===readingRows()[cardIndex]?.id);
+    const canMove=direction=>isActive()&&(direction===-1||direction===1)&&cardIndex+direction>=0&&cardIndex+direction<readingRows().length;
     return{target,key,isActive,canMove};
   }
   function turnCard(delta,motion=cardMotion(document.querySelector('#translationList'))){
@@ -139,7 +160,7 @@
       if(name==='study')studyOpen=active;else filtersOpen=active;
       document.getElementById(panelId).hidden=!active;document.getElementById(toggleId).setAttribute('aria-expanded',String(active));
     }
-    document.getElementById(groups[kind][open?0:1]).focus({preventScroll:true});
+    document.getElementById(groups[kind][open?0:1]).focus({preventScroll:true});if(!open){window.MenuAudio?.refresh?.();window.MenuAudio?.follow?.();}
   }
   function readingCard(w){const showEnglish=view==='list'||reveal;return`<article class="card tr-library-card sentence-card" data-tr-card="${esc(w.id)}"><div class="sentence-card-meta"><span class="pill">${esc(w.topic)}</span><span class="sentence-level-badge">${esc(levelBadge(w))}</span>${sentenceExplanation(w)||`<details class="sentence-details" data-tr-details="${esc(w.id)}"><summary>해설·출처</summary><div class="sentence-detail-panel"><button class="text-btn sentence-panel-close" data-tr-close-detail="${esc(w.id)}">닫기 ×</button><h3>표현과 원문</h3><p>${esc(w.note)}</p>${sourceHTML(w)}</div></details>`}</div><div class="sentence-copy" data-language="${showEnglish?'english':'korean'}"><p class="sentence-english" lang="en" ${!showEnglish?'hidden':''}>${esc(w.english)}</p><p class="sentence-korean">${esc(w.korean)}</p></div><div class="sentence-card-actions tr-reading-actions"><button class="listen" data-tr-listen="${esc(w.id)}" aria-label="이 문장 듣기">듣기</button><button class="primary" data-tr-practice="${esc(w.id)}" aria-label="이 문장 연습">연습</button></div></article>`;}
   window.translationPage=function(){
@@ -157,9 +178,9 @@
     for(const [kind,id]of [['study','translationStudyPanel'],['tools','translationToolsPanel']])document.getElementById(id).onkeydown=guard(event=>{if(event.key==='Escape'){event.preventDefault();panel(kind,false);}});
     document.querySelector('#translationStart').onclick=guard(()=>{panel('study',false);practiceRows(filtered());});
     document.querySelectorAll('[data-sentence-default]').forEach(button=>button.onclick=guard(()=>{if(!window.SentencePractice?.setMode(button.dataset.sentenceDefault))return;document.querySelectorAll('[data-sentence-default]').forEach(control=>control.setAttribute('aria-pressed',String(control.dataset.sentenceDefault===defaultMode())));}));
-    document.querySelector('#translationLevel').onchange=guard(event=>{if(!window.SentencePractice?.setLevel(Number(event.target.value)))return;visible=12;cardIndex=0;window.MobileUI?.cancelMotion?.();renderLibrary();});
-    document.querySelector('#translationTopic').onchange=guard(e=>{topic=e.target.value;visible=12;cardIndex=0;renderLibrary();});document.querySelector('#translationSearch').oninput=guard(e=>{search=e.target.value;visible=12;cardIndex=0;renderLibrary();});
-    for(const[id,next]of[['translationCardView','card'],['translationListView','list']])document.querySelector('#'+id).onclick=guard(()=>{view=next;visible=12;cardIndex=0;translationPage();});
+    document.querySelector('#translationLevel').onchange=guard(event=>{if(!window.SentencePractice?.setLevel(Number(event.target.value)))return;audioRows=null;visible=12;cardIndex=0;window.MobileUI?.cancelMotion?.();renderLibrary();});
+    document.querySelector('#translationTopic').onchange=guard(e=>{audioRows=null;topic=e.target.value;visible=12;cardIndex=0;renderLibrary();});document.querySelector('#translationSearch').oninput=guard(e=>{audioRows=null;search=e.target.value;visible=12;cardIndex=0;renderLibrary();});
+    for(const[id,next]of[['translationCardView','card'],['translationListView','list']])document.querySelector('#'+id).onclick=guard(()=>{audioRows=null;view=next;visible=12;cardIndex=0;translationPage();});
     document.querySelector('#translationReveal').onchange=guard(e=>{reveal=e.target.checked;renderLibrary();});
     document.querySelector('#translationOpenRepeatAudio').onclick=guard(()=>{panel('tools',false);window.MenuAudio?.openPanel?.();});
     renderLibrary();if(view==='card'){const stage=document.querySelector('#translationList'),motion=cardMotion(stage);window.MobileUI?.bindSwipe(stage,{prev:()=>turnCard(-1,motion),next:()=>turnCard(1,motion),motion});}
@@ -167,15 +188,15 @@
   function renderLibrary(){
     const render=libraryRender,guard=callback=>(...args)=>{if(currentLibrary(render))return callback(...args);};
     if(!currentLibrary(render))return;
-    const rows=filtered();cardIndex=Math.max(0,Math.min(cardIndex,rows.length-1));document.querySelector('#translationCount').textContent=`${rows.length.toLocaleString()}문장`;document.querySelector('#translationStart').disabled=!rows.length;document.querySelector('#translationOpenRepeatAudio').disabled=!rows.length;
+    const rows=readingRows();cardIndex=Math.max(0,Math.min(cardIndex,rows.length-1));document.querySelector('#translationCount').textContent=`${rows.length.toLocaleString()}문장`;document.querySelector('#translationStart').disabled=!filtered().length;document.querySelector('#translationOpenRepeatAudio').disabled=!filtered().length;
     const selected=view==='card'?rows.slice(cardIndex,cardIndex+1):rows.slice(0,visible);
     document.querySelector('#translationList').innerHTML=selected.length?selected.map(readingCard).join(''):'<section class="card sentence-empty"><h2>문장이 없어요</h2><button class="secondary" id="translationResetFilters">필터 초기화</button></section>';
     document.querySelector('#translationPagination').innerHTML=view==='card'?`<button class="secondary" id="translationPrevious" ${!rows.length||cardIndex===0?'disabled':''}>← 이전</button><span>${rows.length?cardIndex+1:0} / ${rows.length.toLocaleString()}<small class="sentence-swipe-hint">좌우로 밀기</small></span><button class="secondary" id="translationNext" ${!rows.length||cardIndex>=rows.length-1?'disabled':''}>다음 →</button>`:(visible<rows.length?`<button class="secondary tr-more" id="translationMore">더 보기 (${Math.min(visible,rows.length)} / ${rows.length})</button>`:'');
     const stage=document.querySelector('#translationList');
     document.querySelector('#translationPrevious')?.addEventListener('click',guard(()=>animateTurnCard(-1,stage)));document.querySelector('#translationNext')?.addEventListener('click',guard(()=>animateTurnCard(1,stage)));document.querySelector('#translationMore')?.addEventListener('click',guard(()=>{visible+=12;renderLibrary();}));
-    document.querySelector('#translationResetFilters')?.addEventListener('click',guard(()=>{topic='all';search='';cardIndex=0;window.SentencePractice?.setLevel(0);translationPage();}));
+    document.querySelector('#translationResetFilters')?.addEventListener('click',guard(()=>{audioRows=null;topic='all';search='';cardIndex=0;window.SentencePractice?.setLevel(0);translationPage();}));
     document.querySelectorAll('[data-tr-listen]').forEach(b=>b.onclick=guard(()=>TranslationAudio.start([bank().find(w=>w.id===b.dataset.trListen)],0,true)));document.querySelectorAll('[data-tr-practice]').forEach(b=>b.onclick=guard(()=>practiceRows([bank().find(w=>w.id===b.dataset.trPractice)])));
-    document.querySelectorAll('[data-tr-close-detail]').forEach(b=>b.onclick=guard(()=>{const detail=document.querySelector(`[data-tr-details="${b.dataset.trCloseDetail}"]`);if(detail)detail.open=false;}));
+    document.querySelectorAll('[data-tr-close-detail]').forEach(b=>b.onclick=guard(()=>{const detail=document.querySelector(`[data-tr-details="${b.dataset.trCloseDetail}"]`);if(detail)detail.open=false;window.MenuAudio?.refresh?.();window.MenuAudio?.follow?.();}));
     updatePlayer();
     window.MenuAudio?.refresh?.();
   }
