@@ -403,16 +403,18 @@
   };
 
   const manifests = new Map(), manifestPromises = new Map(), audioListeners = new Set();
-  let audio, interval, ticket = 0, transitioning = false, pendingMetadata = null, positionedCue = '', endedState = false, lastTimeNotice = 0;
+  let audio, interval, ticket = 0, transitioning = false, pendingMetadata = null, positionedCue = '', endedState = false, lastTimeNotice = 0, interrupted = false;
   function cancelMetadataWait() { const pending=pendingMetadata;pendingMetadata=null;pending?.cancel(); }
   function cueKey(clip=clipFor()) { const w=current();return clip&&w?`${collectionFor(w)}:${w.sourceId||w.id}:${clip.src}:${clip.start}:${clip.end}`:''; }
   function getAudio() {
     if (!audio) {
       audio = document.createElement('audio'); audio.preload = 'auto'; audio.setAttribute('playsinline', '');
       audio.id = 'translationAudio'; document.body.append(audio);
-      audio.addEventListener('error', () => { if(!TranslationAudio.queue.length||!TranslationAudio.playing&&!transitioning)return;++ticket;cancelMetadataWait();audio.pause();clearInterval(interval);transitioning=false;endedState=false;TranslationAudio.playing=false;TranslationAudio.message='음성을 불러오지 못했어요. 인터넷 연결을 확인한 뒤 재생을 눌러 주세요.';updatePlayer(); });
+      audio.addEventListener('error', () => { if(!TranslationAudio.queue.length||!TranslationAudio.playing&&!transitioning)return;++ticket;cancelMetadataWait();TranslationAudio.playing=false;audio.pause();clearInterval(interval);transitioning=false;endedState=false;TranslationAudio.message='음성을 불러오지 못했어요. 인터넷 연결을 확인한 뒤 재생을 눌러 주세요.';updatePlayer(); });
       audio.addEventListener('ended', () => { const clip=clipFor();if(audio.ended&&clip&&audio.currentTime>=clip.end)advance(); });
       audio.addEventListener('timeupdate', tick);
+      audio.addEventListener('pause', () => { if(audio.paused&&!audio.ended&&TranslationAudio.playing&&!transitioning)pauseAudio(false,true); });
+      audio.addEventListener('play', () => { if(!audio.paused&&TranslationAudio.queue.length&&!TranslationAudio.playing&&!transitioning)pauseAudio(false,true); });
     }
     return audio;
   }
@@ -425,7 +427,26 @@
     return manifestPromises.get(collection);
   }
   function current() { return TranslationAudio.queue[TranslationAudio.index]; }
-  function clipFor() { return manifests.get(collectionFor(current()))?.clips[current()?.sourceId || current()?.id]; }
+  function clipForItem(item) { return manifests.get(collectionFor(item))?.clips[item?.sourceId || item?.id]; }
+  function clipFor() { return clipForItem(current()); }
+  // A frozen timer can miss several cues while the native media clock keeps advancing.
+  function alignToMediaTime(){
+    let clip=clipFor();const time=audio?.currentTime;
+    if(!clip||positionedCue!==cueKey(clip)||!Number.isFinite(time)||time<clip.end)return{changed:false,prepared:false,ended:false};
+    let changed=false;
+    while(time>=clip.end){
+      if(TranslationAudio.repeat){positionedCue='';return{changed,prepared:true,ended:false};}
+      if(TranslationAudio.single||TranslationAudio.index>=TranslationAudio.queue.length-1){
+        if(!TranslationAudio.single&&TranslationAudio.loopQueue&&TranslationAudio.queue.length){TranslationAudio.index=0;positionedCue='';return{changed:true,prepared:true,ended:false};}
+        return{changed,prepared:false,ended:true};
+      }
+      const next=clipForItem(TranslationAudio.queue[TranslationAudio.index+1]);
+      TranslationAudio.index++;changed=true;
+      if(next&&next.src===clip.src&&next.start>=clip.end&&(next.start-clip.end<.6||time>=next.start)){clip=next;positionedCue=cueKey(clip);}
+      else{positionedCue='';return{changed,prepared:true,ended:false};}
+    }
+    return{changed,prepared:false,ended:false};
+  }
   function waitForMetadata(a,run) {
     if(a.readyState>=1)return Promise.resolve(true);
     return new Promise((resolve,reject)=>{
@@ -440,8 +461,8 @@
   }
   async function playCurrent(reset = true) {
     const run = ++ticket, a = getAudio();
-    cancelMetadataWait();endedState=false;
-    a.pause();clearInterval(interval);TranslationAudio.playing=false;
+    cancelMetadataWait();endedState=false;interrupted=false;
+    TranslationAudio.playing=false;a.pause();clearInterval(interval);
     if(reset)positionedCue='';
     transitioning = true; TranslationAudio.message = '음성을 준비하고 있어요…'; updatePlayer();
     try {
@@ -462,6 +483,7 @@
       positionedCue=cueKey(clip);
       a.playbackRate = TranslationAudio.rate;
       await (started || a.play()); if (run !== ticket) return;
+      if(a.paused){transitioning=false;pauseAudio(false,true);return;}
       transitioning = false; TranslationAudio.playing = true; TranslationAudio.message = '';
       clearInterval(interval); interval = setInterval(tick, 70);
       updatePlayer();
@@ -471,14 +493,15 @@
       }
     } catch (error) {
       if (run !== ticket) return;
-      a.pause(); clearInterval(interval);
-      transitioning = false; TranslationAudio.playing = false;
+      TranslationAudio.playing = false;a.pause(); clearInterval(interval);
+      transitioning = false;
       TranslationAudio.message = error.name === 'NotAllowedError' ? '재생 버튼을 한 번 더 눌러 음성을 시작해 주세요.' : '음성 연결이 끊겼어요. 인터넷 연결 후 재생 버튼으로 다시 시도해 주세요.';
       updatePlayer();
     }
   }
   function tick() {
     if (!TranslationAudio.playing || transitioning) return;
+    if(audio?.paused&&!audio.ended){pauseAudio(false,true);return;}
     const clip = clipFor(); if (!clip) return;
     const bar = document.querySelector('#tr-audio-bar');
     if (bar) bar.style.width = `${Math.max(0, Math.min(100, (audio.currentTime - clip.start) / (clip.end - clip.start) * 100))}%`;
@@ -487,7 +510,10 @@
   }
   function advance() {
     if (transitioning || !TranslationAudio.playing) return;
-    const old = clipFor();
+    const old = clipFor(),aligned=alignToMediaTime();
+    if(aligned.ended){finishQueue();return;}
+    if(aligned.prepared){playCurrent();return;}
+    if(aligned.changed){updatePlayer();return;}
     if (TranslationAudio.single && !TranslationAudio.repeat) { finishQueue(); return; }
     if (TranslationAudio.repeat) { playCurrent(); return; }
     if (!TranslationAudio.loopQueue && TranslationAudio.index >= TranslationAudio.queue.length - 1) { finishQueue(); return; }
@@ -499,14 +525,21 @@
   function audioState(ended=endedState) {
     const clip=clipFor(),currentTime=Number.isFinite(audio?.currentTime)?audio.currentTime:0,clipStart=Number.isFinite(clip?.start)?clip.start:0,clipEnd=Number.isFinite(clip?.end)?clip.end:clipStart,duration=Math.max(0,clipEnd-clipStart);
     const elapsed=positionedCue===cueKey(clip)?Math.max(0,Math.min(duration,currentTime-clipStart)):0;
-    return Object.freeze({item:current(),index:TranslationAudio.index,length:TranslationAudio.queue.length,queue:TranslationAudio.queue,playing:TranslationAudio.playing,message:TranslationAudio.message,transitioning,ended:Boolean(ended),rate:TranslationAudio.rate,repeat:TranslationAudio.repeat,loopQueue:TranslationAudio.loopQueue,single:TranslationAudio.single,currentTime,clipStart,clipEnd,elapsed,duration});
+    return Object.freeze({item:current(),index:TranslationAudio.index,length:TranslationAudio.queue.length,queue:TranslationAudio.queue,playing:TranslationAudio.playing,message:TranslationAudio.message,transitioning,ended:Boolean(ended),interrupted,rate:TranslationAudio.rate,repeat:TranslationAudio.repeat,loopQueue:TranslationAudio.loopQueue,single:TranslationAudio.single,currentTime,clipStart,clipEnd,elapsed,duration});
   }
   function notifyAudioListeners(ended=false) {
     const snapshot=audioState(ended);lastTimeNotice=Date.now();
     for(const listener of [...audioListeners]) {try{listener(snapshot);}catch{}}
   }
-  function pauseAudio(ended=false) {
-    ++ticket;cancelMetadataWait();if(transitioning&&!ended)TranslationAudio.message='';transitioning=false;endedState=Boolean(ended);getAudio().pause();TranslationAudio.playing=false;clearInterval(interval);updatePlayer(ended);
+  function pauseAudio(ended=false,external=false) {
+    ++ticket;cancelMetadataWait();const active=TranslationAudio.playing||transitioning,aligned=alignToMediaTime();if(transitioning&&!ended)TranslationAudio.message='';transitioning=false;endedState=Boolean(ended||aligned.ended&&active);interrupted=interrupted||external;TranslationAudio.playing=false;getAudio().pause();clearInterval(interval);updatePlayer(endedState);
+  }
+  function reconcileAudio(){
+    if(!TranslationAudio.queue.length||transitioning){updatePlayer(endedState);return audioState();}
+    const aligned=alignToMediaTime();
+    if(aligned.ended||aligned.prepared||audio?.paused&&TranslationAudio.playing||audio&&!audio.paused&&!TranslationAudio.playing){pauseAudio(aligned.ended,true);}
+    else updatePlayer(endedState);
+    return audioState();
   }
   function finishQueue() {
     TranslationAudio.message=TranslationAudio.single?'문장 재생을 마쳤어요.':'전체 문장 재생을 마쳤어요.';
@@ -527,6 +560,7 @@
     queue:[], index:0, playing:false, rate:1, repeat:false, loopQueue:true, random:false, single:false, message:'',
     getState() {return audioState();},
     currentSnapshot() {return audioState();},
+    reconcile() {return reconcileAudio();},
     subscribe(listener) {if(typeof listener!=='function')return()=>{};audioListeners.add(listener);try{listener(audioState());}catch{}return()=>audioListeners.delete(listener);},
     start(items, index = 0, single = false) {
       if (!Array.isArray(items)||!items.length) { toast('재생할 문장이 없어요.'); return false; }
@@ -537,11 +571,11 @@
     },
     pause() { pauseAudio(); },
     resume() { if (this.queue.length) playCurrent(false); },
-    stop() { this.pause();this.queue=[];this.index=0;this.message='';this.single=false;positionedCue='';endedState=false;updatePlayer(); },
+    stop() { this.pause();this.queue=[];this.index=0;this.message='';this.single=false;positionedCue='';endedState=false;interrupted=false;updatePlayer(); },
     step(delta) { if (!this.queue.length) return; this.index = (this.index + delta + this.queue.length) % this.queue.length; playCurrent(); },
     setRate(rate) { if (![.75,.9,1,1.1,1.25].includes(rate)) return;this.rate=rate;getAudio().playbackRate=rate;notifyAudioListeners(); }
   };
-  window.addEventListener('pagehide', () => TranslationAudio.stop());
+  window.addEventListener('pagehide', () => { if(!window.MenuAudio)TranslationAudio.pause(); });
   // Load only the small cue index, never the 3,000-sentence audio collection.
   loadManifest().catch(() => {});
   loadManifest('everyday').catch(() => {});
