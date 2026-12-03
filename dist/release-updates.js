@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   if (window.AppUpdates) return;
-  const release=document.documentElement?.dataset.release||'v55-audio-card-sync-20261203';
+  const release=document.documentElement?.dataset.release||'v56-card-audio-navigation-20261203';
   let seenController=Boolean(navigator.serviceWorker?.controller);
   let registration=null,pending=false,reloading=false,checking=false,lastCheck=0,phase='idle',detail='',failures=0;
   const watched=new WeakSet();

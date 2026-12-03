@@ -144,7 +144,10 @@
   }
   function turnCard(delta,motion=cardMotion(document.querySelector('#translationList'))){
     if(!motion.canMove(delta))return false;
-    cardIndex+=delta;renderLibrary();return true;
+    const nextIndex=cardIndex+delta,item=readingRows()[nextIndex];
+    const commit=()=>{cardIndex=nextIndex;renderLibrary();};
+    if(typeof window.MenuAudio?.navigateCard==='function')window.MenuAudio.navigateCard(item,{queue:()=>readingRows(),commit});else commit();
+    return true;
   }
   function animateTurnCard(delta,stage){
     const motion=cardMotion(stage),key=motion.key(),target=motion.target();

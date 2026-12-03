@@ -51,7 +51,10 @@
   }
   function turn(delta,motion=cardMotion(document.querySelector('#everydayResults'))){
     if(!motion.canMove(delta))return false;
-    E.index+=delta;renderResults();return true;
+    const nextIndex=E.index+delta,item=readingRows()[nextIndex];
+    const commit=()=>{E.index=nextIndex;renderResults();};
+    if(typeof window.MenuAudio?.navigateCard==='function')window.MenuAudio.navigateCard(item,{queue:()=>readingRows(),commit});else commit();
+    return true;
   }
   function animateTurn(delta,stage){
     const motion=cardMotion(stage),key=motion.key(),target=motion.target();

@@ -55,6 +55,7 @@ window.Wordbook = (() => {
     const seen=new Set();
     return all.filter(pair=>{const key=pair[0].toLowerCase().trim().replace(/[.!?]+$/,'').replace(/\s+/g,' ');if(seen.has(key))return false;seen.add(key);return true;}).slice(0,3);
   }
+  function audioItemsFor(items){return items.flatMap(word=>[{id:word.id+':word',english:word.word,tts:true,audioOwnerPage:'words',audioOwnerId:word.id,audioExampleIndex:-1},...examples(word).map(([english],index)=>({id:word.id+':example:'+index,english,tts:true,audioOwnerPage:'words',audioOwnerId:word.id,audioExampleIndex:index}))]);}
   function selection(items) {
     let index=items.findIndex(word=>selectionKey(word)===ui.selected);
     if(index<0)index=0;
@@ -133,7 +134,7 @@ window.Wordbook = (() => {
       const key=()=>target()?.dataset.wordbookId||'';
       const isActive=()=>ui.mode==='card'&&container.isConnected&&document.querySelector('#wordList')===container;
       const canMove=step=>isActive()&&!ui.filtersOpen&&key()===items[index].id&&[-1,1].includes(step)&&index+step>=0&&index+step<items.length;
-      const moveCore=step=>{if(!canMove(step))return;ui.selected=selectionKey(items[index+step]);ui.exampleIndex=0;render(true);};
+      const moveCore=step=>{if(!canMove(step))return false;const word=items[index+step],item=audioItemsFor([word])[0],commit=()=>{ui.audioFocus=rows().some(row=>row.id===word.id)?null:word;ui.selected=selectionKey(word);ui.exampleIndex=0;render(true);return true;};if(window.MenuAudio?.navigateCard){window.MenuAudio.navigateCard(item,{queue:()=>audioItemsFor(displayRows()),commit});return true;}return commit();};
       const move=step=>{if(!canMove(step))return;if(window.MobileUI?.transitionCard)return window.MobileUI.transitionCard({direction:step,target,key,canMove,isActive:()=>isActive()&&!ui.filtersOpen,navigate:()=>moveCore(step)});moveCore(step);};
       for(const [id,step]of [['wordbookPrev',-1],['wordbookNext',1]])document.querySelector('#'+id).onclick=()=>move(step);
       const card=container.querySelector('.wb-flashcard');
@@ -200,5 +201,5 @@ window.Wordbook = (() => {
     else{markAudio();scheduleFit();}
     return true;
   }
-  return {page:pageView,render,examples,metadata,rows,followAudio,audioItems:()=>rows().flatMap(word=>[{id:word.id+':word',english:word.word,tts:true,audioOwnerPage:'words',audioOwnerId:word.id,audioExampleIndex:-1},...examples(word).map(([english],index)=>({id:word.id+':example:'+index,english,tts:true,audioOwnerPage:'words',audioOwnerId:word.id,audioExampleIndex:index}))])};
+  return {page:pageView,render,examples,metadata,rows,followAudio,audioItems:()=>audioItemsFor(rows())};
 })();

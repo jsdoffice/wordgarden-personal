@@ -123,6 +123,8 @@
     return rows;
   }
 
+  function audioItemsFor(items){return items.flatMap(entry=>{const examples=examplesFor(entry).filter(example=>!example.wrong&&example.en),owner=entryKey(entry);if(!examples.length&&Array.isArray(entry.item)&&entry.item[0])return[{id:owner+':word',english:entry.item[0],tts:true,audioOwnerPage:'lab',audioOwnerId:owner,audioExampleIndex:-1}];return examples.map((example,index)=>({id:owner+':example:'+index,english:example.en,tts:true,audioOwnerPage:'lab',audioOwnerId:owner,audioExampleIndex:index}));});}
+
   function sourcesFor(item) {
     return(item.sources||[]).filter(value=>{
       try{const url=new URL(value.url);return url.protocol==='https:'&&['learnenglish.britishcouncil.org','learnenglishteens.britishcouncil.org','dictionary.cambridge.org'].includes(url.hostname);}catch{return false;}
@@ -158,7 +160,9 @@
   }
   function moveCore(root,delta){
     if(!cardMotion(root).canMove(delta))return false;
-    view.position+=delta;view.overlay='';render(root);return true;
+    const target=displayEntries()[view.position+delta],item=audioItemsFor([target])[0],commit=()=>{audioFocus=matching().some(entry=>entryKey(entry)===entryKey(target))?null:target;view.position=displayEntries().findIndex(entry=>entryKey(entry)===entryKey(target));view.overlay='';render(root);return true;};
+    if(window.MenuAudio?.navigateCard){window.MenuAudio.navigateCard(item,{queue:()=>audioItemsFor(displayEntries()),commit});return true;}
+    return commit();
   }
   function move(root,delta){
     const motion=cardMotion(root);if(!motion.canMove(delta))return false;
@@ -250,7 +254,7 @@
     else markAudio(root);
     return true;
   }
-  window.LabAudio={followAudio,items:()=>{if(!loadLibrary())return[];return matching().flatMap(entry=>examplesFor(entry).filter(example=>!example.wrong&&example.en).map((example,index)=>({id:entryKey(entry)+':example:'+index,english:example.en,tts:true,audioOwnerPage:'lab',audioOwnerId:entryKey(entry),audioExampleIndex:index})));}};
+  window.LabAudio={followAudio,items:()=>{if(!loadLibrary())return[];return audioItemsFor(matching());}};
   window.openGrammarLibrary=function(){view.section='rules';view.query='';view.topic='';view.visible=40;resetCard();show('lab');};
   document.addEventListener('keydown',event=>{
     const root=document.querySelector('#main .wg-lab');if(!root)return;
