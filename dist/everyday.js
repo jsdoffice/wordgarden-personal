@@ -8,6 +8,22 @@
   const normal=text=>String(text||'').toLocaleLowerCase().trim();
   const filtered=()=>window.SentencePractice.filter(bank().filter(item=>(!E.topic||item.topic===E.topic)&&(!E.query||normal(`${item.english} ${item.korean} ${item.note}`).includes(normal(E.query)))));
   const readingRows=()=>E.view==='card'&&audioRows?audioRows:filtered();
+  let readerRestored=false;
+  function restoreReader(){
+    if(readerRestored)return;readerRestored=true;
+    const saved=window.AppResume?.readReader?.('everyday');if(!saved||typeof saved!=='object')return;
+    if(['card','list'].includes(saved.view))E.view=saved.view;
+    if(typeof saved.query==='string')E.query=saved.query.slice(0,160);
+    if(typeof saved.topic==='string'&&bank().some(item=>item.topic===saved.topic))E.topic=saved.topic;
+    if(typeof saved.reveal==='boolean')E.reveal=saved.reveal;
+    if(Number.isInteger(saved.visible))E.visible=Math.max(20,Math.min(saved.visible,bank().length||20));
+    const target=bank().find(item=>item.id===saved.selectedId);if(!target)return;
+    const matches=filtered(),at=matches.findIndex(item=>item.id===target.id);
+    if(at>=0)E.index=at;else if(E.view==='card'){audioRows=[target,...matches];E.index=0;}
+  }
+  function rememberReader(items=readingRows()){
+    window.AppResume?.saveReader?.('everyday',{view:E.view,query:E.query,topic:E.topic,reveal:E.reveal,visible:E.visible,selectedId:items[E.index]?.id||''});
+  }
   const audioText=value=>normal(value).replace(/\s+/g,' ');
   function audioItem(value){
     const data=bank();if(audioBank!==data){audioBank=data;audioIds=new Map(data.map(item=>[item.id,item]));audioTexts=new Map(data.map(item=>[audioText(item.english),item]));}
@@ -95,9 +111,10 @@
     for(const b of document.querySelectorAll('[data-everyday-practice]'))b.onclick=guard(()=>startPractice(b.dataset.everydayPractice));
     for(const b of document.querySelectorAll('[data-everyday-close-detail]'))b.onclick=guard(()=>{const detail=document.querySelector(`[data-everyday-details="${b.dataset.everydayCloseDetail}"]`);if(detail)detail.open=false;window.MenuAudio?.refresh?.();window.MenuAudio?.follow?.();});
     for(const id of ['everydayStart','everydayRandom','everydayOpenRepeatAudio'])document.getElementById(id).disabled=!filtered().length;document.getElementById('everydayOpenPronunciation').disabled=!items.length;
-    window.MenuAudio?.refresh();
+    rememberReader(items);window.MenuAudio?.refresh();
   }
   window.everydayPage=function(){
+    restoreReader();
     const render=++E.render,guard=callback=>(...args)=>{if(currentPage(render))return callback(...args);};
     E.study=false;E.tools=false;window.MobileUI?.lessonMode?.(false);window.MobileUI?.cardMode(E.view==='card');
     main.innerHTML=`<section class="sentence-browser everyday-browser ${E.view==='card'?'is-card':'is-list'}" data-browser-render="${render}" aria-labelledby="everydayHeading">

@@ -112,6 +112,22 @@
   const bank=()=>window.TRANSLATION_BANK||[];
   const filtered=()=>filterLevel(bank()).filter(w=>(topic==='all'||w.topic===topic)&&(!search||`${w.english} ${w.korean} ${w.grammar}`.toLowerCase().includes(search.toLowerCase())));
   const readingRows=()=>view==='card'&&audioRows?audioRows:filtered();
+  let readerRestored=false;
+  function restoreReader(){
+    if(readerRestored)return;readerRestored=true;
+    const saved=window.AppResume?.readReader?.('translation');if(!saved||typeof saved!=='object')return;
+    if(['card','list'].includes(saved.view))view=saved.view;
+    if(typeof saved.query==='string')search=saved.query.slice(0,160);
+    if(typeof saved.topic==='string'&&bank().some(item=>item.topic===saved.topic))topic=saved.topic;
+    if(typeof saved.reveal==='boolean')reveal=saved.reveal;
+    if(Number.isInteger(saved.visible))visible=Math.max(12,Math.min(saved.visible,bank().length||12));
+    const target=bank().find(item=>item.id===saved.selectedId);if(!target)return;
+    const matches=filtered(),at=matches.findIndex(item=>item.id===target.id);
+    if(at>=0)cardIndex=at;else if(view==='card'){audioRows=[target,...matches];cardIndex=0;}
+  }
+  function rememberReader(rows=readingRows()){
+    window.AppResume?.saveReader?.('translation',{view,query:search,topic,reveal,visible,selectedId:rows[cardIndex]?.id||''});
+  }
   const audioText=value=>String(value||'').toLowerCase().trim().replace(/\s+/g,' ');
   function audioItem(value){
     const data=bank();if(audioBank!==data){audioBank=data;audioIds=new Map(data.map(item=>[item.id,item]));audioTexts=new Map(data.map(item=>[audioText(item.english),item]));}
@@ -167,6 +183,7 @@
   }
   function readingCard(w){const showEnglish=view==='list'||reveal;return`<article class="card tr-library-card sentence-card" data-tr-card="${esc(w.id)}"><div class="sentence-card-meta"><span class="pill">${esc(w.topic)}</span><span class="sentence-level-badge">${esc(levelBadge(w))}</span>${sentenceExplanation(w)||`<details class="sentence-details" data-tr-details="${esc(w.id)}"><summary>해설·출처</summary><div class="sentence-detail-panel"><button class="text-btn sentence-panel-close" data-tr-close-detail="${esc(w.id)}">닫기 ×</button><h3>표현과 원문</h3><p>${esc(w.note)}</p>${sourceHTML(w)}</div></details>`}</div><div class="sentence-copy" data-language="${showEnglish?'english':'korean'}"><p class="sentence-english" lang="en" ${!showEnglish?'hidden':''}>${esc(w.english)}</p><p class="sentence-korean">${esc(w.korean)}</p></div><div class="sentence-card-actions tr-reading-actions"><button class="listen" data-tr-listen="${esc(w.id)}" aria-label="이 문장 듣기">듣기</button><button class="primary" data-tr-practice="${esc(w.id)}" aria-label="이 문장 연습">연습</button></div></article>`;}
   window.translationPage=function(){
+    restoreReader();
     const render=++libraryRender,guard=callback=>(...args)=>{if(currentLibrary(render))return callback(...args);};
     const topics=[...new Set(bank().map(w=>w.topic))];filtersOpen=false;studyOpen=false;window.MobileUI?.lessonMode?.(false);window.MobileUI?.cardMode(view==='card');
     main.innerHTML=`<section class="sentence-browser translation-browser ${view==='card'?'is-card':'is-list'}" data-library-render="${render}" aria-labelledby="translationHeading">
@@ -201,7 +218,7 @@
     document.querySelectorAll('[data-tr-listen]').forEach(b=>b.onclick=guard(()=>TranslationAudio.start([bank().find(w=>w.id===b.dataset.trListen)],0,true)));document.querySelectorAll('[data-tr-practice]').forEach(b=>b.onclick=guard(()=>practiceRows([bank().find(w=>w.id===b.dataset.trPractice)])));
     document.querySelectorAll('[data-tr-close-detail]').forEach(b=>b.onclick=guard(()=>{const detail=document.querySelector(`[data-tr-details="${b.dataset.trCloseDetail}"]`);if(detail)detail.open=false;window.MenuAudio?.refresh?.();window.MenuAudio?.follow?.();}));
     updatePlayer();
-    window.MenuAudio?.refresh?.();
+    rememberReader(rows);window.MenuAudio?.refresh?.();
   }
 
   function lessonMethodHTML(w) {
@@ -403,7 +420,7 @@
   };
 
   const manifests = new Map(), manifestPromises = new Map(), audioListeners = new Set();
-  let audio, interval, ticket = 0, transitioning = false, pendingMetadata = null, positionedCue = '', endedState = false, lastTimeNotice = 0, interrupted = false;
+  let audio, interval, ticket = 0, transitioning = false, pendingMetadata = null, positionedCue = '', endedState = false, lastTimeNotice = 0, interrupted = false, pendingElapsed = null;
   function cancelMetadataWait() { const pending=pendingMetadata;pendingMetadata=null;pending?.cancel(); }
   function cueKey(clip=clipFor()) { const w=current();return clip&&w?`${collectionFor(w)}:${w.sourceId||w.id}:${clip.src}:${clip.start}:${clip.end}`:''; }
   function getAudio() {
@@ -459,11 +476,11 @@
       timer=setTimeout(()=>finish(false,Error('timeout')),20000);
     });
   }
-  async function playCurrent(reset = true) {
+  async function playCurrent(reset = true, elapsed = null) {
     const run = ++ticket, a = getAudio();
     cancelMetadataWait();endedState=false;interrupted=false;
     TranslationAudio.playing=false;a.pause();clearInterval(interval);
-    if(reset)positionedCue='';
+    if(reset){positionedCue='';pendingElapsed=Number.isFinite(elapsed)?Math.max(0,elapsed):null;}
     transitioning = true; TranslationAudio.message = '음성을 준비하고 있어요…'; updatePlayer();
     try {
       const collection = collectionFor(current());
@@ -479,8 +496,9 @@
         if(!await waitForMetadata(a,run)||run!==ticket)return;
       }
       if (run !== ticket) return;
-      if (reset || positionedCue!==cueKey(clip) || a.currentTime < clip.start || a.currentTime >= clip.end) a.currentTime = clip.start;
-      positionedCue=cueKey(clip);
+      if (Number.isFinite(pendingElapsed)) a.currentTime = clip.start + Math.min(pendingElapsed, Math.max(0, clip.end - clip.start - .01));
+      else if (reset || positionedCue!==cueKey(clip) || a.currentTime < clip.start || a.currentTime >= clip.end) a.currentTime = clip.start;
+      positionedCue=cueKey(clip);pendingElapsed=null;
       a.playbackRate = TranslationAudio.rate;
       await (started || a.play()); if (run !== ticket) return;
       if(a.paused){transitioning=false;pauseAudio(false,true);return;}
@@ -525,7 +543,7 @@
   function audioState(ended=endedState) {
     const clip=clipFor(),currentTime=Number.isFinite(audio?.currentTime)?audio.currentTime:0,clipStart=Number.isFinite(clip?.start)?clip.start:0,clipEnd=Number.isFinite(clip?.end)?clip.end:clipStart,duration=Math.max(0,clipEnd-clipStart);
     const elapsed=positionedCue===cueKey(clip)?Math.max(0,Math.min(duration,currentTime-clipStart)):0;
-    return Object.freeze({item:current(),index:TranslationAudio.index,length:TranslationAudio.queue.length,queue:TranslationAudio.queue,playing:TranslationAudio.playing,message:TranslationAudio.message,transitioning,ended:Boolean(ended),interrupted,rate:TranslationAudio.rate,repeat:TranslationAudio.repeat,loopQueue:TranslationAudio.loopQueue,single:TranslationAudio.single,currentTime,clipStart,clipEnd,elapsed,duration});
+    return Object.freeze({item:current(),index:TranslationAudio.index,length:TranslationAudio.queue.length,queue:TranslationAudio.queue,playing:TranslationAudio.playing,message:TranslationAudio.message,transitioning,ended:Boolean(ended),interrupted,pendingElapsed,positioned:positionedCue===cueKey(clip)&&Boolean(clip),rate:TranslationAudio.rate,repeat:TranslationAudio.repeat,loopQueue:TranslationAudio.loopQueue,single:TranslationAudio.single,currentTime,clipStart,clipEnd,elapsed,duration});
   }
   function notifyAudioListeners(ended=false) {
     const snapshot=audioState(ended);lastTimeNotice=Date.now();
@@ -562,16 +580,16 @@
     currentSnapshot() {return audioState();},
     reconcile() {return reconcileAudio();},
     subscribe(listener) {if(typeof listener!=='function')return()=>{};audioListeners.add(listener);try{listener(audioState());}catch{}return()=>audioListeners.delete(listener);},
-    start(items, index = 0, single = false) {
+    start(items, index = 0, single = false, options = {}) {
       if (!Array.isArray(items)||!items.length) { toast('재생할 문장이 없어요.'); return false; }
       this.stop(); if ('speechSynthesis' in window) speechSynthesis.cancel();
       this.queue = this.random && !single ? shuffle(items) : [...items];this.index=Math.max(0,Math.min(Number.isInteger(index)?index:0,items.length-1));this.single=single;
       if (single) this.repeat = false;
-      playCurrent();
+      playCurrent(true, Number.isFinite(options?.elapsed) ? options.elapsed : null);
     },
     pause() { pauseAudio(); },
     resume() { if (this.queue.length) playCurrent(false); },
-    stop() { this.pause();this.queue=[];this.index=0;this.message='';this.single=false;positionedCue='';endedState=false;interrupted=false;updatePlayer(); },
+    stop() { this.pause();this.queue=[];this.index=0;this.message='';this.single=false;positionedCue='';endedState=false;interrupted=false;pendingElapsed=null;updatePlayer(); },
     step(delta) { if (!this.queue.length) return; this.index = (this.index + delta + this.queue.length) % this.queue.length; playCurrent(); },
     setRate(rate) { if (![.75,.9,1,1.1,1.25].includes(rate)) return;this.rate=rate;getAudio().playbackRate=rate;notifyAudioListeners(); }
   };

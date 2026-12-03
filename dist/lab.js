@@ -5,6 +5,23 @@
   const quizAnswers = new Map();
   let source, entries = [], swipeCleanup=null,audioFocus=null,audioText='',audioOwner='';
   const number = value => value.toLocaleString('ko-KR');
+  let readerRestored=false;
+  function restoreReader(){
+    if(readerRestored||!loadLibrary())return;readerRestored=true;
+    const saved=window.AppResume?.readReader?.('lab');if(!saved||typeof saved!=='object')return;
+    if(['card','list'].includes(saved.view))view.mode=saved.view;
+    if(typeof saved.query==='string')view.query=saved.query.slice(0,160);
+    if(source.sections.some(section=>section.id===saved.section))view.section=saved.section;
+    if(typeof saved.topic==='string'&&entries.some(entry=>entry.section===view.section&&topicOf(entry)===saved.topic))view.topic=saved.topic;
+    if(Number.isInteger(saved.visible))view.visible=Math.max(40,Math.min(saved.visible,entries.length||40));
+    const target=entries.find(entry=>entryKey(entry)===saved.selectedId&&(!saved.title||(Array.isArray(entry.item)?entry.item[0]:entry.item.title)===saved.title));if(!target)return;
+    const matches=matching(),at=matches.findIndex(entry=>entryKey(entry)===entryKey(target));
+    if(at>=0)view.position=at;else if(view.mode==='card'){audioFocus=target;view.position=0;}
+  }
+  function rememberReader(results=displayEntries()){
+    const entry=results[view.position];
+    window.AppResume?.saveReader?.('lab',{view:view.mode,section:view.section,query:view.query,topic:view.topic,visible:view.visible,selectedId:entryKey(entry),title:entry?(Array.isArray(entry.item)?entry.item[0]:entry.item.title):''});
+  }
 
   function loadLibrary() {
     const current = window.WORDGARDEN_LAB;
@@ -195,7 +212,7 @@
     const nav=root.querySelector('#lab-card-nav');nav.hidden=view.mode!=='card'||!results.length;
     root.querySelector('#lab-previous').disabled=view.position===0||view.tools||Boolean(view.overlay);
     root.querySelector('#lab-next').disabled=view.position>=results.length-1||view.tools||Boolean(view.overlay);
-    markAudio(root);window.MenuAudio?.refresh();
+    markAudio(root);rememberReader(results);window.MenuAudio?.refresh();
   }
 
   function changeQuery(root,query,focus){view.query=String(query).trim();view.topic='';view.visible=40;resetCard();const input=root.querySelector('#lab-search');input.value=query;render(root);if(focus)input.focus();}
@@ -204,6 +221,7 @@
     if(typeof swipeCleanup==='function')swipeCleanup();swipeCleanup=null;
     if(!loadLibrary()){window.MobileUI?.cardMode(false);main.innerHTML='<section class="card"><h1>영어 연구실</h1><p>자료를 불러오지 못했어요.</p></section>';return;}
     view.tools=false;view.overlay='';audioFocus=null;audioText='';audioOwner='';
+    restoreReader();
     main.innerHTML=`<div class="wg-lab ${view.mode==='card'?'is-card':'is-list'}"><header class="lab-header focus-browser-toolbar"><div class="lab-view-switch" role="group" aria-label="보기 방식"><button type="button" data-lab-mode="card" aria-pressed="${view.mode==='card'}">카드</button><button type="button" data-lab-mode="list" aria-pressed="${view.mode==='list'}">목록</button></div><button type="button" id="lab-tools-toggle" class="lab-tools-toggle" aria-expanded="false" aria-controls="lab-tools">도구</button></header><div class="lab-result-line focus-browser-context"><h1 id="lab-section-title"></h1><span id="lab-count" role="status" aria-live="polite" aria-atomic="true"></span></div><section class="lab-tools" id="lab-tools" tabindex="-1" aria-label="학습 자료 도구" hidden><div class="lab-tools-heading focus-tools-heading"><strong>도구</strong><button type="button" data-lab-tools-close aria-label="학습 자료 도구 닫기">×</button></div><label class="lab-search-label" for="lab-search">표현·뜻 검색</label><div class="lab-search-box"><input id="lab-search" type="search" autocomplete="off" maxlength="160" placeholder="한국어 또는 영어" value="${esc(view.query)}"><button type="button" id="lab-clear" data-lab-clear aria-label="검색어 지우기">×</button></div><div id="lab-categories" class="lab-categories" role="group" aria-label="자료 분류"></div><label id="lab-topic-wrap" class="lab-topic-filter" hidden>주제<select id="lab-topic" aria-controls="lab-results"></select></label><div class="focus-tools-actions"><button type="button" class="secondary focus-tools-action" data-lab-repeat-audio data-menu-audio-open>전체 반복듣기</button></div><a class="lab-credits-link" href="data-credits.html" target="_blank" rel="noopener">자료 출처·이용 조건 ↗</a><button type="button" class="lab-tools-apply" data-lab-tools-close>결과 보기</button></section><section class="lab-results" id="lab-results" aria-label="학습 카드, 좌우로 밀어서 이동" tabindex="0"></section><div id="lab-more" class="lab-more"></div><nav class="lab-card-nav" id="lab-card-nav" aria-label="카드 이동"><button type="button" id="lab-previous">‹ 이전</button><button type="button" id="lab-next">다음 ›</button></nav></div>`;
     const root=main.querySelector('.wg-lab');
     root.querySelector('#lab-search').addEventListener('input',event=>changeQuery(root,event.target.value,false));
@@ -231,7 +249,7 @@
     render(root);const motion=cardMotion(root);
     swipeCleanup=window.MobileUI?.bindSwipe(root.querySelector('#lab-results'),{prev:()=>moveCore(root,-1),next:()=>moveCore(root,1),motion});
   };
-  window.openPatternLibrary=function(){view.section='patterns';view.query='';view.topic='';view.visible=40;resetCard();show('lab');};
+  window.openPatternLibrary=function(){restoreReader();view.section='patterns';view.query='';view.topic='';view.visible=40;resetCard();show('lab');};
   const audioKey=value=>String(value||'').trim().replace(/\s+/g,' ').toLowerCase();
   function markAudio(root){
     const card=root?.querySelector('.lab-focus-card');if(!card)return;
@@ -251,11 +269,17 @@
     audioFocus=candidates.some(entry=>entryKey(entry)===entryKey(target))?null:target;audioOwner=entryKey(target);audioText=text;
     const results=displayEntries(),position=results.findIndex(entry=>entryKey(entry)===audioOwner);if(position<0)return false;
     if(card?.dataset.labEntry!==audioOwner){window.MobileUI?.cancelMotion?.();view.position=position;render(root);}
-    else markAudio(root);
+    else{markAudio(root);rememberReader();}
     return true;
   }
-  window.LabAudio={followAudio,items:()=>{if(!loadLibrary())return[];return audioItemsFor(matching());}};
-  window.openGrammarLibrary=function(){view.section='rules';view.query='';view.topic='';view.visible=40;resetCard();show('lab');};
+  let resumeEntries=null,resumeEntryMap=null;
+  function resumeAudioItem(ownerId,exampleIndex){
+    if(typeof ownerId!=='string'||!Number.isInteger(exampleIndex)||!loadLibrary())return null;
+    if(resumeEntries!==entries){resumeEntries=entries;resumeEntryMap=new Map(entries.map(entry=>[entryKey(entry),entry]));}
+    const entry=resumeEntryMap.get(ownerId);return entry?audioItemsFor([entry]).find(item=>item.audioExampleIndex===exampleIndex)||null:null;
+  }
+  window.LabAudio={followAudio,resumeAudioItem,items:()=>{if(!loadLibrary())return[];return audioItemsFor(matching());}};
+  window.openGrammarLibrary=function(){restoreReader();view.section='rules';view.query='';view.topic='';view.visible=40;resetCard();show('lab');};
   document.addEventListener('keydown',event=>{
     const root=document.querySelector('#main .wg-lab');if(!root)return;
     const input=root.querySelector('#lab-search');

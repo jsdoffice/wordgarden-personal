@@ -6,6 +6,7 @@
   let page='',sourcePage='',queueTitle='',rows=[],index=0,phase='idle',engine='',message='',panelOpen=false,repeatAll=false,run=0,ownCall=0,nextTimer=null,utterance=null,ownedQueue=null,segmentStart=0,segmentEnd=0,pendingAdvance=false,charIndex=0,snapshot=null,savedPrefs=null,returnFocus=null,apiRef=null,unsubscribe=null,barResize=null,observer=null,autoOwned=false,completed=false,lastHeight=-1;
   const listeners=new Set(),wrapped=new WeakSet();
   let following=false,followStamp='',followSurface=null,lifecycleSuspended=false,lifecycleTtsPaused=false,reconciling=false;
+  let checkpointReady=false,checkpointRestoring=false,encodedRows=null,encodedQueue=null,lastSavedRows=null,lastCheckpointStamp='',lastCheckpointAt=0,resumeCursor=null;
   function followCurrent(force=false){
     if(following||window.MobileUI?.isCardMoving?.()||!(['loading','playing','paused'].includes(phase)||force&&phase==='error')||document.body.classList.contains('lesson-mode'))return;
     const adapters={everyday:[window.Everyday,'.everyday-browser'],translation:[window.TranslationLibrary,'.translation-browser'],words:[window.Wordbook,'.wb-workspace'],lab:[window.LabAudio,'.wg-lab']},entry=adapters[page],item=rows[currentIndex()];
@@ -29,7 +30,7 @@
   function clearNext(){if(nextTimer!==null)clearTimeout(nextTimer);nextTimer=null;}
   function remember(){const api=window.TranslationAudio;if(!savedPrefs&&api)savedPrefs={repeat:api.repeat,random:api.random,loopQueue:api.loopQueue};}
   function restore(){if(savedPrefs&&window.TranslationAudio){Object.assign(window.TranslationAudio,savedPrefs);savedPrefs=null;}}
-  function cancelEngines(){lifecycleSuspended=false;lifecycleTtsPaused=false;++run;clearNext();ownedQueue=null;utterance=null;pendingAdvance=false;inside(()=>{window.TranslationAudio?.stop();if('speechSynthesis'in window){speechSynthesis.cancel();if(speechSynthesis.paused&&typeof speechSynthesis.resume==='function')speechSynthesis.resume();}});snapshot=null;charIndex=0;engine='';}
+  function cancelEngines(){resumeCursor=null;lifecycleSuspended=false;lifecycleTtsPaused=false;++run;clearNext();ownedQueue=null;utterance=null;pendingAdvance=false;inside(()=>{window.TranslationAudio?.stop();if('speechSynthesis'in window){speechSynthesis.cancel();if(speechSynthesis.paused&&typeof speechSynthesis.resume==='function')speechSynthesis.resume();}});snapshot=null;charIndex=0;engine='';}
   function busy(){if(window.Pronunciation?.isBusy?.()){message='녹음·평가를 마친 뒤 재생해 주세요.';render();return true;}const own=document.querySelector('#pronRecording');if(own&&!own.paused)own.pause();return false;}
   function ensureLauncher(){const main=document.querySelector('#main');if(!main?.querySelector||main.querySelector('[data-menu-audio-open]')||document.body.classList.contains('lesson-mode'))return;const host=main.querySelector('.home-heading')||main.querySelector('.title-row');if(!host)return;const button=document.createElement('button');button.type='button';button.className='focus-audio-launch secondary';button.setAttribute('data-menu-audio-open','');button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls','menuAudioBar');button.textContent='듣기';button.onclick=()=>openPanel();host.append(button);}
   function layout(){const bar=document.querySelector('#menuAudioBar'),height=panelOpen&&bar&&!bar.hidden?Math.ceil(bar.getBoundingClientRect().height)+12:0;if(height===lastHeight)return;lastHeight=height;document.documentElement.style.setProperty('--persistent-audio-height',height+'px');document.body.classList.toggle('has-audio-player',Boolean(height));window.MobileUI?.fitLesson?.();}
@@ -41,8 +42,8 @@
   const clock=value=>{const v=Math.max(0,Math.floor(value||0));return Math.floor(v/60)+':'+String(v%60).padStart(2,'0');};
   function render(){const bar=mount(),at=currentIndex(),item=rows[at],status=bar.querySelector('#menuAudioStatus'),current=bar.querySelector('#menuAudioCurrent'),toggle=bar.querySelector('#menuAudioToggle'),close=bar.querySelector('#menuAudioClose');
     const states={idle:'재생 준비',stopped:'정지됨',loading:'음성 준비 중',playing:'재생 중',paused:'일시정지',error:'재생 확인 필요'},text=(queueTitle||titles[page]||'음성')+' · '+(rows.length?`${at+1}/${rows.length} · `:'')+(message||states[phase]);if(status.textContent!==text)status.textContent=text;if(current.textContent!==(item?.english||'재생할 문장이 없어요.'))current.textContent=item?.english||'재생할 문장이 없어요.';current.lang=/^ko\b/i.test(item?.lang||'')?'ko':'en';
-    toggle.textContent=['playing','loading'].includes(phase)?'일시정지':phase==='paused'?'이어 듣기':'재생';toggle.setAttribute('aria-label',toggle.textContent==='재생'?'처음부터 재생':toggle.textContent);toggle.disabled=!rows.length;bar.querySelector('#menuAudioStop').disabled=!rows.length||['idle','stopped'].includes(phase);bar.querySelector('#menuAudioRepeat').checked=repeatAll;bar.querySelector('#menuAudioPrevious').disabled=!canStep(-1);bar.querySelector('#menuAudioNext').disabled=!canStep(1);
-    close.disabled=!['idle','stopped'].includes(phase);close.title=close.disabled?'정지한 뒤 닫을 수 있어요.':'플레이어 닫기';bar.dataset.phase=phase;const progress=bar.querySelector('#menuAudioProgress'),time=bar.querySelector('#menuAudioTime');progress.value=engine==='recorded'&&snapshot?.duration?Math.min(1,Math.max(0,snapshot.elapsed/snapshot.duration)):item&&charIndex?Math.min(1,charIndex/item.english.length):0;time.textContent=engine==='recorded'&&snapshot?.duration?clock(snapshot.elapsed)+' / '+clock(snapshot.duration):engine==='tts'?'기기 음성':'';bar.querySelector('#menuAudioMessage').textContent=message;document.body.classList.toggle('menu-audio-playing',['loading','playing'].includes(phase));document.body.classList.toggle('menu-audio-paused',phase==='paused');layout();followCurrent();const value=state();for(const listener of [...listeners])try{listener(value);}catch{}
+    toggle.textContent=['playing','loading'].includes(phase)?'일시정지':phase==='paused'?(resumeCursor?.kind==='tts'?'문장 다시 듣기':'이어 듣기'):'재생';toggle.setAttribute('aria-label',toggle.textContent==='재생'?'처음부터 재생':toggle.textContent);toggle.disabled=!rows.length;bar.querySelector('#menuAudioStop').disabled=!rows.length||['idle','stopped'].includes(phase);bar.querySelector('#menuAudioRepeat').checked=repeatAll;bar.querySelector('#menuAudioPrevious').disabled=!canStep(-1);bar.querySelector('#menuAudioNext').disabled=!canStep(1);
+    close.disabled=!['idle','stopped'].includes(phase);close.title=close.disabled?'정지한 뒤 닫을 수 있어요.':'플레이어 닫기';bar.dataset.phase=phase;const progress=bar.querySelector('#menuAudioProgress'),time=bar.querySelector('#menuAudioTime');progress.value=engine==='recorded'&&snapshot?.duration?Math.min(1,Math.max(0,snapshot.elapsed/snapshot.duration)):item&&charIndex?Math.min(1,charIndex/item.english.length):0;time.textContent=engine==='recorded'&&snapshot?.duration?clock(snapshot.elapsed)+' / '+clock(snapshot.duration):engine==='tts'?'기기 음성':'';bar.querySelector('#menuAudioMessage').textContent=message;document.body.classList.toggle('menu-audio-playing',['loading','playing'].includes(phase));document.body.classList.toggle('menu-audio-paused',phase==='paused');layout();followCurrent();const value=state();checkpoint();for(const listener of [...listeners])try{listener(value);}catch{}
   }
   function openPanel(){returnFocus=document.activeElement;attach();const selected=items(),signature=value=>value.map(v=>v.menuAudioKind+'|'+(v.sourceId||v.id||'')+'|'+v.english).join('\n');if(!rows.length||sourcePage!==page||signature(selected)!==signature(rows)){cancelEngines();restore();rows=selected;index=0;sourcePage=page;queueTitle=titles[page]||'전체 문장';phase='stopped';autoOwned=false;completed=false;repeatAll=true;message=rows.length?'':'재생할 문장이 없어요.';}panelOpen=true;render();return true;}
 
@@ -52,8 +53,8 @@
   function complete(){cancelEngines();restore();index=0;completed=true;phase='stopped';message='재생을 마쳤어요.';render();}
   function schedule(token){clearNext();nextTimer=setTimeout(()=>{nextTimer=null;if(token===run&&phase!=='paused'&&['playing','loading'].includes(phase))next(token);},40);}
   function next(token){if(token!==run||!['playing','loading'].includes(phase))return;if(index>=rows.length){if(repeatAll&&rows.length)index=0;else{complete();return;}}const item=rows[index];charIndex=0;pendingAdvance=false;
-    if(item.menuAudioKind==='recorded'){const api=window.TranslationAudio;if(!api?.subscribe){fail('문장 음성을 불러오지 못했어요. 다시 재생해 주세요.');return;}segmentStart=index;segmentEnd=index+1;while(segmentEnd<rows.length&&rows[segmentEnd].menuAudioKind==='recorded')segmentEnd++;engine='recorded';phase='loading';message='';remember();inside(()=>{if('speechSynthesis'in window){speechSynthesis.cancel();if(speechSynthesis.paused)speechSynthesis.resume();}api.repeat=false;api.random=false;api.loopQueue=false;api.start(rows.slice(segmentStart,segmentEnd),0,false);});ownedQueue=api.queue;const value=api.getState?.()||api.currentSnapshot?.();if(value)onAudio(value);else render();return;}
-    if(!('speechSynthesis'in window)||typeof window.SpeechSynthesisUtterance!=='function'){fail('기기 음성을 시작할 수 없어요. Safari나 Chrome에서 다시 재생해 주세요.');return;}engine='tts';phase='loading';message='';ownedQueue=null;snapshot=null;inside(()=>window.TranslationAudio?.stop());const u=new SpeechSynthesisUtterance(item.english);utterance=u;u.lang=item.lang||'en-US';u.rate=item.rate||.92;const voices=speechSynthesis.getVoices?.()||[];u.voice=voices.find(v=>v.lang.toLowerCase()===u.lang.toLowerCase()&&/^en/i.test(u.lang)&&/Alex|Aaron|David|Guy|Tom|Matthew/i.test(v.name))||voices.find(v=>v.lang.toLowerCase()===u.lang.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(u.lang.slice(0,2).toLowerCase()))||null;
+    if(item.menuAudioKind==='recorded'){const api=window.TranslationAudio;if(!api?.subscribe){fail('문장 음성을 불러오지 못했어요. 다시 재생해 주세요.');return;}segmentStart=index;segmentEnd=index+1;while(segmentEnd<rows.length&&rows[segmentEnd].menuAudioKind==='recorded')segmentEnd++;engine='recorded';phase='loading';message='';remember();inside(()=>{if('speechSynthesis'in window){speechSynthesis.cancel();if(speechSynthesis.paused)speechSynthesis.resume();}api.repeat=false;api.random=false;api.loopQueue=false;const offset=resumeCursor?.kind==='recorded'&&resumeCursor.index===index?resumeCursor.elapsed:0;api.start(rows.slice(segmentStart,segmentEnd),0,false,{elapsed:offset});});ownedQueue=api.queue;const value=api.getState?.()||api.currentSnapshot?.();if(value)onAudio(value);else render();return;}
+    if(!('speechSynthesis'in window)||typeof window.SpeechSynthesisUtterance!=='function'){fail('기기 음성을 시작할 수 없어요. Safari나 Chrome에서 다시 재생해 주세요.');return;}engine='tts';resumeCursor=null;phase='loading';message='';ownedQueue=null;snapshot=null;inside(()=>window.TranslationAudio?.stop());const u=new SpeechSynthesisUtterance(item.english);utterance=u;u.lang=item.lang||'en-US';u.rate=item.rate||.92;const voices=speechSynthesis.getVoices?.()||[];u.voice=voices.find(v=>v.lang.toLowerCase()===u.lang.toLowerCase()&&/^en/i.test(u.lang)&&/Alex|Aaron|David|Guy|Tom|Matthew/i.test(v.name))||voices.find(v=>v.lang.toLowerCase()===u.lang.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(u.lang.slice(0,2).toLowerCase()))||null;
     const valid=()=>token===run&&utterance===u;u.onstart=()=>{if(!valid())return;if(phase==='paused')inside(()=>speechSynthesis.pause());else{phase='playing';render();}};u.onboundary=e=>{if(!valid())return;charIndex=Math.min(item.english.length,Math.max(charIndex,e.charIndex||0));render();};u.onpause=()=>{if(valid()&&speechSynthesis.paused&&['playing','loading'].includes(phase)){phase='paused';render();}};u.onresume=()=>{if(valid()&&!speechSynthesis.paused&&phase==='playing')render();};u.onend=()=>{if(!valid())return;if(lifecycleTtsPaused&&phase==='paused'){fail('기기 음성이 종료됐어요. 재생을 누르면 이 문장을 처음부터 읽어요.');return;}utterance=null;charIndex=item.english.length;index++;pendingAdvance=true;if(phase==='paused')render();else schedule(token);};u.onerror=e=>{if(valid())fail(lifecycleTtsPaused&&phase==='paused'?'기기 음성이 종료됐어요. 재생을 누르면 이 문장을 처음부터 읽어요.':e.error==='not-allowed'?'재생을 한 번 더 눌러 기기 음성을 시작해 주세요.':'기기 음성이 중단됐어요. 정지 후 다시 재생해 주세요.');};
     try{inside(()=>{speechSynthesis.cancel();if(speechSynthesis.paused)speechSynthesis.resume();speechSynthesis.speak(u);});render();}catch{fail('기기 음성을 시작하지 못했어요. 다시 재생해 주세요.');}
   }
@@ -82,7 +83,7 @@
       return true;
     }finally{following=previousFollowing;if(changed&&!following)followCurrent();}
   }
-  function onAudio(value){if(!ownedQueue||value.queue!==ownedQueue||!['playing','loading','paused'].includes(phase))return;snapshot=value;index=segmentStart+Math.min(value.index,Math.max(0,value.length-1));if(value.interrupted){phase='paused';message='음성이 일시정지됐어요. 이어 듣기를 눌러 주세요.';}if(value.ended){ownedQueue=null;index=segmentEnd;engine='';pendingAdvance=true;if(phase!=='paused')schedule(run);render();return;}if(value.message&&!value.playing&&!value.transitioning&&phase!=='paused'){fail(value.message);return;}if(!value.interrupted&&phase!=='paused')phase=value.playing?'playing':'loading';render();}
+  function onAudio(value){if(!ownedQueue||value.queue!==ownedQueue||!['playing','loading','paused'].includes(phase))return;index=segmentStart+Math.min(value.index,Math.max(0,value.length-1));snapshot=checkpointMedia(value);if(value.positioned===true)resumeCursor=null;if(value.interrupted){phase='paused';message='음성이 일시정지됐어요. 이어 듣기를 눌러 주세요.';}if(value.ended){ownedQueue=null;index=segmentEnd;engine='';pendingAdvance=true;if(phase!=='paused')schedule(run);render();return;}if(value.message&&!value.playing&&!value.transitioning&&phase!=='paused'){fail(value.message);return;}if(!value.interrupted&&phase!=='paused')phase=value.playing?'playing':'loading';render();}
   function suspendForLifecycle(){
     if(!rows.length||!['loading','playing','paused'].includes(phase))return false;
     const wasActive=phase!=='paused';lifecycleSuspended=true;
@@ -108,16 +109,68 @@
       render();followCurrent(true);return true;
     }finally{reconciling=false;}
   }
+  function encodeQueue(){
+    if(encodedRows===rows)return encodedQueue;
+    encodedRows=rows;encodedQueue=rows.map(item=>{
+      if(item.menuAudioKind==='recorded')return['r',rawId(item)];
+      if(['words','lab'].includes(item.audioOwnerPage)&&item.audioOwnerId&&Number.isInteger(item.audioExampleIndex))return[item.audioOwnerPage==='words'?'w':'l',String(item.audioOwnerId),item.audioExampleIndex];
+      return['t',item.english,item.lang||'en-US',Number.isFinite(item.rate)?item.rate:.92,String(item.id||'')];
+    });return encodedQueue;
+  }
+  function checkpointMedia(value){
+    if(resumeCursor?.kind==='recorded'&&resumeCursor.index===currentIndex()&&(value?.positioned===false||value?.pendingElapsed!=null||value?.transitioning&&value?.positioned!==true))return{...value,elapsed:resumeCursor.elapsed,duration:resumeCursor.duration||value?.duration||0,currentTime:resumeCursor.currentTime||value?.currentTime||0};
+    return value;
+  }
+  function checkpoint(force=false){
+    if(!checkpointReady||checkpointRestoring||!window.AppResume)return false;
+    const at=currentIndex(),stamp=[at,phase,repeatAll,panelOpen,pendingAdvance].join('|'),now=Date.now();
+    if(!force&&rows===lastSavedRows&&stamp===lastCheckpointStamp&&now-lastCheckpointAt<500)return false;
+    lastSavedRows=rows;lastCheckpointStamp=stamp;lastCheckpointAt=now;
+    if(!panelOpen||!rows.length)return window.AppResume.clearAudio();
+    const media=engine==='recorded'?checkpointMedia(ownedQueue?window.TranslationAudio?.getState?.():snapshot):null;
+    return window.AppResume.saveAudio({queue:encodeQueue(),index:at,elapsed:Math.max(0,media?.elapsed||0),duration:Math.max(0,media?.duration||0),currentTime:Math.max(0,media?.currentTime||0),phase,panelOpen:true,sourcePage,title:queueTitle.slice(0,160),repeatAll,rate:window.TranslationAudio?.rate||1,pendingAdvance});
+  }
+  function restoreCheckpoint(){
+    if(checkpointReady)return false;
+    checkpointRestoring=true;
+    try{
+      const saved=window.AppResume?.readAudio?.();if(!saved)return false;
+      const recorded=new Map([...(window.EVERYDAY_BANK||[]),...(window.TRANSLATION_BANK||[])].map(item=>[item.id,item]));
+      const restored=[];let at=-1;
+      for(let i=0;i<saved.queue.length;i++){
+        const ref=saved.queue[i];let item;
+        if(ref[0]==='r')item=recorded.get(ref[1]);
+        else if(ref[0]==='w')item=window.Wordbook?.resumeAudioItem?.(ref[1],ref[2]);
+        else if(ref[0]==='l')item=window.LabAudio?.resumeAudioItem?.(ref[1],ref[2]);
+        else if(ref[0]==='t')item={id:ref[4],english:ref[1],lang:ref[2],rate:ref[3],tts:true};
+        const value=normalise(item?[item]:[])[0];
+        if(i===saved.index){if(!value)return false;at=restored.length;}
+        if(value)restored.push(value);
+      }
+      if(at<0||!restored.length)return false;
+      cancelEngines();rows=restored;sourcePage=saved.sourcePage;queueTitle=saved.title;repeatAll=saved.repeatAll;panelOpen=true;autoOwned=false;completed=false;pendingAdvance=saved.pendingAdvance;index=at+(pendingAdvance?1:0);phase=saved.phase==='stopped'?'stopped':'paused';
+      if([.75,.9,1,1.1,1.25].includes(saved.rate)&&window.TranslationAudio)window.TranslationAudio.rate=saved.rate;
+      if(phase==='paused'&&!pendingAdvance){
+        const kind=rows[at].menuAudioKind;resumeCursor={kind,index:at,elapsed:saved.elapsed,duration:saved.duration,currentTime:saved.currentTime};engine=kind;
+        if(kind==='recorded')snapshot={elapsed:saved.elapsed,duration:saved.duration,currentTime:saved.currentTime};
+        message=kind==='recorded'?'마지막 재생 위치를 복원했어요. 이어 듣기를 눌러 주세요.':'마지막 문장을 복원했어요. 기기 음성은 이 문장을 처음부터 다시 읽어요.';
+      }else{engine='';message=phase==='paused'?'마지막 문장을 복원했어요. 이어 듣기를 눌러 주세요.':'';}
+      render();followCurrent(true);return true;
+    }finally{checkpointReady=true;checkpointRestoring=false;checkpoint(true);}
+  }
   function attach(){const api=window.TranslationAudio;if(!api||apiRef===api)return;unsubscribe?.();apiRef=api;if(!wrapped.has(api)){wrapped.add(api);for(const name of ['start','pause','resume','stop','step']){const original=api[name];if(typeof original!=='function')continue;api[name]=function(...args){if(ownCall)return original.apply(this,args);if(name==='start')return start(args[0],args[1],{single:Boolean(args[2]),random:api.random,loopQueue:api.loopQueue,repeatAll:args[2]?false:api.repeat||api.loopQueue});if(rows.length){if(name==='pause')return pause();if(name==='resume')return play();if(name==='stop')return stop();if(name==='step')return step(args[0]);}return original.apply(this,args);};}}unsubscribe=api.subscribe?.(onAudio)||null;}
   function refresh(){attach();ensureLauncher();render();return rows.length;}
   function update(nextPage){page=nextPage;return refresh();}
-  window.MenuAudio={start,speak,play,pause,stop,step,update,refresh,items,openPanel,closePanel,navigateCard,follow:()=>followCurrent(true),getState:state,subscribe(listener){if(typeof listener!=='function')return()=>{};listeners.add(listener);listener(state());return()=>listeners.delete(listener);}};
+  window.MenuAudio={start,speak,play,pause,stop,step,update,refresh,items,openPanel,closePanel,navigateCard,restoreCheckpoint,follow:()=>followCurrent(true),getState:state,subscribe(listener){if(typeof listener!=='function')return()=>{};listeners.add(listener);listener(state());return()=>listeners.delete(listener);}};
   document.addEventListener('keydown',e=>{if(panelOpen&&e.key==='Escape'&&['idle','stopped'].includes(phase)){e.preventDefault();closePanel();}});
   window.addEventListener('pagehide',suspendForLifecycle);
   window.addEventListener('pageshow',reconcileLifecycle);
   document.addEventListener('visibilitychange',()=>document.hidden?suspendForLifecycle():reconcileLifecycle());
   document.addEventListener('freeze',suspendForLifecycle);
   document.addEventListener('resume',reconcileLifecycle);
+  window.addEventListener('pagehide',()=>checkpoint(true));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)checkpoint(true);});
+  document.addEventListener('freeze',()=>checkpoint(true));
   if(window.MutationObserver){observer=new MutationObserver(records=>{if(panelOpen&&records.some(r=>r.type==='childList'||r.attributeName==='open')){const bar=document.querySelector('#menuAudioBar'),modal=Array.from(document.querySelectorAll('dialog[open]')).at(-1),host=modal||document.querySelector('.main-wrap')||document.body;if(bar&&bar.parentElement!==host){host.append(bar);layout();}}});observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});}
   attach();
 })();
