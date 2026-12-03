@@ -43,6 +43,7 @@
   const motionPreference=window.matchMedia?.('(prefers-reduced-motion: reduce)');
   const reducedMotion=()=>Boolean(motionPreference?.matches);
   let activeCardMotion=null,activeCardGesture=null;
+  const pendingCardGestures=new Set();
   function releaseGesture(gesture){if(gesture&&activeCardGesture===gesture){activeCardGesture=null;if(!activeCardMotion)window.MenuAudio?.follow?.();}}
   const call=(fn,fallback=null)=>{try{return typeof fn==='function'?fn():fallback;}catch{return fallback;}};
   const allowed=(options,direction)=>{try{return !options.canMove||Boolean(options.canMove(direction));}catch{return false;}};
@@ -68,7 +69,8 @@
     if(activeCardMotion===state){activeCardMotion=null;window.MenuAudio?.follow?.();}
   }
   function cancelCardMotion(){
-    const gesture=activeCardGesture,hadMotion=Boolean(activeCardMotion);activeCardGesture=null;gesture?.abortGesture?.();
+    const gesture=activeCardGesture,hadMotion=Boolean(activeCardMotion);activeCardGesture=null;
+    for(const pending of [...pendingCardGestures])pending.abortGesture?.();pendingCardGestures.clear();gesture?.abortGesture?.();
     // Wordbook deliberately destroys its old binding inside this synchronous swap.
     if(activeCardMotion?.phase!=='swap')releaseMotion(activeCardMotion);
     if(gesture&&!hadMotion)window.MenuAudio?.follow?.();
@@ -179,9 +181,10 @@
         if(activeCardMotion||!active(motion))return;
       }
       start={kind,id,x,y,time:performance.now(),axis:null,captured:false,motionState:null,motionTarget:motion?call(motion.target):null,motionKey:motion?call(motion.key):null};
-      const gesture=start;gesture.abortGesture=()=>{if(start===gesture)start=null;};
+      const gesture=start;gesture.abortGesture=()=>{if(start===gesture)start=null;pendingCardGestures.delete(gesture);};
+      if(motion)pendingCardGestures.add(gesture);
     };
-    const cancel=()=>{const gesture=start;start=null;if(gesture?.motionState)returnCard(gesture.motionState);releaseGesture(gesture);};
+    const cancel=()=>{const gesture=start;start=null;pendingCardGestures.delete(gesture);if(gesture?.motionState)returnCard(gesture.motionState);releaseGesture(gesture);};
     const move=(kind,id,x,y,event)=>{
       if(!start||start.kind!==kind||start.id!==id)return;
       const dx=x-start.x,dy=y-start.y;
@@ -194,7 +197,7 @@
         if(!active(motion)||call(motion.target)!==start.motionTarget||call(motion.key)!==start.motionKey){cancel();return;}
         activeCardGesture=start;
         if(!reducedMotion()){
-          if(!start.motionState){start.motionState=createMotion(motion,element);if(start.motionState)start.motionState.abortGesture=()=>{const gesture=start;start=null;releaseGesture(gesture);};}
+          if(!start.motionState){start.motionState=createMotion(motion,element);if(start.motionState){const gesture=start;start.motionState.abortGesture=()=>{gesture.abortGesture();releaseGesture(gesture);};}}
           if(start.motionState)queueDrag(start.motionState,dx);
         }
       }
@@ -203,7 +206,7 @@
     };
     const finish=(kind,id,x,y,event)=>{
       if(!start||start.kind!==kind||start.id!==id)return;
-      const gesture=start;start=null;
+      const gesture=start;start=null;pendingCardGestures.delete(gesture);
       if(gesture.axis==='vertical'){if(gesture.motionState)returnCard(gesture.motionState);releaseGesture(gesture);return;}
       const dx=x-gesture.x,dy=y-gesture.y,elapsed=Math.max(1,performance.now()-gesture.time);
       const distance=Math.abs(dx),flick=distance>=20&&elapsed<=300&&distance/elapsed>=.45;
@@ -245,7 +248,7 @@
     element.style.touchAction='pan-y pinch-zoom';element.classList?.add('swipe-surface');
     for(const [type,handler] of [['pointerdown',pointerDown],['pointermove',pointerMove],['pointerup',pointerUp],['pointercancel',pointerCancel],['touchstart',touchStart],['touchmove',touchMove],['touchend',touchEnd],['touchcancel',cancel],['keydown',key]])element.addEventListener(type,handler,type==='touchmove'?{passive:false}:type==='touchstart'?{passive:true}:false);
     return ()=>{
-      const gesture=start;start=null;if(activeCardMotion?.owner===element&&activeCardMotion.phase!=='swap')releaseMotion(activeCardMotion);releaseGesture(gesture);
+      const gesture=start;start=null;pendingCardGestures.delete(gesture);if(activeCardMotion?.owner===element&&activeCardMotion.phase!=='swap')releaseMotion(activeCardMotion);releaseGesture(gesture);
       element.style.touchAction=oldTouchAction;element.classList?.remove('swipe-surface');
       for(const [type,handler] of [['pointerdown',pointerDown],['pointermove',pointerMove],['pointerup',pointerUp],['pointercancel',pointerCancel],['touchstart',touchStart],['touchmove',touchMove],['touchend',touchEnd],['touchcancel',cancel],['keydown',key]])element.removeEventListener(type,handler);
     };
