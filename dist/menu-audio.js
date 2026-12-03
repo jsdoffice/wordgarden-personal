@@ -153,8 +153,8 @@
       if(phase==='paused'&&!pendingAdvance){
         const kind=rows[at].menuAudioKind;resumeCursor={kind,index:at,elapsed:saved.elapsed,duration:saved.duration,currentTime:saved.currentTime};engine=kind;
         if(kind==='recorded')snapshot={elapsed:saved.elapsed,duration:saved.duration,currentTime:saved.currentTime};
-        message=kind==='recorded'?'마지막 재생 위치를 복원했어요. 이어 듣기를 눌러 주세요.':'마지막 문장을 복원했어요. 기기 음성은 이 문장을 처음부터 다시 읽어요.';
-      }else{engine='';message=phase==='paused'?'마지막 문장을 복원했어요. 이어 듣기를 눌러 주세요.':'';}
+        message=kind==='recorded'?'마지막 위치 복원':'기기 음성 · 문장 처음부터';
+      }else{engine='';message=phase==='paused'?'마지막 문장 복원':'';}
       render();followCurrent(true);return true;
     }finally{checkpointReady=true;checkpointRestoring=false;checkpoint(true);}
   }
