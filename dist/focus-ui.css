@@ -198,3 +198,8 @@ body.has-audio-player:not(.card-mode):not(.home-mode):not(.lesson-mode) main{pad
 body.has-audio-player.lesson-mode main{overflow-y:auto;overscroll-behavior:contain}body.has-audio-player.home-mode main{overflow-y:auto}
 .se-dialog .se-body{padding-bottom:max(24px,env(safe-area-inset-bottom))}body.has-audio-player .se-dialog .se-body{padding-bottom:calc(24px + var(--persistent-audio-height))}
 @media(max-width:360px){#menuAudioBar{padding:10px 12px;gap:6px}.menu-audio-top{gap:8px}#menuAudioBar #menuAudioCurrent{font-size:16px;max-height:66px}.menu-audio-status{font-size:11px!important}#menuAudioBar .menu-audio-controls{gap:6px}#menuAudioBar .menu-audio-controls button{padding:8px;font-size:13px}}
+
+/* Sentence navigation stays separate from playback controls for easy tapping. */
+#menuAudioBar .menu-audio-navigation{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;min-width:0}
+#menuAudioBar .menu-audio-navigation button{min-height:44px;min-width:0;padding:8px 10px;font-size:13px;line-height:1.2;white-space:nowrap;border:1px solid #bdd5c5;border-radius:10px;background:#fff;color:#244d37}
+#menuAudioBar .menu-audio-navigation button:disabled{opacity:.42;cursor:default}
