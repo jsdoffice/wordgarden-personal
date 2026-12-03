@@ -186,3 +186,16 @@ body.lesson-mode .tr-cards-lesson .tr-workspace.is-complete .tr-answer[data-comp
 :root{--font-english:Georgia,"Times New Roman",serif}
 [lang=en]{font-family:var(--font-english)!important}
 .tr-token,.question,.quiz input,.word-row strong,.wb-workspace .wb-heading h2,.tr-correct,#tr-typed-answer,.tr-now p:first-child,.sentence-browser .sentence-english,.pron-target-en,.practice-sentence,.practice-word,.lab-example,.lab-formula,.lab-card h3,#menuAudioCurrent{font-family:var(--font-english)}
+/* Persistent transport stays outside page renders and above the full bottom menu. */
+:root{--persistent-audio-height:0px}
+body.has-audio-player{--menu-audio-height:var(--persistent-audio-height)}
+body.lesson-mode #menuAudioBar:not([hidden]){display:flex!important}
+#menuAudioBar{z-index:150;gap:8px;padding:12px 14px;bottom:calc(var(--nav-height,0px) + 8px);border-radius:14px;max-height:calc(var(--app-height,100dvh) - var(--nav-height,0px) - 24px);height:auto;min-height:0;box-sizing:border-box}
+.menu-audio-top{display:flex;align-items:flex-start;gap:12px;min-width:0}.menu-audio-top .menu-audio-copy{flex:1;min-width:0}.menu-audio-top #menuAudioClose{flex:none;min-width:44px;min-height:44px;padding:8px;border:1px solid #dce5df;border-radius:10px;font-size:12px}.menu-audio-top #menuAudioClose:disabled{opacity:.42;cursor:default}
+#menuAudioBar #menuAudioCurrent{font-size:17px;line-height:1.4;margin:5px 0 0;max-height:72px;overflow:auto;overscroll-behavior:contain}.menu-audio-status{font-size:12px!important;display:block;color:#52695a}.menu-audio-timeline{display:flex;align-items:center;gap:10px;min-width:0}.menu-audio-timeline progress{display:block;flex:1;min-width:0;height:4px;accent-color:#216e4b}.menu-audio-timeline span{font-size:11px;color:#52695a;white-space:nowrap;min-width:0}
+#menuAudioBar .menu-audio-controls{grid-template-columns:minmax(0,1fr) minmax(56px,.6fr) auto;gap:8px}#menuAudioBar .menu-audio-controls button{min-height:44px;min-width:0;padding:8px 10px;font-size:14px;border-radius:10px;border:1px solid #bdd5c5}#menuAudioBar #menuAudioToggle{background:#d9efe2;color:#083c2b;border-color:#74c69d}#menuAudioBar #menuAudioStop{background:#fff;color:#244d37}#menuAudioBar .menu-audio-repeat{min-height:44px;font-size:12px;gap:5px;margin:0}#menuAudioBar .menu-audio-repeat input{width:18px;height:18px;margin:0}
+body.has-audio-player.card-mode main,body.has-audio-player.home-mode main,body.has-audio-player.lesson-mode main{height:calc(var(--app-height,100dvh) - var(--top-inset,0px) - var(--nav-height,0px) - var(--persistent-audio-height));min-height:0}
+body.has-audio-player:not(.card-mode):not(.home-mode):not(.lesson-mode) main{padding-bottom:calc(24px + var(--persistent-audio-height))}
+body.has-audio-player.lesson-mode main{overflow-y:auto;overscroll-behavior:contain}body.has-audio-player.home-mode main{overflow-y:auto}
+.se-dialog .se-body{padding-bottom:max(24px,env(safe-area-inset-bottom))}body.has-audio-player .se-dialog .se-body{padding-bottom:calc(24px + var(--persistent-audio-height))}
+@media(max-width:360px){#menuAudioBar{padding:10px 12px;gap:6px}.menu-audio-top{gap:8px}#menuAudioBar #menuAudioCurrent{font-size:16px;max-height:66px}.menu-audio-status{font-size:11px!important}#menuAudioBar .menu-audio-controls{gap:6px}#menuAudioBar .menu-audio-controls button{padding:8px;font-size:13px}}

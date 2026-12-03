@@ -65,7 +65,7 @@
     const stage=document.querySelector('#everydayResults');
     document.querySelector('#everydayPrevious')?.addEventListener('click',guard(()=>animateTurn(-1,stage)));document.querySelector('#everydayNext')?.addEventListener('click',guard(()=>animateTurn(1,stage)));
     document.querySelector('#everydayMore')?.addEventListener('click',guard(()=>{E.visible+=20;renderResults();}));
-    document.querySelector('#everydayResetFilters')?.addEventListener('click',guard(()=>{E.topic='';E.query='';E.index=0;E.visible=20;window.SentencePractice.setLevel(0);TranslationAudio.stop();everydayPage();}));
+    document.querySelector('#everydayResetFilters')?.addEventListener('click',guard(()=>{E.topic='';E.query='';E.index=0;E.visible=20;window.SentencePractice.setLevel(0);everydayPage();}));
     for(const b of document.querySelectorAll('[data-everyday-listen]'))b.onclick=guard(()=>{const item=bank().find(row=>row.id===b.dataset.everydayListen);if(item)TranslationAudio.start([item],0,true);});
     for(const b of document.querySelectorAll('[data-everyday-score]'))b.onclick=guard(()=>window.Pronunciation.open('everyday',b.dataset.everydayScore));
     for(const b of document.querySelectorAll('[data-everyday-practice]'))b.onclick=guard(()=>startPractice(b.dataset.everydayPractice));
@@ -88,7 +88,7 @@
     for(const [kind,id]of [['study','everydayStudyPanel'],['tools','everydayToolsPanel']])document.getElementById(id).onkeydown=guard(event=>{if(event.key==='Escape'){event.preventDefault();setPanel(kind,false);}});
     document.querySelector('#everydayTopic').onchange=guard(e=>{E.topic=e.target.value;E.index=0;E.visible=20;renderResults();});document.querySelector('#everydaySearch').oninput=guard(e=>{E.query=e.target.value;E.index=0;E.visible=20;renderResults();});
     for(const button of document.querySelectorAll('[data-sentence-default]'))button.onclick=guard(()=>{if(window.SentencePractice.setMode(button.dataset.sentenceDefault)){window.MobileUI?.cancelMotion?.();syncStudySettings();}});
-    document.querySelector('#everydayLevel').onchange=guard(e=>{if(window.SentencePractice.setLevel(Number(e.target.value))){E.index=0;E.visible=20;TranslationAudio.stop();renderResults();}});
+    document.querySelector('#everydayLevel').onchange=guard(e=>{if(window.SentencePractice.setLevel(Number(e.target.value))){E.index=0;E.visible=20;renderResults();}});
     document.querySelector('#everydayStart').onclick=guard(()=>{setPanel('study',false);startPractice();});
     for(const[id,view]of[['everydayCardView','card'],['everydayListView','list']])document.querySelector('#'+id).onclick=guard(()=>{E.view=view;E.index=0;E.visible=20;everydayPage();});
     document.querySelector('#everydayReveal').onchange=guard(e=>{E.reveal=e.target.checked;renderResults();});

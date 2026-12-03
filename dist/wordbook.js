@@ -128,7 +128,7 @@ window.Wordbook = (() => {
       const key=()=>target()?.dataset.wordbookId||'';
       const isActive=()=>ui.mode==='card'&&container.isConnected&&document.querySelector('#wordList')===container;
       const canMove=step=>isActive()&&!ui.filtersOpen&&key()===items[index].id&&[-1,1].includes(step)&&index+step>=0&&index+step<items.length;
-      const moveCore=step=>{if(!canMove(step))return;ui.selected=selectionKey(items[index+step]);ui.exampleIndex=0;if('speechSynthesis'in window)speechSynthesis.cancel();render(true);};
+      const moveCore=step=>{if(!canMove(step))return;ui.selected=selectionKey(items[index+step]);ui.exampleIndex=0;render(true);};
       const move=step=>{if(!canMove(step))return;if(window.MobileUI?.transitionCard)return window.MobileUI.transitionCard({direction:step,target,key,canMove,isActive:()=>isActive()&&!ui.filtersOpen,navigate:()=>moveCore(step)});moveCore(step);};
       for(const [id,step]of [['wordbookPrev',-1],['wordbookNext',1]])document.querySelector('#'+id).onclick=()=>move(step);
       const card=container.querySelector('.wb-flashcard');

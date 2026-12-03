@@ -1,193 +1,58 @@
-/* Menu-wide English listening. Existing Michael clips or device speech; no API. */
+/* One persistent transport for prerecorded sentences and native device speech. */
 (() => {
   'use strict';
-  if (window.MenuAudio) return;
+  if(window.MenuAudio)return;
   const titles={home:'전체 문장',words:'단어장',everyday:'생활영어',translation:'번역 연습',lab:'문법·패턴',pronunciation:'발음 연습',review:'복습',stats:'전체 문장',settings:'전체 문장'};
-  let page='',rows=[],signature='',index=0,active=false,paused=false,engine='',message='',run=0,nextTimer=null,utterance=null,ownedQueue=null,segmentStart=0,segmentEnd=0,savedPlayback=null,ownCall=0,subscription=null,audioAPI=null;
-  let repeatAll=true;
-  let panelOpen=false,returnFocus=null;
-  const rawId=item=>String(item?.sourceId||item?.id||'').replace(/^(?:ec|et)(?=\d{4}$)/,'everyday-').replace(/^tt(?=\d{4}$)/,'tr');
-  function normalise(items){
-    const result=[],seen=new Set();
-    for(const item of Array.isArray(items)?items:[]){
-      const values=item?.english?[item]:item?.word?[{...item,english:item.word,tts:true},...(item.sentence&&item.sentence!==item.word?[{...item,id:item.id+':example',english:item.sentence,tts:true}]:[])]:[];
-      for(const value of values){
-        const text=String(value.english||'').trim();if(!text||!/[a-z]/i.test(text)||/[가-힣]/.test(text))continue;
-        const id=rawId(value),recorded=!value.tts&&/^(?:tr\d{4}|everyday-\d{4})$/.test(id),key=(recorded?id:'tts')+'|'+text.toLowerCase().replace(/\s+/g,' ');
-        if(seen.has(key))continue;seen.add(key);
-        result.push({...value,english:text,...(recorded?{sourceId:id}:{}),menuAudioKind:recorded?'recorded':'tts'});
-      }
-    }
-    return result;
-  }
-  function items(forPage=page){
-    let selected=[];
-    try{
-      if(['home','stats','settings'].includes(forPage))selected=[...(window.EVERYDAY_BANK||[]),...(window.TRANSLATION_BANK||[])];
-      else if(forPage==='words')selected=window.Wordbook?.audioItems?.()||[];
-      else if(forPage==='everyday')selected=window.Everyday?.filtered?.()||[];
-      else if(forPage==='translation')selected=window.TranslationLibrary?.items?.()||[];
-      else if(forPage==='lab')selected=window.LabAudio?.items?.()||[];
-      else if(forPage==='pronunciation')selected=window.Pronunciation?.audioItems?.()||[];
-      else if(forPage==='review')selected=typeof due==='function'?due():[];
-    }catch{selected=[];}
-    return normalise(selected);
-  }
-  const fingerprint=values=>values.map(item=>item.menuAudioKind+'|'+(item.sourceId||item.id||'')+'|'+item.english).join('\n');
+  let page='',sourcePage='',queueTitle='',rows=[],index=0,phase='idle',engine='',message='',panelOpen=false,repeatAll=false,run=0,ownCall=0,nextTimer=null,utterance=null,ownedQueue=null,segmentStart=0,segmentEnd=0,pendingAdvance=false,charIndex=0,snapshot=null,savedPrefs=null,returnFocus=null,apiRef=null,unsubscribe=null,barResize=null,observer=null,autoOwned=false,completed=false,lastHeight=-1;
+  const listeners=new Set(),wrapped=new WeakSet();
   const inside=fn=>{ownCall++;try{return fn();}finally{ownCall--;}};
-  function rememberPlayback(){if(!savedPlayback&&window.TranslationAudio)savedPlayback={repeat:TranslationAudio.repeat,random:TranslationAudio.random,loopQueue:TranslationAudio.loopQueue};}
-  function restorePlayback(){if(savedPlayback&&window.TranslationAudio){Object.assign(TranslationAudio,savedPlayback);savedPlayback=null;}}
-  function clearNext(){if(nextTimer!==null){clearTimeout(nextTimer);nextTimer=null;}}
-  function mount(){
-    const bar=document.querySelector('#menuAudioBar');if(!bar)return null;
-    if(!bar.querySelector('#menuAudioToggle')){
-      bar.innerHTML='<div class="menu-audio-heading"><strong id="menuAudioTitle">전체 듣기</strong><button type="button" id="menuAudioClose" aria-label="반복듣기 닫기">닫기 ×</button></div><div class="menu-audio-copy"><span id="menuAudioStatus" class="menu-audio-status" aria-live="off"></span><p id="menuAudioCurrent" lang="en"></p></div><div class="menu-audio-controls"><label class="menu-audio-repeat"><input type="checkbox" id="menuAudioRepeat" checked>전체 반복</label><button type="button" id="menuAudioToggle" class="menu-audio-play" aria-label="메뉴 전체 영어 재생">재생</button><button type="button" id="menuAudioStop" class="menu-audio-stop" aria-label="전체 음성 정지">정지</button></div><span id="menuAudioMessage" class="sentence-sr-only" role="status"></span>';
-      bar.setAttribute('role','dialog');bar.setAttribute('aria-labelledby','menuAudioTitle');
-      bar.querySelector('#menuAudioClose').onclick=()=>closePanel();
-      bar.querySelector('#menuAudioToggle').onclick=()=>active&&!paused?pause():play();
-      bar.querySelector('#menuAudioStop').onclick=()=>stop('',true);
-      bar.querySelector('#menuAudioRepeat').onchange=event=>{repeatAll=Boolean(event.target.checked);render();};
-    }
-    bar.hidden=!panelOpen;
-    return bar;
+  const rawId=item=>String(item?.sourceId||item?.id||'').replace(/^(?:ec|et)(?=\d{4}$)/,'everyday-').replace(/^tt(?=\d{4}$)/,'tr');
+  function normalise(items){const result=[],seen=new Set();for(const item of Array.isArray(items)?items:[]){const values=item?.english?[item]:item?.word?[{...item,english:item.word,tts:true},...(item.sentence&&item.sentence!==item.word?[{...item,id:item.id+':example',english:item.sentence,tts:true}]:[])]:[];for(const value of values){const text=String(value.english||'').trim(),lang=value.lang||'en-US';if(!text||(!/^ko\b/i.test(lang)&&(!/[a-z]/i.test(text)||/[가-힣]/.test(text))))continue;const id=rawId(value),recorded=!value.tts&&/^(?:tr\d{4}|everyday-\d{4})$/.test(id),key=(recorded?id:lang)+'|'+text.toLowerCase().replace(/\s+/g,' ');if(seen.has(key))continue;seen.add(key);result.push({...value,english:text,lang,...(recorded?{sourceId:id}:{}),menuAudioKind:recorded?'recorded':'tts'});}}return result;}
+  function items(forPage=page){let selected=[];try{if(['home','stats','settings'].includes(forPage))selected=[...(window.EVERYDAY_BANK||[]),...(window.TRANSLATION_BANK||[])];else if(forPage==='words')selected=window.Wordbook?.audioItems?.()||[];else if(forPage==='everyday')selected=window.Everyday?.filtered?.()||[];else if(forPage==='translation')selected=window.TranslationLibrary?.items?.()||[];else if(forPage==='lab')selected=window.LabAudio?.items?.()||[];else if(forPage==='pronunciation')selected=window.Pronunciation?.audioItems?.()||[];else if(forPage==='review')selected=typeof due==='function'?due():[];}catch{}return normalise(selected);}
+  function state(){return{page,sourcePage,title:queueTitle,index,count:rows.length,queue:rows,item:rows[index]||null,phase,active:['loading','playing','paused'].includes(phase),playing:phase==='playing',paused:phase==='paused',engine,repeatAll,message,panelOpen,autoOwned,completed,currentTime:engine==='recorded'?snapshot?.currentTime||0:0,elapsed:engine==='recorded'?snapshot?.elapsed||0:0,duration:engine==='recorded'?snapshot?.duration||0:0,charIndex};}
+  function clearNext(){if(nextTimer!==null)clearTimeout(nextTimer);nextTimer=null;}
+  function remember(){const api=window.TranslationAudio;if(!savedPrefs&&api)savedPrefs={repeat:api.repeat,random:api.random,loopQueue:api.loopQueue};}
+  function restore(){if(savedPrefs&&window.TranslationAudio){Object.assign(window.TranslationAudio,savedPrefs);savedPrefs=null;}}
+  function cancelEngines(){++run;clearNext();ownedQueue=null;utterance=null;pendingAdvance=false;inside(()=>{window.TranslationAudio?.stop();if('speechSynthesis'in window){speechSynthesis.cancel();if(speechSynthesis.paused&&typeof speechSynthesis.resume==='function')speechSynthesis.resume();}});snapshot=null;charIndex=0;engine='';}
+  function busy(){if(window.Pronunciation?.isBusy?.()){message='녹음·평가를 마친 뒤 재생해 주세요.';render();return true;}const own=document.querySelector('#pronRecording');if(own&&!own.paused)own.pause();return false;}
+  function ensureLauncher(){const main=document.querySelector('#main');if(!main?.querySelector||main.querySelector('[data-menu-audio-open]')||document.body.classList.contains('lesson-mode'))return;const host=main.querySelector('.home-heading')||main.querySelector('.title-row');if(!host)return;const button=document.createElement('button');button.type='button';button.className='focus-audio-launch secondary';button.setAttribute('data-menu-audio-open','');button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls','menuAudioBar');button.textContent='듣기';button.onclick=()=>openPanel();host.append(button);}
+  function layout(){const bar=document.querySelector('#menuAudioBar'),height=panelOpen&&bar&&!bar.hidden?Math.ceil(bar.getBoundingClientRect().height)+12:0;if(height===lastHeight)return;lastHeight=height;document.documentElement.style.setProperty('--persistent-audio-height',height+'px');document.body.classList.toggle('has-audio-player',Boolean(height));window.MobileUI?.fitLesson?.();}
+  function mount(){let bar=document.querySelector('#menuAudioBar');if(!bar){bar=document.createElement('div');bar.id='menuAudioBar';bar.className='menu-audio-bar';document.body.append(bar);}const modal=panelOpen?Array.from(document.querySelectorAll('dialog[open]')).at(-1):null,host=modal||document.querySelector('.main-wrap')||document.body;if(bar.parentElement!==host)host.append(bar);
+    if(!bar.querySelector('#menuAudioToggle')){bar.innerHTML='<div class="menu-audio-top"><div class="menu-audio-copy"><span id="menuAudioStatus" class="menu-audio-status" role="status"></span><p id="menuAudioCurrent" lang="en"></p></div><button type="button" id="menuAudioClose" aria-label="음성 플레이어 닫기">닫기</button></div><div class="menu-audio-timeline"><progress id="menuAudioProgress" max="1" value="0" aria-label="문장 재생 진행"></progress><span id="menuAudioTime"></span></div><div class="menu-audio-controls"><button type="button" id="menuAudioToggle" class="menu-audio-play">재생</button><button type="button" id="menuAudioStop" class="menu-audio-stop">정지</button><label class="menu-audio-repeat"><input type="checkbox" id="menuAudioRepeat">반복</label></div><span id="menuAudioMessage" class="sentence-sr-only" role="status"></span>';
+      bar.setAttribute('role','dialog');bar.setAttribute('aria-modal','false');bar.setAttribute('aria-label','공용 음성 플레이어');bar.querySelector('#menuAudioClose').onclick=()=>closePanel();bar.querySelector('#menuAudioToggle').onclick=()=>['playing','loading'].includes(phase)?pause():play();bar.querySelector('#menuAudioStop').onclick=()=>stop();bar.querySelector('#menuAudioRepeat').onchange=e=>{repeatAll=Boolean(e.target.checked);render();};if(window.ResizeObserver){barResize=new ResizeObserver(layout);barResize.observe(bar);}}
+    if(bar.hidden===panelOpen)bar.hidden=!panelOpen;return bar;
   }
-  function ensureLauncher(){
-    const main=document.querySelector('#main');
-    if(!main?.querySelector||main.querySelector('[data-menu-audio-open]')||document.body.classList.contains?.('lesson-mode'))return;
-    const host=main.querySelector('.home-heading')||main.querySelector('.title-row');
-    if(!host)return;
-    const button=document.createElement('button');button.type='button';button.className='focus-audio-launch secondary';
-    button.setAttribute('data-menu-audio-open','');button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls','menuAudioBar');button.textContent='듣기';
-    button.onclick=()=>openPanel();host.append(button);
+  const clock=value=>{const v=Math.max(0,Math.floor(value||0));return Math.floor(v/60)+':'+String(v%60).padStart(2,'0');};
+  function render(){const bar=mount(),item=rows[index],status=bar.querySelector('#menuAudioStatus'),current=bar.querySelector('#menuAudioCurrent'),toggle=bar.querySelector('#menuAudioToggle'),close=bar.querySelector('#menuAudioClose');
+    const states={idle:'재생 준비',stopped:'정지됨',loading:'음성 준비 중',playing:'재생 중',paused:'일시정지',error:'재생 확인 필요'},text=(queueTitle||titles[page]||'음성')+' · '+(rows.length?`${Math.min(index+1,rows.length)}/${rows.length} · `:'')+(message||states[phase]);if(status.textContent!==text)status.textContent=text;if(current.textContent!==(item?.english||'재생할 문장이 없어요.'))current.textContent=item?.english||'재생할 문장이 없어요.';current.lang=/^ko\b/i.test(item?.lang||'')?'ko':'en';
+    toggle.textContent=['playing','loading'].includes(phase)?'일시정지':phase==='paused'?'이어 듣기':'재생';toggle.setAttribute('aria-label',toggle.textContent==='재생'?'처음부터 재생':toggle.textContent);toggle.disabled=!rows.length;bar.querySelector('#menuAudioStop').disabled=!rows.length||['idle','stopped'].includes(phase);bar.querySelector('#menuAudioRepeat').checked=repeatAll;
+    close.disabled=!['idle','stopped'].includes(phase);close.title=close.disabled?'정지한 뒤 닫을 수 있어요.':'플레이어 닫기';bar.dataset.phase=phase;const progress=bar.querySelector('#menuAudioProgress'),time=bar.querySelector('#menuAudioTime');progress.value=engine==='recorded'&&snapshot?.duration?Math.min(1,Math.max(0,snapshot.elapsed/snapshot.duration)):item&&charIndex?Math.min(1,charIndex/item.english.length):0;time.textContent=engine==='recorded'&&snapshot?.duration?clock(snapshot.elapsed)+' / '+clock(snapshot.duration):engine==='tts'?'기기 음성':'';bar.querySelector('#menuAudioMessage').textContent=message;document.body.classList.toggle('menu-audio-playing',['loading','playing'].includes(phase));document.body.classList.toggle('menu-audio-paused',phase==='paused');layout();const value=state();for(const listener of [...listeners])try{listener(value);}catch{}
   }
-  function openPanel(){
-    if(document.body.classList.contains?.('lesson-mode'))return false;
-    const candidate=document.activeElement;
-    returnFocus=candidate?.isConnected&&candidate.getBoundingClientRect?.().width?candidate:null;
-    if(!returnFocus)for(const id of ['everydayToolsToggle','translationToolsToggle','wbFiltersToggle','lab-tools-toggle','homeSentenceOptions']){
-      const button=document.querySelector('#'+id);if(button?.isConnected&&button.getBoundingClientRect?.().width){returnFocus=button;break;}
-    }
-    refresh();panelOpen=true;
-    const bar=mount();if(!bar)return false;
-    bar.querySelector('#menuAudioClose')?.focus({preventScroll:true});return true;
+  function openPanel(){returnFocus=document.activeElement;attach();const selected=items(),signature=value=>value.map(v=>v.menuAudioKind+'|'+(v.sourceId||v.id||'')+'|'+v.english).join('\n');if(!rows.length||sourcePage!==page||signature(selected)!==signature(rows)){cancelEngines();restore();rows=selected;index=0;sourcePage=page;queueTitle=titles[page]||'전체 문장';phase='stopped';autoOwned=false;completed=false;repeatAll=true;message=rows.length?'':'재생할 문장이 없어요.';}panelOpen=true;render();return true;}
+
+  function closePanel(restoreFocus=true){if(!['idle','stopped'].includes(phase))return false;panelOpen=false;rows=[];index=0;phase='idle';message='';queueTitle='';sourcePage='';autoOwned=false;completed=false;render();if(restoreFocus&&returnFocus?.isConnected)returnFocus.focus?.({preventScroll:true});returnFocus=null;window.AppUpdates?.applyIfReady?.();return true;}
+  function stop(note='',keepPanel=true){cancelEngines();restore();index=0;completed=false;phase=rows.length?'stopped':'idle';message=typeof note==='string'?note:'';render();return true;}
+  function fail(text){const at=index;cancelEngines();restore();index=at;phase='error';message=text;panelOpen=true;render();}
+  function complete(){cancelEngines();restore();index=0;completed=true;phase='stopped';message='재생을 마쳤어요.';render();}
+  function schedule(token){clearNext();nextTimer=setTimeout(()=>{nextTimer=null;if(token===run&&phase!=='paused'&&['playing','loading'].includes(phase))next(token);},40);}
+  function next(token){if(token!==run||!['playing','loading'].includes(phase))return;if(index>=rows.length){if(repeatAll&&rows.length)index=0;else{complete();return;}}const item=rows[index];charIndex=0;pendingAdvance=false;
+    if(item.menuAudioKind==='recorded'){const api=window.TranslationAudio;if(!api?.subscribe){fail('문장 음성을 불러오지 못했어요. 다시 재생해 주세요.');return;}segmentStart=index;segmentEnd=index+1;while(segmentEnd<rows.length&&rows[segmentEnd].menuAudioKind==='recorded')segmentEnd++;engine='recorded';phase='loading';message='';remember();inside(()=>{if('speechSynthesis'in window){speechSynthesis.cancel();if(speechSynthesis.paused)speechSynthesis.resume();}api.repeat=false;api.random=false;api.loopQueue=false;api.start(rows.slice(segmentStart,segmentEnd),0,false);});ownedQueue=api.queue;const value=api.getState?.()||api.currentSnapshot?.();if(value)onAudio(value);else render();return;}
+    if(!('speechSynthesis'in window)||typeof window.SpeechSynthesisUtterance!=='function'){fail('기기 음성을 시작할 수 없어요. Safari나 Chrome에서 다시 재생해 주세요.');return;}engine='tts';phase='loading';message='';ownedQueue=null;snapshot=null;inside(()=>window.TranslationAudio?.stop());const u=new SpeechSynthesisUtterance(item.english);utterance=u;u.lang=item.lang||'en-US';u.rate=item.rate||.92;const voices=speechSynthesis.getVoices?.()||[];u.voice=voices.find(v=>v.lang.toLowerCase()===u.lang.toLowerCase()&&/^en/i.test(u.lang)&&/Alex|Aaron|David|Guy|Tom|Matthew/i.test(v.name))||voices.find(v=>v.lang.toLowerCase()===u.lang.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(u.lang.slice(0,2).toLowerCase()))||null;
+    const valid=()=>token===run&&utterance===u;u.onstart=()=>{if(!valid())return;if(phase==='paused')inside(()=>speechSynthesis.pause());else{phase='playing';render();}};u.onboundary=e=>{if(!valid())return;charIndex=Math.min(item.english.length,Math.max(charIndex,e.charIndex||0));render();};u.onpause=()=>{if(valid()&&speechSynthesis.paused&&['playing','loading'].includes(phase)){phase='paused';render();}};u.onresume=()=>{if(valid()&&!speechSynthesis.paused&&phase==='playing')render();};u.onend=()=>{if(!valid())return;utterance=null;charIndex=item.english.length;index++;if(phase==='paused'){pendingAdvance=true;render();}else schedule(token);};u.onerror=e=>{if(valid())fail(e.error==='not-allowed'?'재생을 한 번 더 눌러 기기 음성을 시작해 주세요.':'기기 음성이 중단됐어요. 정지 후 다시 재생해 주세요.');};
+    try{inside(()=>{speechSynthesis.cancel();if(speechSynthesis.paused)speechSynthesis.resume();speechSynthesis.speak(u);});render();}catch{fail('기기 음성을 시작하지 못했어요. 다시 재생해 주세요.');}
   }
-  function closePanel(restoreFocus=true){
-    panelOpen=false;const bar=document.querySelector('#menuAudioBar');if(bar)bar.hidden=true;
-    if(restoreFocus&&returnFocus?.isConnected&&returnFocus.getBoundingClientRect?.().width)returnFocus.focus({preventScroll:true});
-    returnFocus=null;
-  }
-  function render(){
-    const bar=mount();if(!bar)return;
-    const title=bar.querySelector('#menuAudioTitle'),status=bar.querySelector('#menuAudioStatus'),toggle=bar.querySelector('#menuAudioToggle');
-    title.textContent=(titles[page]||'전체')+' 듣기';
-    const count=rows.length?`${Math.min(index+1,rows.length).toLocaleString('ko-KR')} / ${rows.length.toLocaleString('ko-KR')}개`:'0개';
-    const kind=rows.length&&rows[index]?.menuAudioKind==='tts'?'기기 영어 음성':'Michael';
-    const text=message||(!rows.length?'들을 영어가 없어요':active?(paused?'일시 정지':engine==='loading'?'음성 준비 중':`${kind} · 재생 중`):'재생을 눌러 시작');
-    if(status.textContent!==count+' · '+text)status.textContent=count+' · '+text;
-    status.title=text;
-    const current=bar.querySelector('#menuAudioCurrent');if(current)current.textContent=rows[index]?.english||'';
-    toggle.textContent=active&&!paused?'일시 정지':paused?'이어 듣기':'재생';
-    toggle.setAttribute('aria-label',active&&!paused?'메뉴 전체 영어 일시 정지':paused?'메뉴 전체 영어 이어 듣기':'메뉴 전체 영어 재생');
-    toggle.disabled=!rows.length;bar.querySelector('#menuAudioStop').disabled=!active&&!paused;
-    bar.querySelector('#menuAudioRepeat').checked=repeatAll;
-    const notice=bar.querySelector('#menuAudioMessage');if(notice.textContent!==message)notice.textContent=message;
-    document.body.classList.toggle('menu-audio-playing',active&&!paused);
-  }
-  function resetPlayback(){
-    ++run;clearNext();utterance=null;ownedQueue=null;
-    inside(()=>{window.TranslationAudio?.stop();if('speechSynthesis'in window)speechSynthesis.cancel();});
-    active=false;paused=false;engine='';restorePlayback();
-  }
-  function stop(note='',keepPanel=false){
-    resetPlayback();if(!keepPanel)closePanel(false);index=0;message=typeof note==='string'?note:'';render();
-  }
-  function fail(text){resetPlayback();message=text;render();}
-  function complete(){
-    if(repeatAll&&rows.length){index=0;next(run);return;}
-    active=false;paused=false;engine='';ownedQueue=null;restorePlayback();message='전체 재생을 마쳤어요.';render();
-  }
-  function schedule(token){clearNext();nextTimer=setTimeout(()=>{nextTimer=null;if(token===run&&active&&!paused)next(token);},40);}
-  function next(token){
-    if(token!==run||!active||paused)return;
-    if(index>=rows.length){complete();return;}
-    const item=rows[index];
-    if(item.menuAudioKind==='recorded'){
-      if(!window.TranslationAudio?.subscribe){fail('문장 음성을 불러오지 못했어요. 새로고침 후 다시 눌러 주세요.');return;}
-      segmentStart=index;segmentEnd=index+1;while(segmentEnd<rows.length&&rows[segmentEnd].menuAudioKind==='recorded')segmentEnd++;
-      engine='loading';message='';rememberPlayback();
-      inside(()=>{if('speechSynthesis'in window)speechSynthesis.cancel();TranslationAudio.repeat=false;TranslationAudio.random=false;TranslationAudio.loopQueue=false;TranslationAudio.start(rows.slice(segmentStart,segmentEnd));});
-      ownedQueue=TranslationAudio.queue;render();return;
-    }
-    if(!('speechSynthesis'in window)||typeof window.SpeechSynthesisUtterance!=='function'){fail('이 브라우저는 기기 영어 음성을 지원하지 않아요. Safari나 Chrome에서 다시 열어 주세요.');return;}
-    engine='tts';message='';ownedQueue=null;
-    inside(()=>window.TranslationAudio?.stop());
-    const current=new SpeechSynthesisUtterance(item.english);utterance=current;current.lang='en-US';current.rate=.92;
-    const voices=speechSynthesis.getVoices?.()||[];current.voice=voices.find(voice=>/^en-US$/i.test(voice.lang)&&/Alex|Aaron|David|Guy|Tom|Matthew/i.test(voice.name))||voices.find(voice=>/^en-US$/i.test(voice.lang))||voices.find(voice=>/^en\b/i.test(voice.lang))||null;
-    current.onend=()=>{if(token!==run||!active||paused||utterance!==current)return;utterance=null;index++;schedule(token);};
-    current.onerror=event=>{if(token!==run||!active||utterance!==current)return;fail(event.error==='not-allowed'?'재생을 한 번 더 눌러 기기 음성을 시작해 주세요.':'기기 음성 재생이 중단됐어요. 재생을 눌러 다시 시작해 주세요.');};
-    try{inside(()=>{speechSynthesis.cancel();speechSynthesis.speak(current);});render();}catch{fail('기기 영어 음성을 시작하지 못했어요. 재생을 한 번 더 눌러 주세요.');}
-  }
-  function play(){
-    refresh();if(!rows.length)return false;
-    attach();
-    if(active&&paused){paused=false;message='';if(engine==='recorded'||engine==='loading'){engine='loading';inside(()=>TranslationAudio.resume());render();}else{++run;next(run);}return true;}
-    resetPlayback();index=0;active=true;paused=false;message='';rememberPlayback();next(run);return true;
-  }
-  function pause(){
-    if(!active||paused)return false;
-    paused=true;message='';clearNext();
-    if(engine==='recorded'||engine==='loading')inside(()=>TranslationAudio.pause());
-    else{++run;utterance=null;inside(()=>{if('speechSynthesis'in window)speechSynthesis.cancel();});}
-    render();return true;
-  }
-  function refresh(){
-    const selected=items(),nextSignature=fingerprint(selected);
-    if(nextSignature!==signature){if(active||paused)resetPlayback();rows=selected;signature=nextSignature;index=0;message='';}
-    ensureLauncher();render();return rows.length;
-  }
-  function update(nextPage){
-    if(page!==nextPage){resetPlayback();closePanel(false);page=nextPage;signature='';index=0;message='';}
-    attach();return refresh();
-  }
-  function onAudio(snapshot){
-    if(!active||!ownedQueue)return;
-    if(snapshot.queue!==ownedQueue){
-      if(!ownCall&&!snapshot.length){resetPlayback();message='재생을 멈췄어요.';render();}
-      return;
-    }
-    index=segmentStart+Math.min(snapshot.index,Math.max(0,snapshot.length-1));
-    if(snapshot.ended){ownedQueue=null;index=segmentEnd;engine='';if(!paused)schedule(run);render();return;}
-    if(snapshot.message&&!snapshot.playing&&!snapshot.transitioning){fail(snapshot.message);return;}
-    if(snapshot.transitioning)engine='loading';else if(snapshot.playing){engine='recorded';paused=false;}else if(engine==='recorded')paused=true;
-    render();
-  }
-  function attach(){
-    const api=window.TranslationAudio;
-    if(api&&audioAPI!==api){
-      subscription?.();audioAPI=api;
-      for(const method of ['start','resume','step']){
-        const original=api[method];if(typeof original!=='function')continue;
-        api[method]=function(...args){
-          if(!ownCall&&(active||paused)){
-            // Lock-screen transport controls keep controlling the owned clip queue.
-            if(method!=='start'&&ownedQueue===api.queue&&(engine==='recorded'||engine==='loading')){
-              paused=false;message='';return inside(()=>original.apply(this,args));
-            }
-            stop();
-          }
-          return original.apply(this,args);
-        };
-      }
-      subscription=api.subscribe?.(onAudio)||null;
-    }
-  }
-  if('speechSynthesis'in window){
-    const original=speechSynthesis.speak.bind(speechSynthesis);
-    try{speechSynthesis.speak=function(value){if(!ownCall&&(active||paused))stop();return original(value);};}catch{}
-  }
-  document.addEventListener('change',event=>{if(!ownCall&&(active||paused)&&['tr-repeat','tr-shuffle'].includes(event.target?.id))stop();},true);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden&&active&&engine==='tts')pause();});
-  document.addEventListener('keydown',event=>{if(panelOpen&&event.key==='Escape'){event.preventDefault();closePanel();}});
-  window.addEventListener('pagehide',()=>stop());
-  window.MenuAudio={update,refresh,stop,play,pause,items,openPanel,closePanel,getState:()=>({page,index,count:rows.length,active,paused,engine,repeatAll,message,panelOpen})};
+  function start(values,at=0,options={}){if(options.auto&&rows.length&&panelOpen&&!(autoOwned&&completed&&phase==='stopped'))return false;if(busy())return false;attach();const selected=normalise(values);if(!selected.length)return false;cancelEngines();restore();rows=options.random?selected.map(v=>({v,n:Math.random()})).sort((a,b)=>a.n-b.n).map(x=>x.v):selected;index=Math.max(0,Math.min(Number(at)||0,rows.length-1));autoOwned=Boolean(options.auto);completed=false;sourcePage=page;queueTitle=options.title||titles[page]||'문장';repeatAll=Boolean(options.repeatAll??(!options.single&&options.loopQueue));panelOpen=true;returnFocus=document.activeElement;phase='loading';message='';remember();next(run);return true;}
+  function speak(text,options={}){return start([{id:'tts-single',english:String(text||''),tts:true,lang:options.lang||'en-US',rate:options.rate||.85}],0,{single:true,auto:options.auto,title:options.title||(/^ko/i.test(options.lang||'')?'한국어 문장':'문장 듣기')});}
+  function play(){if(busy())return false;attach();if(!rows.length)openPanel();if(!rows.length)return false;panelOpen=true;message='';if(phase==='paused'){phase='loading';if(pendingAdvance){pendingAdvance=false;next(run);}else if(engine==='recorded'&&ownedQueue){inside(()=>window.TranslationAudio.resume());render();}else if(engine==='tts'&&utterance){try{if(typeof speechSynthesis.resume!=='function')throw Error('resume');phase='playing';inside(()=>speechSynthesis.resume());render();}catch{fail('기기 음성 이어 듣기를 시작하지 못했어요. 정지 후 다시 재생해 주세요.');}}else next(run);return true;}if(['playing','loading'].includes(phase))return true;const at=phase==='error'?index:0;cancelEngines();index=at;phase='loading';remember();next(run);return true;}
+  function pause(){if(!['playing','loading'].includes(phase))return false;phase='paused';message='';clearNext();if(engine==='recorded'&&ownedQueue)inside(()=>window.TranslationAudio.pause());else if(engine==='tts'&&utterance)try{if(typeof speechSynthesis.pause!=='function')throw Error('pause');inside(()=>speechSynthesis.pause());}catch{fail('이 기기 음성을 일시정지하지 못했어요. 정지 후 다시 재생해 주세요.');return false;}render();return true;}
+  function step(delta){if(!rows.length)return false;const at=(index+delta+rows.length)%rows.length;cancelEngines();index=at;phase='loading';panelOpen=true;remember();next(run);return true;}
+  function onAudio(value){if(!ownedQueue||value.queue!==ownedQueue||!['playing','loading','paused'].includes(phase))return;snapshot=value;index=segmentStart+Math.min(value.index,Math.max(0,value.length-1));if(value.ended){ownedQueue=null;index=segmentEnd;engine='';if(phase==='paused')pendingAdvance=true;else schedule(run);render();return;}if(value.message&&!value.playing&&!value.transitioning&&phase!=='paused'){fail(value.message);return;}if(phase!=='paused')phase=value.playing?'playing':'loading';render();}
+  function attach(){const api=window.TranslationAudio;if(!api||apiRef===api)return;unsubscribe?.();apiRef=api;if(!wrapped.has(api)){wrapped.add(api);for(const name of ['start','pause','resume','stop','step']){const original=api[name];if(typeof original!=='function')continue;api[name]=function(...args){if(ownCall)return original.apply(this,args);if(name==='start')return start(args[0],args[1],{single:Boolean(args[2]),random:api.random,loopQueue:api.loopQueue,repeatAll:args[2]?false:api.repeat||api.loopQueue});if(rows.length){if(name==='pause')return pause();if(name==='resume')return play();if(name==='stop')return stop();if(name==='step')return step(args[0]);}return original.apply(this,args);};}}unsubscribe=api.subscribe?.(onAudio)||null;}
+  function refresh(){attach();ensureLauncher();render();return rows.length;}
+  function update(nextPage){page=nextPage;return refresh();}
+  window.MenuAudio={start,speak,play,pause,stop,step,update,refresh,items,openPanel,closePanel,getState:state,subscribe(listener){if(typeof listener!=='function')return()=>{};listeners.add(listener);listener(state());return()=>listeners.delete(listener);}};
+  document.addEventListener('keydown',e=>{if(panelOpen&&e.key==='Escape'&&['idle','stopped'].includes(phase)){e.preventDefault();closePanel();}});
+  window.addEventListener('pagehide',()=>{cancelEngines();restore();});
+  if(window.MutationObserver){observer=new MutationObserver(records=>{if(panelOpen&&records.some(r=>r.type==='childList'||r.attributeName==='open')){const bar=document.querySelector('#menuAudioBar'),modal=Array.from(document.querySelectorAll('dialog[open]')).at(-1),host=modal||document.querySelector('.main-wrap')||document.body;if(bar&&bar.parentElement!==host){host.append(bar);layout();}}});observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});}
+  attach();
 })();

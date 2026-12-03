@@ -37,7 +37,7 @@
   function releasePlayback(){const audio=$('pronRecording');if(audio){audio.pause();audio.removeAttribute('src');audio.load();}if(P.url)URL.revokeObjectURL(P.url);P.url=null;}
   function discardWorker(){P.worker?.terminate();P.worker=null;P.loaded=null;for(const {reject,timer}of P.pending.values()){clearTimeout(timer);reject(Object.assign(new Error('분석을 중단했어요.'),{code:'aborted'}));}P.pending.clear();}
   function resetAttempt(terminate=false){
-    ++P.run;window.TranslationAudio?.stop();if('speechSynthesis'in window)speechSynthesis.cancel();releaseCapture();releasePlayback();if(terminate)discardWorker();P.phase='idle';
+    ++P.run;releaseCapture();releasePlayback();if(terminate)discardWorker();P.phase='idle';
     if($('pronResult'))$('pronResult').innerHTML='';if($('pronPlayback'))$('pronPlayback').hidden=true;controls();
   }
   function stop(){resetAttempt(true);}
@@ -114,18 +114,18 @@
     for(const [id,mode]of [['pronSentence','sentence'],['pronEveryday','everyday'],['pronWord','word']])$(id).onclick=()=>{if(!isCurrent()||P.phase!=='idle'||P.mode===mode)return;window.MobileUI?.cancelMotion?.();++navigationEpoch;resetAttempt();P.mode=mode;P.query='';P.category='';P.item=null;$('pronSearch').value='';for(const [button,m] of [['pronSentence','sentence'],['pronEveryday','everyday'],['pronWord','word']])$(button).setAttribute('aria-pressed',String(mode===m));renderCategories();refreshList();};
     $('pronSearch').value=P.query;$('pronSearch').oninput=e=>{if(!isCurrent()||P.phase!=='idle'||e.target!==$('pronSearch')){e.target.value=P.query;return;}window.MobileUI?.cancelMotion?.();++navigationEpoch;P.query=e.target.value;refreshList();};$('pronCategory').onchange=e=>{if(!isCurrent()||P.phase!=='idle'||e.target!==$('pronCategory')||(e.target.value&&!pool().some(item=>categoryOf(item)===e.target.value))){e.target.value=P.category;return;}window.MobileUI?.cancelMotion?.();++navigationEpoch;P.category=e.target.value;refreshList();};
     $('pronChoice').onchange=e=>{const id=e.target.value,rows=candidates(),index=rows.findIndex(item=>item.id===id),prior=rows.findIndex(item=>item.id===P.item?.id),listed=Array.from($('pronChoice').querySelectorAll('option')).some(option=>option.value===id||option.getAttribute?.('value')===id);e.target.value=P.item?.id||'';if(!isCurrent()||P.phase!=='idle'||e.target!==$('pronChoice')||index<0||!listed)return;for(const detail of document.querySelectorAll('.pron-tools'))detail.open=false;chooseTarget(id,index>=prior?1:-1);};
-    $('pronListen').onclick=()=>{if(!P.item)return;$('pronRecording')?.pause();if(P.mode!=='word')TranslationAudio.start([P.item],0,true);else{TranslationAudio.stop();speak(P.item.word);}};
+    $('pronListen').onclick=()=>{if(!P.item)return;$('pronRecording')?.pause();if(P.mode!=='word')TranslationAudio.start([P.item],0,true);else speak(P.item.word);};
     $('pronRandom').onclick=()=>{if(!isCurrent()||P.phase!=='idle')return;const choices=candidates().filter(item=>item.id!==P.item?.id);if(!choices.length)return;for(const detail of document.querySelectorAll('.pron-tools'))detail.open=false;chooseTarget(choices[Math.floor(Math.random()*choices.length)].id,1);};
     for(const[id,direction]of[['pronPrevious',-1],['pronNext',1]])$(id).onclick=()=>{if(!isCurrent()||P.phase!=='idle')return;const motion=targetMotion();if(!motion.canMove(direction))return;const rows=candidates(),index=rows.findIndex(item=>item.id===P.item?.id);chooseTarget(rows[index+direction].id,direction);};
     $('pronPrepare').onclick=async()=>{resetAttempt();const run=P.run;P.phase='preparing';controls();status('분석 모델을 이 기기에 준비하고 있어요…');try{await model();if(run===P.run&&isHere())status('기기 내 분석 준비가 끝났어요. 문장이나 단어를 녹음해 보세요.');}catch(error){if(run===P.run&&isHere())status('분석 자료를 받지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.');}finally{if(run===P.run&&isHere()){P.phase='idle';controls();}}};
     $('pronRecord').onclick=startRecording;$('pronStop').onclick=()=>{if(P.phase==='requesting'){resetAttempt();status('마이크 연결을 취소했어요.');}else finishRecording();};
     $('pronCancel').onclick=()=>{resetAttempt(true);status('분석을 취소했어요. 다시 시작할 수 있어요.');};$('pronFile').onchange=loadFile;
-    $('pronRecording').onplay=()=>{TranslationAudio.stop();if('speechSynthesis'in window)speechSynthesis.cancel();};
+    $('pronRecording').onplay=()=>{window.MenuAudio?.stop?.('',true);};
     renderCategories();$('pronCategory').value=P.category;refreshList();
     if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia||!(window.AudioContext||window.webkitAudioContext)){status('이 브라우저에서는 마이크 녹음이 지원되지 않아요. 지원되는 음성 파일을 선택하거나 Safari에서 열어 주세요.');}
   }
   async function startRecording(){
-    if(!P.item)return;resetAttempt();const run=P.run;P.phase='requesting';controls();status('마이크 사용을 허용해 주세요.');TranslationAudio.stop();if('speechSynthesis'in window)speechSynthesis.cancel();const AC=window.AudioContext||window.webkitAudioContext;
+    if(!P.item)return;resetAttempt();const run=P.run;P.phase='requesting';controls();status('마이크 사용을 허용해 주세요.');window.MenuAudio?.stop?.('',true);const AC=window.AudioContext||window.webkitAudioContext;
     try{
       const context=new AC(),capture={context,stream:null,chunks:[],length:0,sampleRate:context.sampleRate};P.capture=capture;await context.resume();if(run!==P.run||P.capture!==capture||!isHere()){if(context.state!=='closed')await context.close();return;}
       const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false});
@@ -140,7 +140,7 @@
   async function loadFile(event){
     const file=event.target.files?.[0];event.target.value='';if(!file)return;resetAttempt();const run=P.run;
     if(file.size>10*1024*1024){status('10MB 이하의 음성 파일을 선택해 주세요.');return;}
-    P.phase='analyzing';controls();status('선택한 파일을 기기에서 읽고 있어요.');TranslationAudio.stop();if('speechSynthesis'in window)speechSynthesis.cancel();let context;
+    P.phase='analyzing';controls();status('선택한 파일을 기기에서 읽고 있어요.');window.MenuAudio?.stop?.('',true);let context;
     try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('unsupported');context=new AC();const bytes=await file.arrayBuffer();if(run!==P.run)return;const audio=await context.decodeAudioData(bytes);if(run!==P.run)return;if(!audio.duration||audio.duration>20){status('20초 이하의 음성 파일을 선택해 주세요.');P.phase='idle';controls();return;}const samples=new Float32Array(audio.length);for(let c=0;c<audio.numberOfChannels;c++){const channel=audio.getChannelData(c);for(let i=0;i<samples.length;i++)samples[i]+=channel[i]/audio.numberOfChannels;}await analyze(samples,audio.sampleRate,run);}catch(error){if(run===P.run){P.phase='idle';controls();status('이 음성 파일을 읽지 못했어요. WAV, MP3 또는 M4A 파일을 다시 선택해 주세요.');}}finally{if(context&&context.state!=='closed')context.close().catch(()=>{});}
   }
   function wavBlob(samples,rate){const buffer=new ArrayBuffer(44+samples.length*2),view=new DataView(buffer);const text=(at,s)=>{for(let i=0;i<s.length;i++)view.setUint8(at+i,s.charCodeAt(i));};text(0,'RIFF');view.setUint32(4,36+samples.length*2,true);text(8,'WAVE');text(12,'fmt ');view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);view.setUint32(24,rate,true);view.setUint32(28,rate*2,true);view.setUint16(32,2,true);view.setUint16(34,16,true);text(36,'data');view.setUint32(40,samples.length*2,true);for(let i=0;i<samples.length;i++){const s=Math.max(-1,Math.min(1,samples[i]));view.setInt16(44+i*2,s<0?s*32768:s*32767,true);}return new Blob([buffer],{type:'audio/wav'});}
@@ -164,6 +164,6 @@
     $('pronRetry').onclick=()=>{if($('pronRecord')&&!$('pronRecord').disabled)$('pronRecord').click();};
     controls();
   }
-  window.pronunciationPage=pageView;window.Pronunciation={stop,audioItems:()=>P.phase==='idle'?candidates():[],open(mode='sentence',itemId){if(isHere()&&P.phase!=='idle')return;P.mode=['sentence','everyday','word'].includes(mode)?mode:'sentence';P.query='';P.category='';P.item=pool().find(item=>item.id===itemId)||null;show('pronunciation');}};window.addEventListener('pagehide',stop);
+  window.pronunciationPage=pageView;window.Pronunciation={stop,isBusy:()=>P.phase!=='idle',audioItems:()=>P.phase==='idle'?candidates():[],open(mode='sentence',itemId){if(isHere()&&P.phase!=='idle')return;P.mode=['sentence','everyday','word'].includes(mode)?mode:'sentence';P.query='';P.category='';P.item=pool().find(item=>item.id===itemId)||null;show('pronunciation');}};window.addEventListener('pagehide',stop);
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&isHere()){stop();status('화면이 숨겨져 녹음과 분석을 중단했어요. 다시 시작해 주세요.');}});
 })();

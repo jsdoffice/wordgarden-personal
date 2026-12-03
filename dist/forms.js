@@ -99,7 +99,7 @@
       document.querySelector('#next').onclick = advance;
       window.MobileUI?.bindSwipe(main.querySelector('.quiz'),{prev:()=>false,next:advanceCore,motion});
       window.MobileUI?.fitLesson();
-      if(state.sound)speak(item.word);
+      if(state.sound){if(window.MenuAudio?.speak)window.MenuAudio.speak(item.word,{auto:true});else speak(item.word);}
       return true;
     }
     active = {session:s,item,submit};
