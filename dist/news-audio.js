@@ -3,7 +3,7 @@
   'use strict';
   if(window.NewsAudio)return;
   const CONTENT='908832fcb08b3583b445bb5d165b63289a2dd3a9ee9eb26ad8cc9fd374091c15';
-  let manifest=null,canonical=null,request=null,audio=null,queue=[],cues=[],track=null,index=0,phase='idle',repeat=false,intent=false,message='',pendingTime=null,session=0,playTicket=0,ended=false,oldSessionType=null,ownsSession=false;
+  let manifest=null,canonical=null,articleTitles=null,request=null,audio=null,queue=[],cues=[],track=null,index=0,phase='idle',repeat=false,intent=false,message='',pendingTime=null,session=0,playTicket=0,ended=false,oldSessionType=null,ownsSession=false,metadataStamp='';
   const listeners=new Set();
   const number=value=>typeof value==='number'&&Number.isFinite(value);
   function path(value){return typeof value==='string'&&/^audio\/news-[a-z0-9-]+\.m4a$/.test(value)&&!value.includes('..');}
@@ -16,10 +16,11 @@
       const value=await m.json(),text=await d.text();
       const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))].map(b=>b.toString(16).padStart(2,'0')).join('');
       if(value?.version!==1||value.contentSha256!==CONTENT||digest!==CONTENT||!validTrack(value.all)||!value.articles||!Array.isArray(value.cues))throw Error('news audio revision mismatch');
-      const data=JSON.parse(text),items=[];
+      const data=JSON.parse(text),items=[],titles=new Map();
       if(!Array.isArray(data.articles)||data.articles.length!==20)throw Error('news corpus invalid');
       for(const article of data.articles){
         if(!validTrack(value.articles[article.id]))throw Error('news article audio unavailable');
+        titles.set(article.id,article.title);
         for(const sentence of article.sentences)items.push({id:'news:'+article.id+':'+sentence.id,articleId:article.id,sentenceId:sentence.id,english:sentence.en,tts:false,lang:'en-US',audioOwnerPage:'news',audioOwnerId:'news:'+article.id+':'+sentence.id});
       }
       if(items.length!==1274||value.cues.length!==items.length)throw Error('news cue count mismatch');
@@ -29,7 +30,7 @@
         if(cue.id!==item.id||cue.articleId!==item.articleId||cue.sentenceId!==item.sentenceId||ids.has(cue.id)||![cue.start,cue.end,cue.articleStart,cue.articleEnd].every(number)||cue.start<0||cue.start<previous||cue.end<=cue.start||cue.end>value.all.duration+.15||cue.articleStart<0||cue.articleStart<(articleTimes.get(item.articleId)||0)||cue.articleEnd<=cue.articleStart||cue.articleEnd>article.duration+.15)throw Error('news cue timeline invalid');
         ids.add(cue.id);previous=cue.end;articleTimes.set(item.articleId,cue.articleEnd);
       }
-      canonical=new Map(items.map((item,i)=>[item.id,{item,cue:value.cues[i]}]));manifest=value;return value;
+      canonical=new Map(items.map((item,i)=>[item.id,{item,cue:value.cues[i]}]));articleTitles=titles;manifest=value;return value;
     })().catch(error=>{request=null;throw error;});
     return request;
   }
@@ -58,6 +59,11 @@
   }
   function mediaState(){
     if(!ownsSession||!navigator.mediaSession)return;
+    const item=queue[index],cue=cues[index],stamp=track?.src+':'+item?.id+':'+queue.length;
+    if(item&&metadataStamp!==stamp&&typeof MediaMetadata==='function')try{
+      navigator.mediaSession.metadata=new MediaMetadata({title:item.english,artist:'정보카 · '+(cues.length===1274?'뉴스 전체':'이 기사')+' · '+(index+1)+'/'+queue.length,album:articleTitles?.get(cue?.articleId)||'뉴스 듣기',artwork:[192,512].map(size=>({src:new URL('icon-'+size+'.png',document.baseURI).href,sizes:size+'x'+size,type:'image/png'}))});
+      metadataStamp=stamp;
+    }catch{}
     try{navigator.mediaSession.playbackState=phase==='playing'?'playing':phase==='paused'?'paused':'none';}catch{}
     if(track&&typeof navigator.mediaSession.setPositionState==='function')try{navigator.mediaSession.setPositionState({duration:track.duration,playbackRate:audio?.playbackRate||1,position:Math.min(track.duration,position())});}catch{}
   }
@@ -66,13 +72,20 @@
     if(navigator.audioSession&&!ownsSession)try{oldSessionType=navigator.audioSession.type;navigator.audioSession.type='playback';}catch{}
     ownsSession=true;
     if(!navigator.mediaSession)return;
-    try{if(typeof MediaMetadata==='function')navigator.mediaSession.metadata=new MediaMetadata({title:cues.length===1274?'LSE 뉴스 전체':'LSE 뉴스 · 현재 기사',artist:'정보카 · Michael · 미국 영어 합성음성',album:'뉴스 듣기'});}catch{}
-    const actions={play:()=>window.MenuAudio?.play(),pause:()=>window.MenuAudio?.pause(),nexttrack:()=>window.MenuAudio?.step(1),previoustrack:()=>window.MenuAudio?.step(-1),seekto:event=>seekTime(event.seekTime),seekbackward:event=>seekTime(position()-(event.seekOffset||10)),seekforward:event=>seekTime(position()+(event.seekOffset||10))};
-    for(const [name,action]of Object.entries(actions))try{navigator.mediaSession.setActionHandler(name,action);}catch{}
+    const target=audio,token=session;
+    const active=action=>event=>{
+      if(!ownsSession||audio!==target||session!==token||!queue.length)return;
+      reconcile();
+      if(!ownsSession||audio!==target||session!==token||!queue.length)return;
+      return action(event||{});
+    };
+    // Expose sentence previous/next, without competing fixed-second skip commands.
+    const actions={play:()=>window.MenuAudio?.play(),pause:()=>window.MenuAudio?.pause(),nexttrack:()=>window.MenuAudio?.step(1),previoustrack:()=>window.MenuAudio?.step(-1),seekto:event=>seekTime(event.seekTime),seekbackward:null,seekforward:null};
+    for(const [name,action]of Object.entries(actions))try{navigator.mediaSession.setActionHandler(name,action?active(action):null);}catch{}
     mediaState();
   }
   function releaseMedia(){
-    if(!ownsSession)return;ownsSession=false;
+    if(!ownsSession)return;ownsSession=false;metadataStamp='';
     if(navigator.mediaSession){for(const name of ['play','pause','nexttrack','previoustrack','seekto','seekbackward','seekforward'])try{navigator.mediaSession.setActionHandler(name,null);}catch{}try{navigator.mediaSession.playbackState='none';navigator.mediaSession.metadata=null;}catch{}}
     if(navigator.audioSession&&oldSessionType!==null)try{navigator.audioSession.type=oldSessionType;}catch{}oldSessionType=null;
   }
