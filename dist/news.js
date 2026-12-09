@@ -81,7 +81,7 @@
   function revealAudio(pane,target){
     if(!pane||!target)return;
     const bounds=pane.getBoundingClientRect(),rect=target.getBoundingClientRect();
-    if(rect.top<bounds.top+43||rect.top>=bounds.bottom-16)reveal(pane,target);
+    if(rect.top<bounds.top+43||rect.top>=bounds.bottom-16||rect.bottom>bounds.bottom-8)reveal(pane,target);
   }
   function syncAudio(value,force=false){
     lastAudio=value;
