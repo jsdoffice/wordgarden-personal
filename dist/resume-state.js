@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const KEY='jungboka-resume-v1',QUEUE_KEY='jungboka-audio-queue-v1';
-  const pages=new Set(['home','words','everyday','translation','lab','pronunciation','review','stats','settings']);
+  const pages=new Set(['home','words','everyday','translation','lab','pronunciation','review','news','stats','settings']);
   const readers=new Set(['words','everyday','translation','lab']);
   const object=value=>value&&typeof value==='object'&&!Array.isArray(value);
   const copy=value=>JSON.parse(JSON.stringify(value));

@@ -1,0 +1,67 @@
+/* News keeps the original and its aligned translation in two scrollable halves. */
+.news-mode{--news-line:#d7e5db;--news-selected:#e2f3e8}
+.news-list{max-width:860px;margin:auto}
+.news-list-heading{margin:0 0 24px}
+.news-list-heading h1{margin:0}
+.news-category{margin:0 0 28px}
+.news-category>h2{font-size:14px;color:var(--muted);margin:0 0 10px;font-weight:600}
+.news-titles{list-style:none;margin:0;padding:0;border:1px solid var(--news-line);border-radius:16px;overflow:hidden;background:#fff}
+.news-titles li+li{border-top:1px solid var(--news-line)}
+.news-title{display:block;width:100%;min-height:56px;padding:17px 18px;background:transparent;color:var(--ink);text-align:left;font:18px/1.5 Georgia,'Times New Roman',serif;overflow-wrap:anywhere;border:0;border-radius:0}
+.news-title:hover{background:#f1f8f4}
+.news-title:focus-visible{outline-offset:-4px}
+.news-loading,.news-error p{line-height:1.7}
+body.news-detail{overflow:hidden;overscroll-behavior-y:none}
+body.news-detail .app{height:var(--app-height,100dvh);min-height:0}
+body.news-detail .main-wrap{height:100%;padding-bottom:0}
+body.news-detail #main{height:calc(var(--app-height,100dvh) - var(--top-inset,0px) - var(--nav-height,0px) - var(--persistent-audio-height,0px));min-height:0;padding:16px 24px 12px;overflow:hidden;max-width:1180px}
+.news-reader{height:100%;min-height:0;display:flex;flex-direction:column;gap:12px}
+.news-reader-heading{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;flex-shrink:0;position:relative;z-index:3}
+.news-reader-heading h1{font:600 18px/1.35 Georgia,'Times New Roman',serif;letter-spacing:0;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.news-back,.news-source>summary{min-height:44px;min-width:54px;display:flex;align-items:center;justify-content:center;padding:9px 12px;border:1px solid var(--news-line);border-radius:11px;color:var(--ink);background:#fff;font-size:13px;line-height:1.3;white-space:nowrap}
+.news-source>summary{cursor:pointer;list-style:none}
+.news-source>summary::-webkit-details-marker{display:none}
+.news-source-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:5;width:min(360px,calc(100vw - 28px));max-height:calc(var(--app-height,100dvh) - var(--nav-height,0px) - var(--persistent-audio-height,0px) - 112px);overflow:auto;overscroll-behavior:contain;padding:18px;background:#fff;border:1px solid var(--news-line);border-radius:14px;box-shadow:0 12px 36px #134c301a;color:var(--ink);font-size:12px;line-height:1.6}
+.news-source-panel strong{display:block;font:600 17px/1.4 Georgia,'Times New Roman',serif}
+.news-source-panel p{font-size:12px;margin:10px 0;line-height:1.6}
+.news-source-links{display:flex;gap:8px;flex-wrap:wrap}
+.news-source-links a{display:flex;align-items:center;min-height:44px;padding:8px 10px;border:1px solid var(--news-line);border-radius:9px;color:#216e4b;text-decoration:underline;text-underline-offset:3px}
+.news-panes{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.news-pane{min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#fff;border:1px solid var(--news-line);border-radius:15px;padding:0 16px 16px;scrollbar-width:thin;scroll-padding-top:44px}
+.news-pane>h2{position:sticky;top:0;z-index:1;min-height:37px;display:flex;align-items:center;background:#fff;border-bottom:1px solid #edf3ef;font-size:11px;line-height:1.3;letter-spacing:.3px;color:var(--muted);margin:0 0 8px;padding:9px 0}
+.news-paragraph{margin:0 0 14px}
+.news-paragraph:last-child{margin-bottom:0}
+.news-sentence{display:block;text-align:left;width:100%;min-height:44px;padding:7px 8px;margin:0;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--ink);font:19px/1.6 Georgia,'Times New Roman',serif;letter-spacing:0;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
+.news-sentence:hover{background:#f3f9f5}
+.news-sentence.is-selected{background:var(--news-selected);border-color:#74c69d}
+.news-translation{font-size:15px;line-height:1.8;padding:7px 8px;border:1px solid transparent;border-radius:7px;margin:0;overflow-wrap:anywhere;scroll-margin-top:44px}
+.news-translation.is-selected{background:var(--news-selected);border-color:#74c69d;box-shadow:inset 3px 0 #40916c}
+.news-grammar{border-top:1px solid var(--news-line);margin-top:22px;padding-top:18px}
+.news-grammar>h3{font-size:15px;margin:0 0 14px}
+.news-grammar-item{border:1px solid var(--news-line);border-radius:11px;padding:13px;margin:0 0 10px;background:#fafdfb}
+.news-grammar-item.is-selected{border-color:#74c69d}
+.news-grammar-item h4{font-size:13px;margin:8px 0 4px}
+.news-grammar-item p{font-size:13px;line-height:1.75;margin:0}
+.news-grammar-item .news-grammar-phrase{font:600 17px/1.5 Georgia,'Times New Roman',serif;color:#216e4b;overflow-wrap:anywhere}
+.news-grammar-locate{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:7px 10px;border:1px solid var(--news-line);border-radius:8px;background:#fff;font-size:12px;color:var(--ink)}
+.news-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:760px){
+ body.news-detail #main{padding:10px 12px 10px}
+ .news-reader{gap:9px}
+ .news-reader-heading{gap:8px}
+ .news-reader-heading h1{font-size:15px;line-height:1.4}
+ .news-back,.news-source>summary{padding:8px 10px;min-width:50px;font-size:12px}
+ .news-pane{padding:0 10px 12px;border-radius:12px}
+ .news-sentence{font-size:18px;line-height:1.6;padding:6px}
+ .news-translation{font-size:14px;padding:6px;line-height:1.8}
+ .news-panes{gap:8px}
+ .news-title{font-size:17px;padding:15px}
+}
+@media(max-width:360px){
+ body.news-detail #main{padding:8px}
+ .news-reader-heading{gap:6px}
+ .news-reader-heading h1{font-size:14px}
+ .news-back,.news-source>summary{min-width:46px;padding:8px;font-size:12px}
+ .news-sentence{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){.news-pane{scroll-behavior:auto}}
