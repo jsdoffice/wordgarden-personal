@@ -20,12 +20,14 @@
   function write(){try{const next=JSON.stringify(data);if(next!==encoded){localStorage.setItem(KEY,next);encoded=next;}return true;}catch{return unavailable();}}
   function validRef(row){
     if(!Array.isArray(row))return false;
+    if(row[0]==='n')return row.length===3&&typeof row[1]==='string'&&/^news:[a-z0-9-]+:s[0-9]+$/.test(row[1])&&row[1].length<=180&&typeof row[2]==='string'&&row[2].length>0&&row[2].length<=4000;
     if(row[0]==='r')return row.length===2&&typeof row[1]==='string'&&/^(?:tr\d{4}|everyday-\d{4})$/.test(row[1]);
     if(row[0]==='w'||row[0]==='l')return row.length===3&&typeof row[1]==='string'&&row[1].length>0&&row[1].length<=180&&Number.isInteger(row[2])&&row[2]>=-1&&row[2]<=100;
     return row[0]==='t'&&row.length===5&&typeof row[1]==='string'&&row[1].trim().length>0&&row[1].length<=4000&&typeof row[2]==='string'&&/^[a-z]{2,3}(?:-[a-z0-9]{2,8}){0,2}$/i.test(row[2])&&Number.isFinite(row[3])&&row[3]>=.5&&row[3]<=2&&typeof row[4]==='string'&&row[4].length<=180;
   }
   function readAudio(){try{
     const saved=data.audio;if(!object(saved)||typeof saved.queueId!=='string'||!Number.isInteger(saved.index)||saved.index<0||!['loading','playing','paused','stopped','error'].includes(saved.phase)||saved.panelOpen!==true||!pages.has(saved.sourcePage)||typeof saved.title!=='string'||saved.title.length>160||typeof saved.repeatAll!=='boolean'||typeof saved.pendingAdvance!=='boolean'||![saved.elapsed,saved.duration,saved.currentTime].every(v=>Number.isFinite(v)&&v>=0)||saved.elapsed>86400||saved.duration>86400||!Number.isFinite(saved.rate)||saved.rate<.5||saved.rate>2)return null;
+    if(saved.newsRevision!==undefined&&!/^[a-f0-9]{64}$/.test(saved.newsRevision))return null;
     const raw=localStorage.getItem(QUEUE_KEY);if(!raw||raw.length>3000000)return null;
     const queue=JSON.parse(raw);if(!object(queue)||queue.version!==1||queue.id!==saved.queueId||!Array.isArray(queue.rows)||!queue.rows.length||queue.rows.length>60000||saved.index>=queue.rows.length||!queue.rows.every(validRef))return null;
     queueEncoded=JSON.stringify(queue.rows);queueId=queue.id;

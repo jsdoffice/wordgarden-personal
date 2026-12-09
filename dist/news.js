@@ -3,7 +3,7 @@
   'use strict';
   const KEY='jungboka-news-v1';
   let active=false,turn=0,data=null,request=null,saveTimer=null,surface=0,audioStamp='',lastCueId=null,lastAudio=null;
-  let audioRows=[],audioById=new Map();
+  let audioRows=[],audioById=new Map(),audioReady=false,audioPreparing=null;
   let saved={articleId:null,sentenceId:null,englishTop:0,koreanTop:0,listTop:0,followAudio:true};
   const position=value=>Number.isFinite(value)?Math.max(0,Math.min(10000000,value)):0;
   try {
@@ -39,11 +39,22 @@
   }
   function persist(){clearTimeout(saveTimer);saveTimer=null;capture();write();}
   function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(persist,160);}
+  function prepareAudio(){
+    if(window.NewsAudio?.available?.()){audioReady=true;return Promise.resolve(true);}
+    if(!audioPreparing)audioPreparing=Promise.resolve().then(()=>window.NewsAudio?.load?.()).then(value=>{
+      audioReady=Boolean(value&&window.NewsAudio?.available?.());return audioReady;
+    }).catch(()=>{audioReady=false;return false;}).finally(()=>{audioPreparing=null;});
+    return audioPreparing;
+  }
+  function audioNotice(message){
+    if(typeof window.toast==='function')window.toast(message);
+    const status=main().querySelector('#newsSelectionStatus');if(status)status.textContent=message;
+  }
   async function load(){
     if(data)return data;
-    if(!request)request=fetch('./news-data.json').then(response=>{
+    if(!request)request=Promise.all([fetch('./news-data.json').then(response=>{
       if(!response.ok)throw Error('news data unavailable');return response.json();
-    }).then(value=>{
+    }),prepareAudio()]).then(([value])=>{
       if(!value||!Array.isArray(value.articles)||!value.articles.length)throw Error('news data invalid');
       const ids=new Set();
       for(const article of value.articles){
@@ -58,7 +69,7 @@
       audioRows=[];audioById=new Map();
       for(const article of value.articles)for(const sentence of article.sentences){
         const id='news:'+article.id+':'+sentence.id;
-        const row={id,english:sentence.en,tts:true,lang:'en-US',rate:.92,audioOwnerPage:'news',audioOwnerId:id};
+        const row={id,english:sentence.en,tts:false,lang:'en-US',rate:1,audioOwnerPage:'news',audioOwnerId:id};
         audioRows.push(row);audioById.set(id,{article,sentence,row});
       }
       return value;
@@ -117,6 +128,11 @@
   }
   function startAudio(all){
     if(!data||!window.MenuAudio?.start)return false;
+    if(!audioReady||!window.NewsAudio?.available?.()){
+      audioNotice('뉴스 음원을 준비하고 있어요. 준비 후 듣기를 다시 눌러 주세요.');
+      prepareAudio().then(ready=>audioNotice(ready?'음원이 준비됐어요. 듣기를 눌러 주세요.':'뉴스 음원을 불러오지 못했어요. 인터넷 연결 후 다시 눌러 주세요.'));
+      return false;
+    }
     const article=articleById(saved.articleId),rows=all?audioRows:audioRows.filter(row=>audioById.get(row.id).article.id===article?.id);
     if(!rows.length)return false;
     const at=all?0:Math.max(0,rows.findIndex(row=>audioById.get(row.id).sentence.id===saved.sentenceId));
