@@ -1,0 +1,59 @@
+name: Assemble verified news audio
+
+on:
+  push:
+    branches: [news-audio-build-20261209]
+    paths:
+      - '.audio-build/**'
+      - '.github/workflows/build-news-audio.yml'
+
+permissions: {}
+
+concurrency:
+  group: news-audio-build-20261209
+  cancel-in-progress: false
+
+jobs:
+  assemble:
+    if: github.repository == 'jsdoffice/wordgarden-personal' && github.ref == 'refs/heads/news-audio-build-20261209' && github.event.deleted == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Fetch the exact temporary-branch input and verify the binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_EVENT_NAME" = 'push'
+          test "$GITHUB_REPOSITORY" = 'jsdoffice/wordgarden-personal'
+          test "$GITHUB_REF" = 'refs/heads/news-audio-build-20261209'
+          test "$GITHUB_REF_NAME" = 'news-audio-build-20261209'
+          git clone --filter=blob:none --no-checkout --depth 1 --single-branch --branch "$GITHUB_REF_NAME" "https://github.com/${GITHUB_REPOSITORY}.git" audio-build-repo
+          cd audio-build-repo
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git sparse-checkout init --cone
+          git sparse-checkout set .audio-build
+          git checkout --detach "$GITHUB_SHA"
+          python3 .audio-build/assemble.py
+          test "$(git hash-object dist/audio/news-all-v1.m4a)" = '68e1a2421f0be6e30b98dd017cd44730841e8c27'
+
+      - name: Commit only the verified binary to the temporary branch
+        shell: bash
+        working-directory: audio-build-repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = 'jsdoffice/wordgarden-personal'
+          test "$GITHUB_REF" = 'refs/heads/news-audio-build-20261209'
+          test "$GITHUB_REF_NAME" = 'news-audio-build-20261209'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git hash-object dist/audio/news-all-v1.m4a)" = '68e1a2421f0be6e30b98dd017cd44730841e8c27'
+          gh auth setup-git --hostname github.com
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -- dist/audio/news-all-v1.m4a
+          test "$(git diff --cached --name-only)" = 'dist/audio/news-all-v1.m4a'
+          git commit -m 'Build verified continuous news audio'
+          git push origin 'HEAD:refs/heads/news-audio-build-20261209'

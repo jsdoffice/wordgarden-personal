@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "branch": "news-audio-build-20261209",
+  "output": "dist/audio/news-all-v1.m4a",
+  "bytes": 46035714,
+  "partBytes": 4000000,
+  "sha256": "86febd4e868499a055df6829ef0ad3cf99a7f4b4cd3a0c255aba53ed40e987c7",
+  "gitSha1": "68e1a2421f0be6e30b98dd017cd44730841e8c27",
+  "parts": [
+    {
+      "file": "part-0001.bin",
+      "bytes": 4000000,
+      "sha256": "0ea583afc6702efcddc0e05715892e12f035af3746ce6268991fa7400351267d"
+    },
+    {
+      "file": "part-0002.bin",
+      "bytes": 4000000,
+      "sha256": "3b49513332f392727c7c4ddcdfff98812703d67440e4ba93b8d2d4866740a0f7"
+    },
+    {
+      "file": "part-0003.bin",
+      "bytes": 4000000,
+      "sha256": "fd7a28fe653c097484ec0067927878598d1e1745dde95ea0a79e34c9e8ad5db8"
+    },
+    {
+      "file": "part-0004.bin",
+      "bytes": 4000000,
+      "sha256": "7aa9eb3f01db30aeae89dd8474b3b9221454fb8b4fcdf37d2540adac4617c9d9"
+    },
+    {
+      "file": "part-0005.bin",
+      "bytes": 4000000,
+      "sha256": "26ce7a833e9e4b4e1d8a4d03e54511bc16b68fe99a7259a3e215ca47c2a8cf01"
+    },
+    {
+      "file": "part-0006.bin",
+      "bytes": 4000000,
+      "sha256": "c9724f5be65064704f205c7bb2ef3e49eb6d07afe3032f950eb0ba6d8670f5a4"
+    },
+    {
+      "file": "part-0007.bin",
+      "bytes": 4000000,
+      "sha256": "0dd39bb61f60c58610d7a849e426ef826e48c283eea4991be32e83e825960b93"
+    },
+    {
+      "file": "part-0008.bin",
+      "bytes": 4000000,
+      "sha256": "191ab62ec5250d47b85a0d35519bb8477c5684d75fcf14bd6a7464585389d945"
+    },
+    {
+      "file": "part-0009.bin",
+      "bytes": 4000000,
+      "sha256": "8b6736decb9000095c919cc0ad9bf9d82958565a81ff8dc6699743754bfdb0bd"
+    },
+    {
+      "file": "part-0010.bin",
+      "bytes": 4000000,
+      "sha256": "b300478096d46b148e08f335cfd2a982858e18e5cfe0576ec2f7724a2659d81a"
+    },
+    {
+      "file": "part-0011.bin",
+      "bytes": 4000000,
+      "sha256": "b2012ba5dbe2a4f4d41bed78466d42a7c2aee7756c2b5832d0b7c6dbf867afb9"
+    },
+    {
+      "file": "part-0012.bin",
+      "bytes": 2035714,
+      "sha256": "6a99fb1a4851b71178d8a63c39df196cd3b60feb432d613c2f6dbafb100c4300"
+    }
+  ]
+}
