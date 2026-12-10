@@ -3,7 +3,7 @@
   'use strict';
   const KEYS=Object.freeze({state:'wordgarden-v1',resume:'jungboka-resume-v1',queue:'jungboka-audio-queue-v1',news:'jungboka-news-v1'});
   const TARGET='https://jvoca.onrender.com';
-  const MOVE_READY=false;
+  const MOVE_READY=true;
   const MAX=9000000,encoder=new TextEncoder();
   const pages=new Set(['home','words','everyday','translation','lab','pronunciation','review','news','stats','settings']);
   const readers=new Set(['words','everyday','translation','lab']);
