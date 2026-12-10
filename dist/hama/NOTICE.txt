@@ -1,4 +1,4 @@
-Word Garden phoneme comparison runtime
+jvoca phoneme comparison runtime
 
 Hama / hama-js 1.7.0 by Seongmin Park.
 Source: https://github.com/hamanlp/hama
@@ -8,6 +8,6 @@ The upstream repository LICENSE declares MIT, while npm package metadata and the
 
 Changes: inline original vocabulary JSON in browser.js and tokenizer.js instead of JSON module imports; omit source maps and unused P2G weights. Only the ASR and WASM weights are shipped and they are unchanged. G2P is not used; its weights are omitted. Expected pronunciation comes from prepared Michael narration input and the existing dictionary. SOURCE.json records file hashes.
 
-The Word Garden comparison worker and UI are project additions. No affiliation or endorsement is implied. Hama predicts phonemes, not calibrated human pronunciation grades or lexical stress. Published robust PER is 22.08%; clean LibriSpeech PER is 10.94%. Normal speech may be misrecognized. See https://www.hamanlp.org/blog/hama-v1-7-0-v3-phoneme-asr/ .
+The jvoca comparison worker and UI are project additions. No affiliation or endorsement is implied. Hama predicts phonemes, not calibrated human pronunciation grades or lexical stress. Published robust PER is 22.08%; clean LibriSpeech PER is 10.94%. Normal speech may be misrecognized. See https://www.hamanlp.org/blog/hama-v1-7-0-v3-phoneme-asr/ .
 
 Microphone recordings are processed locally and are not uploaded by this feature. Model files are fetched only from this same static site. No API key, paid API, ChatGPT account integration, analytics event, or third-party speech recognition is used.

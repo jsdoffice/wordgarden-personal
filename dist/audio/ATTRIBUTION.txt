@@ -1,4 +1,4 @@
-Word Garden lesson audio
+jvoca lesson audio
 
 Voice: Joe — US English male synthetic speech (en_US-joe-medium).
 These are computer-generated recordings, not a human performance of the lessons.
@@ -19,6 +19,6 @@ https://creativecommons.org/publicdomain/zero/1.0/
 The Piper voice collection metadata lists MIT; the Joe model card separately
 identifies its dataset as CC0. No Apple system voice recordings or paid speech
 API was used. Naming the contributor identifies the synthetic voice source and
-does not imply endorsement of Word Garden.
+does not imply endorsement of jvoca.
 
 AAC-LC mono, 64 kbps. 50 lessons per track; use translation-audio.json for cues.

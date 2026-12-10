@@ -121,7 +121,7 @@ window.Wordbook = (() => {
     const verbatim=data.sourceUsage==='verbatim'&&(data.examples||[]).some(pair=>pair[0]===english),custom=state.custom.some(row=>keyOf(row.word)===keyOf(word.word)&&row.sentence===english);
     const references=[];
     if(verbatim&&data.sourceUrl)try{const u=new URL(data.sourceUrl);if(u.protocol==='https:'&&!u.username&&!u.password&&['wordnet.princeton.edu','wordnetweb.princeton.edu'].includes(u.hostname))references.push({url:u.href,title:'WordNet 원문 용례',publisher:'Princeton University'});}catch{}
-    return window.SentenceExplanation?.button({english,korean,note:[word.word+' · '+info.meaning,info.pos.join(' · '),verbatim?'Princeton WordNet 원문 용례 · 한국어 번역: 정보카':custom?'직접 추가한 영한 예문입니다.':'정보카에서 작성한 영한 예문입니다.'].filter(Boolean).join('\n'),references},'설명')||'';
+    return window.SentenceExplanation?.button({english,korean,note:[word.word+' · '+info.meaning,info.pos.join(' · '),verbatim?'Princeton WordNet 원문 용례 · 한국어 번역: 정단어':custom?'직접 추가한 영한 예문입니다.':'정단어에서 작성한 영한 예문입니다.'].filter(Boolean).join('\n'),references},'설명')||'';
   }
   function exampleMarkup(word,cardMode) {
     const pairs=examples(word);

@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   if(window.NewsAudio)return;
-  const CONTENT='908832fcb08b3583b445bb5d165b63289a2dd3a9ee9eb26ad8cc9fd374091c15';
+  const CONTENT='452f3b9bf287b6e2539b913dd849da27893018c6efdd6d6fa0d2e361bcc22e68';
   let manifest=null,canonical=null,articleTitles=null,request=null,audio=null,queue=[],cues=[],track=null,index=0,phase='idle',repeat=false,intent=false,message='',pendingTime=null,session=0,playTicket=0,ended=false,oldSessionType=null,ownsSession=false,metadataStamp='';
   const listeners=new Set();
   const number=value=>typeof value==='number'&&Number.isFinite(value);
@@ -61,7 +61,7 @@
     if(!ownsSession||!navigator.mediaSession)return;
     const item=queue[index],cue=cues[index],stamp=track?.src+':'+item?.id+':'+queue.length;
     if(item&&metadataStamp!==stamp&&typeof MediaMetadata==='function')try{
-      navigator.mediaSession.metadata=new MediaMetadata({title:item.english,artist:'정보카 · '+(cues.length===1274?'뉴스 전체':'이 기사')+' · '+(index+1)+'/'+queue.length,album:articleTitles?.get(cue?.articleId)||'뉴스 듣기',artwork:[192,512].map(size=>({src:new URL('icon-'+size+'.png',document.baseURI).href,sizes:size+'x'+size,type:'image/png'}))});
+      navigator.mediaSession.metadata=new MediaMetadata({title:item.english,artist:'정단어 · '+(cues.length===1274?'뉴스 전체':'이 기사')+' · '+(index+1)+'/'+queue.length,album:articleTitles?.get(cue?.articleId)||'뉴스 듣기',artwork:[192,512].map(size=>({src:new URL('icon-'+size+'.png',document.baseURI).href,sizes:size+'x'+size,type:'image/png'}))});
       metadataStamp=stamp;
     }catch{}
     try{navigator.mediaSession.playbackState=phase==='playing'?'playing':phase==='paused'?'paused':'none';}catch{}

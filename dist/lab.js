@@ -65,7 +65,7 @@
     const sources=(item.sources||[]).filter(value=>{
       try { const url=new URL(value.url);return url.protocol==='https:'&&['learnenglish.britishcouncil.org','learnenglishteens.britishcouncil.org','dictionary.cambridge.org'].includes(url.hostname); } catch { return false; }
     });
-    return sources.length ? `<div class="lab-pattern-sources"><span>용법 참고</span>${sources.map(value=>`<a href="${esc(value.url)}" target="_blank" rel="noopener noreferrer">${esc(value.publisher)} · ${esc(value.title)}</a>`).join('')}<small>예문·한국어 설명은 정보카에서 작성했어요.</small></div>` : '';
+    return sources.length ? `<div class="lab-pattern-sources"><span>용법 참고</span>${sources.map(value=>`<a href="${esc(value.url)}" target="_blank" rel="noopener noreferrer">${esc(value.publisher)} · ${esc(value.title)}</a>`).join('')}<small>예문·한국어 설명은 정단어에서 작성했어요.</small></div>` : '';
   }
 
   function miniQuiz(item, section, index) {
@@ -150,7 +150,7 @@
 
   function referenceContent(item){
     const refs=sourcesFor(item);
-    return`${item.note?`<h4>기억하기</h4><p class="lab-reference-note">${highlight(item.note)}</p>`:''}${refs.length?`<h4>용법 참고</h4><div class="lab-reference-links">${refs.map(ref=>`<a href="${esc(ref.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(ref.publisher)}</span>${esc(ref.title)} <span aria-hidden="true">↗</span></a>`).join('')}</div><p class="lab-origin">예문·설명은 정보카에서 작성했어요.</p>`:''}`;
+    return`${item.note?`<h4>기억하기</h4><p class="lab-reference-note">${highlight(item.note)}</p>`:''}${refs.length?`<h4>용법 참고</h4><div class="lab-reference-links">${refs.map(ref=>`<a href="${esc(ref.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(ref.publisher)}</span>${esc(ref.title)} <span aria-hidden="true">↗</span></a>`).join('')}</div><p class="lab-origin">예문·설명은 정단어에서 작성했어요.</p>`:''}`;
   }
 
   function exampleContent(example,index,item){

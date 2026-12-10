@@ -88,7 +88,7 @@
           return [`<span><a href="${esc(url.href)}" target="_blank" rel="noopener noreferrer">${esc(source.title)} ↗</a> · ${esc(source.publisher)}</span>`];
         } catch { return []; }
       });
-      return `<div class="tr-source"><p class="tr-small">${w.sourceUsage==='verbatim'?'VOA 학습 대화의 영어 원문입니다. 한국어 번역과 해설은 정보카에서 작성했습니다.':'표현·용법 참고 자료입니다. 영어 문장과 한국어 번역은 자체 작성했으며, 아래 자료의 인용 원문이나 해당 기관이 검수한 예문은 아닙니다.'}</p>${links.join('')}</div>`;
+      return `<div class="tr-source"><p class="tr-small">${w.sourceUsage==='verbatim'?'VOA 학습 대화의 영어 원문입니다. 한국어 번역과 해설은 정단어에서 작성했습니다.':'표현·용법 참고 자료입니다. 영어 문장과 한국어 번역은 자체 작성했으며, 아래 자료의 인용 원문이나 해당 기관이 검수한 예문은 아닙니다.'}</p>${links.join('')}</div>`;
     }
     const s = w?.source; if (!s?.url) return '';
     let url; try { url = new URL(s.url); } catch { return ''; }
@@ -99,7 +99,7 @@
   function sentenceExplanation(w, extraNote='') {
     const refs=isEveryday(w)?(w.sourceIds||[]).map(id=>(window.EVERYDAY_SOURCES||[]).find(ref=>ref.id===id)).filter(Boolean):w.source?[{...w.source,publisher:'VOA Learning English'}]:[];
     const references=refs.filter(ref=>{try{const u=new URL(ref.url);return u.protocol==='https:'&&!u.username&&!u.password&&['learnenglish.britishcouncil.org','learnenglishteens.britishcouncil.org','dictionary.cambridge.org','americanenglish.state.gov','www.americanenglish.org','americanenglish.org','learningenglish.voanews.com'].includes(u.hostname);}catch{return false;}});
-    const origin=isEveryday(w)?(w.sourceUsage==='verbatim'?'VOA 학습 대화 원문 · 한국어 번역과 해설: 정보카':'영어 예문·번역은 자체 작성했습니다. 공식 자료는 용법 참고용이며 해당 기관이 검수한 예문은 아닙니다.'):[w.source?.author,w.source?.date?.slice(0,10)].filter(Boolean).join(' · ');
+    const origin=isEveryday(w)?(w.sourceUsage==='verbatim'?'VOA 학습 대화 원문 · 한국어 번역과 해설: 정단어':'영어 예문·번역은 자체 작성했습니다. 공식 자료는 용법 참고용이며 해당 기관이 검수한 예문은 아닙니다.'):[w.source?.author,w.source?.date?.slice(0,10)].filter(Boolean).join(' · ');
     return window.SentenceExplanation?.button({english:w.english,korean:w.korean||'',note:[w.grammar,w.note,extraNote,origin].filter(Boolean).join('\n'),references})||'';
   }
   const defaultMode = () => window.SentencePractice?.getMode() || 'cards';
@@ -506,7 +506,7 @@
       clearInterval(interval); interval = setInterval(tick, 70);
       updatePlayer();
       if ('mediaSession' in navigator) {
-        if (typeof MediaMetadata === 'function') navigator.mediaSession.metadata = new MediaMetadata({title:current().english,artist:'정보카 · Michael · 미국 영어',album:collectionFor(current()) === 'everyday' ? `생활영어 ${fmt((window.EVERYDAY_BANK||[]).length)}문장` : 'VOA 원문 번역 3,000문장'});
+        if (typeof MediaMetadata === 'function') navigator.mediaSession.metadata = new MediaMetadata({title:current().english,artist:'정단어 · Michael · 미국 영어',album:collectionFor(current()) === 'everyday' ? `생활영어 ${fmt((window.EVERYDAY_BANK||[]).length)}문장` : 'VOA 원문 번역 3,000문장'});
         for (const [name, action] of [['play', () => TranslationAudio.resume()], ['pause', () => TranslationAudio.pause()], ['nexttrack', () => TranslationAudio.step(1)], ['previoustrack', () => TranslationAudio.step(-1)]]) { try { navigator.mediaSession.setActionHandler(name, action); } catch {} }
       }
     } catch (error) {

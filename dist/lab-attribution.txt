@@ -28,5 +28,5 @@ CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
 
 2026-10-30 additive content expansion
 Dictionary additions: Open English-Korean Dictionary, https://github.com/jhseo1211/open-english-korean-dict, CC BY-SA 4.0. Selected entries, corrected meanings and adapted fields; existing records preserved.
-New vocabulary examples: 1,030 original Word Garden sentences with meanings matched to their context. Per-entry provenance: lab-example-sources.json. The original library retains its previously attributed Tatoeba CC0 examples.
+New vocabulary examples: 1,030 original jvoca sentences with meanings matched to their context. Per-entry provenance: lab-example-sources.json. The original library retains its previously attributed Tatoeba CC0 examples.
 Additional idioms, phrasal-verb examples, TOEIC-style exercises and 5-form examples are original learning material created for this application, not reproduced official test questions. TOEIC is a trademark of ETS; this independent app is not affiliated with ETS.

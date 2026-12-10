@@ -101,7 +101,7 @@
     if(!P.item)return '';
     const item=P.item,refs=P.mode==='everyday'?(item.sourceIds||[]).map(id=>(window.EVERYDAY_SOURCES||[]).find(ref=>ref.id===id)).filter(Boolean):item.source?[{...item.source,publisher:'VOA Learning English'}]:[];
     const references=refs.filter(ref=>{try{const u=new URL(ref.url);return u.protocol==='https:'&&!u.username&&!u.password&&['learningenglish.voanews.com','learnenglish.britishcouncil.org','learnenglishteens.britishcouncil.org','dictionary.cambridge.org','americanenglish.state.gov','www.americanenglish.org','americanenglish.org'].includes(u.hostname);}catch{return false;}});
-    const origin=P.mode==='everyday'?(item.sourceUsage==='verbatim'?'VOA 학습 대화 원문 · 한국어 번역: 정보카':'자체 작성한 생활영어 예문·번역입니다. 공식 자료는 용법 참고용이에요.'):[item.source?.author,item.source?.date?.slice(0,10)].filter(Boolean).join(' · ');
+    const origin=P.mode==='everyday'?(item.sourceUsage==='verbatim'?'VOA 학습 대화 원문 · 한국어 번역: 정단어':'자체 작성한 생활영어 예문·번역입니다. 공식 자료는 용법 참고용이에요.'):[item.source?.author,item.source?.date?.slice(0,10)].filter(Boolean).join(' · ');
     return window.SentenceExplanation?.button({english:currentText(),korean:P.mode==='word'?item.meaning||'':item.korean||'',note:[item.grammar,item.note,origin].filter(Boolean).join('\n'),references})||'';
   }
   function renderCategories(){$('pronCategory').innerHTML='<option value="">모든 주제</option>'+[...new Set(pool().map(categoryOf))].sort((a,b)=>a.localeCompare(b,'ko')).map(c=>`<option value="${html(c)}">${html(c)}</option>`).join('');}

@@ -1,4 +1,4 @@
-Word Garden current lesson audio — Kokoro v5
+jvoca current lesson audio — Kokoro v5
 
 Voice: Michael (am_michael), American English male synthetic speech.
 Engine/model: Kokoro-82M v1.0 via kokoro-onnx 0.6.1.

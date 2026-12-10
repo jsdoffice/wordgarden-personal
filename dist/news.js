@@ -178,7 +178,7 @@
     body.append(node('strong',{text:article.title,lang:'en'}));
     if(article.titleKo)body.append(node('p',{text:article.titleKo}));
     body.append(node('p',{text:[article.author,article.source,String(article.publishedAt||'').slice(0,10)].filter(Boolean).join(' · ')}));
-    body.append(node('p',{text:'한국어는 정보카에서 번역했습니다. 원문의 의미와 논지는 저자의 견해입니다.'}));
+    body.append(node('p',{text:'한국어는 정단어에서 번역했습니다. 원문의 의미와 논지는 저자의 견해입니다.'}));
     const links=node('div',{class:'news-source-links'},[
       node('a',{href:sourceURL(article.url),target:'_blank',rel:'noopener noreferrer',text:'LSE 원문 열기'}),
       node('a',{href:'https://creativecommons.org/licenses/by/4.0/',target:'_blank',rel:'noopener noreferrer',text:'CC BY 4.0'})

@@ -1,4 +1,4 @@
-/* Word Garden: a focused, high-contrast language-learning interface. */
+/* jvoca: a focused, high-contrast language-learning interface. */
 :root{--accent:#263cff;--green:#263cff;--lime:#e9edff;--ink:#171923;--muted:#676c7b;--border:#e7e9ef;--paper:#f7f8fc}
 body{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;letter-spacing:-.2px}
 button,input,select,textarea{font-family:inherit}button{touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #7280ff;outline-offset:4px}

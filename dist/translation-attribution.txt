@@ -1,11 +1,11 @@
-WORD GARDEN — VOA ORIGINAL SENTENCES
+jvoca — VOA ORIGINAL SENTENCES
 Edition: 2026-11-02-voa-700-v4
 
 English text: VOA Learning English (Voice of America).
 All 3,000 English answers are excerpts from 700 original VOA articles. Only whitespace,
 HTML entities, and typographic quotation marks are normalized; wording is retained.
 The Korean questions, topic labels, grammar notes, and exercise selection were
-prepared for Word Garden and are not official VOA translations or teaching material.
+prepared for jvoca and are not official VOA translations or teaching material.
 
 VOA describes its original Learning English material as public domain and requires
 credit. This edition excludes third-party agency copy (including AP, Reuters, and
