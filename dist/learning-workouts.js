@@ -257,6 +257,15 @@ window.LearningWorkouts = (() => {
     const choices=choice?shuffle([...new Set(item.choices.map(String))],item.id+':'+(progressFor(item).attempts||0)):[];
     main().innerHTML=`<section class="lw-workspace lw-quiz" data-lw-token="${token}" data-lw-id="${esc(item.id)}"><div class="lw-toolbar"><button type="button" class="secondary" id="lwExit" aria-label="연습 끝내기">닫기</button><strong>${esc(hooks.title||TYPE[type]||'학습')}</strong><span>${hooks.position||1} / ${hooks.total||1}</span></div><div class="lw-body"><div class="lw-meta"><span>${esc(FOCUS[focusOf(item)])}</span><span>${newsWord?'단어 익히기':choice?'보기 선택':dictation?'듣고 입력':'직접 입력'}</span></div>${question}${newsWord?'':`${!choice?'<p class="lw-answer-note">모범 답안과 비교해요.</p>':''}<form id="lwForm">${choice?`<div class="lw-choices" role="group" aria-label="정답 보기">${choices.map((value,index)=>`<button type="button" class="secondary" data-lw-choice="${index}" aria-pressed="false" lang="${item.choiceLanguage==='ko'||type==='newsMeaning'?'ko':'en'}">${esc(value)}</button>`).join('')}</div>`:`<label class="lw-answer-label" for="lwAnswer">${dictation&&item.dictationMode==='gap'||type==='personal'&&item.answer?'영어 단어':'영어 문장'}</label><textarea id="lwAnswer" rows="3" maxlength="2000" lang="en" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="영어로 입력하세요"></textarea>`}<div class="lw-form-actions"><button type="submit" class="primary" id="lwSubmit">정답 확인</button><button type="button" class="secondary" id="lwSkip">정답 보기</button></div></form>`}<p class="lw-status" role="status" id="lwStatus"></p><div class="lw-feedback" id="lwFeedback" hidden></div></div><div class="lw-actions" ${newsWord?'':'hidden'} id="lwNextActions"><button type="button" class="primary" id="lwNext">${hooks.last?'결과 보기':'다음'}</button></div></section>`;
     const root=main().querySelector('.lw-quiz');
+    // Keep Safari's keyboard layout stable until the intended button click runs.
+    // A successful grade blurs the answer explicitly after its single atomic save.
+    const keepAnswerFocus=event=>{
+      if(!isCurrent()||event.isPrimary===false||event.button>0||!document.body.classList.contains('keyboard-open'))return;
+      const input=document.activeElement,button=event.target?.closest?.('button');
+      if(input?.id==='lwAnswer'&&!input.disabled&&root.contains(input)&&button&&!button.disabled&&root.contains(button)&&event.cancelable)event.preventDefault();
+    };
+    root.addEventListener('pointerdown',keepAnswerFocus,true);
+    root.addEventListener('mousedown',keepAnswerFocus,true);
     root.querySelector('#lwExit').onclick=()=>{if(!isCurrent())return;if(hooks.onExit)hooks.onExit();else exit(hooks.returnPage||hubReturn);};
     root.querySelector('#lwNext').onclick=()=>{if(isCurrent()&&(answered||newsWord)){ctx().audioStop?.();hooks.onNext?.();}};
     let audioRequest=0;
