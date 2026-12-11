@@ -12,7 +12,7 @@ window.LearningWorkouts = (() => {
   const state=()=>ctx().getState?.()||{};
   function data(){const value=state().workouts;return{version:1,progress:{...(value?.progress||{})},attempts:Array.isArray(value?.attempts)?value.attempts.filter(row=>row&&typeof row==='object'&&typeof row.id==='string'&&typeof row.correct==='boolean'&&Number.isFinite(row.at)).slice(-500):[],newsLessons:{...(value?.newsLessons||{})},settings:{dictationMode:'gap',level:0,...value?.settings}};}
   function persist(next){try{const commit=ctx().commit;return typeof commit==='function'&&commit({...state(),workouts:next})!==false;}catch{return false;}}
-  const main=()=>document.querySelector('#main');
+  const main=()=>typeof document==='undefined'?null:document?.querySelector?.('#main');
   const hash=text=>{let n=2166136261;for(const c of String(text))n=Math.imul(n^c.codePointAt(0),16777619);return(n>>>0).toString(36);};
   const goal=()=>Math.max(1,Math.min(30,Number(ctx().goal?.())||10));
   const progressFor=item=>data().progress[item.id]||{};
@@ -135,9 +135,14 @@ window.LearningWorkouts = (() => {
     const root=main().querySelector('.lw-quiz');
     root.querySelector('#lwExit').onclick=()=>{if(!isCurrent())return;if(hooks.onExit)hooks.onExit();else exit(hooks.returnPage||hubReturn);};
     root.querySelector('#lwNext').onclick=()=>{if(isCurrent()&&(answered||newsWord)){ctx().audioStop?.();hooks.onNext?.();}};
-    const play=()=>{if(!isCurrent())return;const failed=()=>{if(isCurrent())root.querySelector('#lwStatus').textContent='음성을 재생하지 못했어요. 다시 눌러 주세요.';};try{const context=ctx(),result=typeof context.audioPlay==='function'?context.audioPlay(item.sourceItem||item):context.speak?.(item.english);Promise.resolve(result).then(value=>{if(value===false)failed();}).catch(failed);}catch{failed();}};
+    let audioRequest=0;
+    const play=()=>{
+      if(!isCurrent())return;const request=++audioRequest;root.querySelector('#lwStatus').textContent='음성을 준비하고 있어요…';
+      try{const result=typeof ctx().audioPlay==='function'?ctx().audioPlay(item.sourceItem||item):ctx().speak?.(item.english);Promise.resolve(result).then(ok=>{if(isCurrent()&&request===audioRequest)root.querySelector('#lwStatus').textContent=ok===false?'음성을 재생하지 못했어요. 다시 눌러 주세요.':'음성 재생을 시작했어요.';}).catch(()=>{if(isCurrent()&&request===audioRequest)root.querySelector('#lwStatus').textContent='음성을 재생하지 못했어요. 다시 눌러 주세요.';});}
+      catch{if(isCurrent()&&request===audioRequest)root.querySelector('#lwStatus').textContent='음성을 재생하지 못했어요. 다시 눌러 주세요.';}
+    };
     if(newsWord){root.querySelector('#lwSaveWord').onclick=()=>{if(!isCurrent())return;const result=window.PersonalVocabulary?.add?.({word:item.word,sentence:item.english,translation:item.korean});root.querySelector('#lwStatus').textContent=result?.ok?(result.duplicate?'이미 저장한 단어예요.':'내 단어장에 저장했어요.'):result?.error||'단어를 저장하지 못했어요.';};return;}
-    root.querySelector('#lwListen')?.addEventListener('click',play);root.querySelector('#lwAudioStop')?.addEventListener('click',()=>{if(isCurrent())ctx().audioStop?.();});
+    root.querySelector('#lwListen')?.addEventListener('click',play);root.querySelector('#lwAudioStop')?.addEventListener('click',()=>{if(isCurrent()){++audioRequest;ctx().audioStop?.();root.querySelector('#lwStatus').textContent='음성을 정지했어요.';}});
     root.querySelectorAll('[data-lw-choice]').forEach(button=>button.onclick=()=>{if(!isCurrent()||answered)return;selected=choices[Number(button.dataset.lwChoice)];root.querySelectorAll('[data-lw-choice]').forEach(row=>row.setAttribute('aria-pressed',String(row===button)));});
     function submit(skipped=false){
       if(!isCurrent()||answered)return;
