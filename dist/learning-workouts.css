@@ -75,3 +75,21 @@ body.learning-workouts-mode .main-wrap{padding-bottom:0}body.learning-workouts-m
 .lw-listen-controls{display:flex;gap:8px;margin:16px 0}.lw-listen-controls>button{flex:1}.lw-answer-note{font-size:12px;color:var(--muted,#67756b);margin:8px 0}
 
 body.has-audio-player.learning-workouts-mode main{height:calc(var(--app-height,100dvh) - var(--top-inset,0px) - var(--nav-height,0px) - var(--persistent-audio-height,0px));padding-bottom:18px}
+/* The keyboard has its own visual viewport on iPhone. Keep the answer and
+   submit controls inside it without changing the normal, flowing practice UI. */
+@media(max-width:760px){
+ body.keyboard-open.learning-workouts-mode{--nav-height:0px;overflow:hidden}
+ body.keyboard-open.learning-workouts-mode aside{display:none}
+ body.keyboard-open.learning-workouts-mode .app{position:fixed;top:var(--viewport-top,0px);left:0;width:100%;height:var(--app-height,100dvh);min-height:0;overflow:hidden}
+ body.keyboard-open.learning-workouts-mode main{padding:8px 12px;scroll-padding:10px;overflow-y:auto}
+ body.keyboard-open.learning-workouts-mode .lw-quiz>.lw-body{padding:10px}
+ body.keyboard-open.learning-workouts-mode .lw-toolbar{margin-bottom:8px}
+ body.keyboard-open.learning-workouts-mode .lw-meta,body.keyboard-open.learning-workouts-mode .lw-answer-note{display:none}
+ body.keyboard-open.learning-workouts-mode .lw-answer-label{margin:8px 0 4px;font-size:12px;line-height:1.3}
+ body.keyboard-open.learning-workouts-mode #lwAnswer{height:64px;min-height:64px;max-height:90px;margin-top:0;padding:8px;font-size:17px;line-height:1.4;resize:none}
+ body.keyboard-open.learning-workouts-mode .lw-form-actions{margin:8px 0 0}
+}
+.lw-confusion-card{margin:12px 0;padding:16px}
+.lw-confusion-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border-bottom:1px solid var(--lw-border);padding-bottom:12px;margin-bottom:12px}
+.lw-confusion-pair p{margin:0}.lw-confusion-pair small{display:block;font-size:12px;color:var(--muted,#67756b)}.lw-confusion-pair strong{display:block;font-size:22px;overflow-wrap:anywhere}
+.lw-focus-grid>button[aria-pressed=true]{border-color:#317b50;background:#e9f5ee;font-weight:650}

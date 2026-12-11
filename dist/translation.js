@@ -324,7 +324,7 @@
       const text = selected.map(id => source[id].word).join(' ');
       const ok = !skipped && accepts(w, text);
       submitted = true;
-      if (!recordLearning(w, ok)) { submitted = false; return; }
+      if (!recordLearning(w, ok,{answer:text,skipped})) { submitted = false; return; }
       clearCompleteCardFit();
       s.answered = true;lockLessonMethods();closeCardHelp();document.querySelector('#tr-help-toggle').disabled=true;
       document.querySelectorAll('.tr-question button').forEach(b => b.disabled = true);
@@ -384,7 +384,7 @@
       const recordedDay = dayKey();
       const ok = !skipped && acceptsTyped(w, value);
       submitted = true;
-      if (!recordLearning(w, ok)) { submitted = false; return; }
+      if (!recordLearning(w, ok,{answer:value,skipped})) { submitted = false; return; }
       s.answered = true;lockLessonMethods();saveDraft();
       const recordedProgress = state.progress[w.id], recordedHistory = state.history[recordedDay];
       document.querySelector('#tr-typing-form').hidden = true;

@@ -42,14 +42,22 @@ window.WorkoutAudio = (() => {
       if(!/^audio\/[a-zA-Z0-9_-]+\.m4a$/.test(clip.src)||!Number.isFinite(clip.start)||!Number.isFinite(clip.end)||clip.end<=clip.start)throw Error('Invalid clip');
       if(!audio){audio=new Audio();audio.preload='auto';}
       const current=audio;current.src=clip.src;current.load();
-      let positioning=true;
+      let positioning=true,started=false,mediaError=false;
       const position=()=>{if(token!==run)return;try{current.currentTime=clip.start;positioning=false;}catch{}};
       if(current.readyState>=1)position();else current.onloadedmetadata=position;
       current.onended=()=>{if(token===run)stop();};
-      current.onerror=()=>{if(token===run){stop();device(text,run);}};
+      current.onerror=()=>{
+        if(token!==run)return;
+        mediaError=true;
+        // Before play settles, let its result report the fallback to the caller.
+        // A later streaming error needs an immediate switch to the device voice.
+        if(started){stop();device(text,run);}
+      };
       timer=setInterval(()=>{if(token!==run)return;if(!positioning&&current.currentTime>=clip.end-.025)stop();},35);
       await current.play();
       if(token!==run)return false;
+      if(mediaError){stop();return device(text,run);}
+      started=true;
       if(positioning&&current.readyState>=1)position();return true;
     }catch{if(token!==run)return false;stop();return device(text,run);}
   }

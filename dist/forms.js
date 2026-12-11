@@ -87,7 +87,7 @@
       if (!skipped && !value) { toast('정답을 입력하거나 ‘잘 모르겠어요’를 눌러 주세요.');return false; }
       const ok = !skipped && normal(value) === normal(item.word);
       submitted = true;
-      if (!recordLearning(item,ok)) { submitted = false;return false; }
+      if (!recordLearning(item,ok,{answer:value,skipped})) { submitted = false;return false; }
       document.activeElement?.blur?.();
       document.querySelector('.word-gap-quiz').classList.add('is-answered');
       document.querySelector('#answerForm').hidden = true;

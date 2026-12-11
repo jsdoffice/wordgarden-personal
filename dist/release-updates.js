@@ -2,13 +2,13 @@
 (() => {
   'use strict';
   if (window.AppUpdates) return;
-  const release=document.documentElement?.dataset.release||'v74-learning-workouts-final-20261211';
+  const release=document.documentElement?.dataset.release||'v75-confusion-iphone-20261211';
   let seenController=Boolean(navigator.serviceWorker?.controller);
   let registration=null,pending=false,reloading=false,checking=false,lastCheck=0,phase='idle',detail='',failures=0;
   const watched=new WeakSet();
   function safe(){
     if(document.querySelector('dialog[open]')||window.MenuAudio?.getState?.().panelOpen)return false;
-    if(document.body.classList.contains('lesson-mode')||document.body.classList.contains('menu-audio-playing')||window.TranslationAudio?.playing||window.speechSynthesis?.speaking)return false;
+    if(document.body.classList.contains('lesson-mode')||document.body.classList.contains('learning-workouts-mode')||document.body.classList.contains('menu-audio-playing')||window.TranslationAudio?.playing||window.speechSynthesis?.speaking)return false;
     const stop=document.getElementById('pronStop'),cancel=document.getElementById('pronCancel'),recording=document.getElementById('pronRecording');
     if(stop&&!stop.disabled&&!stop.hidden||cancel&&!cancel.hidden||recording&&!recording.paused&&!recording.ended)return false;
     const focused=document.activeElement;

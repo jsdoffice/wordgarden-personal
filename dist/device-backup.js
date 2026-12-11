@@ -15,6 +15,31 @@
     if(!v||typeof v!=='object')return;
     for(const k of Object.keys(v)){must(!['__proto__','prototype','constructor'].includes(k));safeTree(v[k]);}
   }
+  function confusionsValid(rows,focus){
+    const text=(value,max,required=false)=>typeof value==='string'&&value.length<=max&&(!required||value.trim().length>0);
+    const count=(value,min=0)=>Number.isSafeInteger(value)&&value>=min&&value<=10000000;
+    const time=value=>number(value)&&value>=0&&value<=8640000000000000;
+    const phrase=value=>text(value,80,true)&&value.trim().split(/\s+/).length<=4&&/\p{Script=Latin}/u.test(value);
+    const kinds=new Set(['transform','personal','dictation','collocation','legacy','newsTranslation']);
+    must(object(rows)&&Object.keys(rows).length<=200);
+    for(const [id,row]of Object.entries(rows)){
+      must(/^cf:[a-z0-9]+$/.test(id)&&id.length<=180&&object(row)&&row.id===id&&phrase(row.wrong)&&phrase(row.correct)&&focus.has(row.focus));
+      must(count(row.occurrences,1)&&time(row.createdAt)&&time(row.lastWrongAt)&&count(row.reviewAttempts)&&count(row.reviewCorrect)&&row.reviewCorrect<=row.reviewAttempts&&time(row.lastReviewAt)&&time(row.due)&&typeof row.lastReviewWrong==='boolean');
+      must(Array.isArray(row.contexts)&&row.contexts.length>0&&row.contexts.length<=3);
+      const keys=new Set();let retained=0;
+      for(const c of row.contexts){
+        must(object(c)&&text(c.key,180,true)&&/^cx:[a-z0-9]+$/.test(c.key)&&!keys.has(c.key));keys.add(c.key);
+        if(c.queueSourceId!==undefined)must(text(c.queueSourceId,180,true));
+        must(text(c.sourceId,180,true)&&text(c.sourceWordId,180)&&text(c.sourceWord,60)&&kinds.has(c.sourceKind)&&text(c.english,2000,true)&&text(c.korean,2000)&&text(c.question,2000,true)&&text(c.sourceAnswer,2000,true)&&text(c.submittedAnswer,2000,true)&&text(c.explanation,2000)&&Number.isInteger(c.level)&&c.level>=1&&c.level<=5&&time(c.capturedAt)&&count(c.count,1));
+        retained+=c.count;must(Array.isArray(c.sourceRefs)&&c.sourceRefs.length<=8);
+        for(const ref of c.sourceRefs){
+          must(object(ref)&&text(ref.url,2048,true)&&text(ref.publisher,120)&&text(ref.name,240)&&text(ref.usage,240));
+          let url;try{url=new URL(ref.url);}catch{must(false);}must(url.protocol==='https:'&&!url.username&&!url.password);
+        }
+      }
+      must(retained<=row.occurrences);
+    }
+  }
   function stateValid(d){
     must(object(d)&&Array.isArray(d.custom)&&object(d.progress)&&object(d.history)&&[5,10,15,20].includes(d.goal)&&typeof d.sound==='boolean');
     must(bytes(d)<=5000000);safeTree(d);
@@ -27,7 +52,9 @@
       must(['gap','full'].includes(w.settings.dictationMode)&&Number.isInteger(w.settings.level)&&w.settings.level>=0&&w.settings.level<=5);
       for(const [id,p]of Object.entries(w.progress))must(id.length>0&&id.length<=240&&object(p)&&Number.isInteger(p.attempts)&&p.attempts>=1&&Number.isInteger(p.correct)&&p.correct>=0&&p.correct<=p.attempts&&typeof p.lastWrong==='boolean'&&number(p.lastAttempt)&&p.lastAttempt>=0&&number(p.due)&&p.due>=0&&Number.isInteger(p.streak)&&p.streak>=0&&focus.has(p.focus)&&typeof p.kind==='string'&&p.kind.length<=40);
       for(const a of w.attempts)must(object(a)&&typeof a.id==='string'&&a.id.length>0&&a.id.length<=240&&focus.has(a.focus)&&typeof a.kind==='string'&&a.kind.length<=40&&typeof a.correct==='boolean'&&number(a.at)&&a.at>=0);
+      for(const a of w.attempts)if(a.confusionId!==undefined||a.confusionContextKey!==undefined)must(typeof a.confusionId==='string'&&a.confusionId.length<=180&&/^cf:[a-z0-9]+$/.test(a.confusionId)&&typeof a.confusionContextKey==='string'&&a.confusionContextKey.length<=180&&/^cx:[a-z0-9]+$/.test(a.confusionContextKey));
       for(const [id,n]of Object.entries(w.newsLessons))must(id.length>0&&id.length<=180&&object(n)&&number(n.completedAt)&&n.completedAt>=0&&Number.isInteger(n.correct)&&Number.isInteger(n.graded)&&Number.isInteger(n.steps)&&n.correct>=0&&n.correct<=n.graded&&n.graded<=n.steps&&n.steps<=100);
+      if(w.confusions!==undefined)confusionsValid(w.confusions,focus);
     }
     for(const w of d.custom)must(object(w)&&typeof w.id==='string'&&w.id.startsWith('c')&&['word','meaning','sentence','translation','category'].every(k=>typeof w[k]==='string')&&w.word.trim()&&w.word.length<=60);
     for(const p of Object.values(d.progress))must(object(p)&&Number.isInteger(p.level)&&p.level>=0&&p.level<=7&&[p.due,p.attempts,p.correct].every(number)&&p.correct<=p.attempts&&p.correct>=0);
