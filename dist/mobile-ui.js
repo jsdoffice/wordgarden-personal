@@ -3,6 +3,16 @@
   'use strict';
   let editingHeight = 0;
   const editable = () => document.activeElement?.matches?.('input:not([type="checkbox"]):not([type="radio"]),textarea,[contenteditable="true"]');
+  // On iPhone a button taking focus can close the keyboard and move the lesson
+  // before its click is delivered. Existing submit handlers blur after saving.
+  const keepLessonAnswerFocus=event=>{
+    if(event.isPrimary===false||event.button>0||!event.cancelable||!document.body.classList.contains('keyboard-open'))return;
+    const input=document.activeElement,button=event.target?.closest?.('button'),quiz=input?.closest?.('.quiz');
+    if(!quiz||quiz.classList.contains('lw-quiz')||!document.querySelector('#main')?.contains(quiz)||!input.matches('input:not([type="checkbox"]):not([type="radio"]),textarea')||input.disabled||input.readOnly||!button||button.disabled||button.closest('.quiz')!==quiz)return;
+    event.preventDefault();
+  };
+  document.addEventListener('pointerdown',keepLessonAnswerFocus,true);
+  document.addEventListener('mousedown',keepLessonAnswerFocus,true);
   function viewport() {
     const height = window.visualViewport?.height || window.innerHeight;
     document.documentElement.style.setProperty('--app-height', `${Math.round(height)}px`);

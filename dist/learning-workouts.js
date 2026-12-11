@@ -239,6 +239,29 @@ window.LearningWorkouts = (() => {
     }
     return out;
   }
+  function dueItems(){
+    const snapshot=data(),now=Date.now(),selectedLevel=Number(state().sentenceLevel)||0,regularKinds=new Set(['transform','personal','collocation','dictation']);
+    const ids=new Set(),kinds=new Set();for(const [id,row]of Object.entries(snapshot.progress))if(row&&regularKinds.has(row.kind)&&Number(row.attempts)>0&&Number.isFinite(row.due)&&row.due<=now){ids.add(id);kinds.add(row.kind);}
+    const hasDuePair=Object.values(snapshot.confusions).some(row=>row&&Number.isFinite(row.due)&&row.due<=now&&Array.isArray(row.contexts));
+    // Badges normally need no source-bank work. Even an orphaned pair is checked
+    // against its live contexts before a large dictation bank is constructed.
+    if(!ids.size&&!hasDuePair)return[];
+    const pairs=hasDuePair?confusionItems(selectedLevel).filter(item=>item.due<=now):[],bank=window.WORKOUT_DATA||{},regular=[];
+    if(kinds.has('transform'))regular.push(...(bank.transforms||[]).map(item=>asWork(item,'transform')));
+    if(kinds.has('collocation'))regular.push(...(bank.collocations||[]).map(item=>asWork(item,'collocation')));
+    if(kinds.has('personal'))regular.push(...personalItems());
+    if(kinds.has('dictation')){const modes=new Set([...ids].filter(id=>id.startsWith('lw:dictation:')).map(id=>id.endsWith(':full')?'full':'gap'));for(const mode of modes)regular.push(...dictationItems(mode));}
+    const eligible=regular.filter(item=>ids.has(item.id)&&(item.workoutType==='personal'||levelAllowed(item,selectedLevel)));
+    eligible.sort((a,b)=>{const pa=snapshot.progress[a.id]||{},pb=snapshot.progress[b.id]||{},wrongA=Math.max(0,(pa.attempts||0)-(pa.correct||0)),wrongB=Math.max(0,(pb.attempts||0)-(pb.correct||0));return wrongB-wrongA||Number(Boolean(pb.lastWrong))-Number(Boolean(pa.lastWrong))||(pa.due||0)-(pb.due||0)||(pb.lastWrong?pb.lastAttempt||0:0)-(pa.lastWrong?pa.lastAttempt||0:0)||String(a.id).localeCompare(String(b.id));});
+    const seen=new Set(),seenEnglish=new Set();return[...pairs,...eligible].filter(item=>{const key=String(item.sourceId||item.sourceWordId||item.id),english=normal(item.english);if(seen.has(key)||seenEnglish.has(english))return false;seen.add(key);seenEnglish.add(english);return true;});
+  }
+  function reviewItems(legacy=[]){
+    // Preserve each legacy card/typing record. Only additional representations
+    // of their source are omitted from this review pass.
+    const progress=state().progress||{},original=(Array.isArray(legacy)?legacy:[]).slice().sort((a,b)=>(progress[a.id]?.due||0)-(progress[b.id]?.due||0)),sources=new Set(original.map(item=>String(item.sourceId||item.id))),texts=new Set(original.map(item=>normal(item.english||item.sentence||'')).filter(Boolean));
+    const extra=dueItems().filter(item=>!sources.has(String(item.sourceId||item.sourceWordId||item.id))&&!texts.has(normal(item.english)));
+    return[...extra,...original];
+  }
   function prepare(){ctx().prepare?.();window.MobileUI?.homeMode?.(false);window.MobileUI?.lessonMode?.(false);window.MobileUI?.cardMode?.(false);document.body.classList.add('learning-workouts-mode');}
   function stop(){serial++;activeRun=null;ctx().audioStop?.();window.SentenceWords?.close?.();document.body.classList.remove('learning-workouts-mode');}
   function exit(returnPage=hubReturn){stop();ctx().show?.(returnPage||'home');}
@@ -329,5 +352,5 @@ window.LearningWorkouts = (() => {
     for(const item of [...(plan.translations||[]),...(plan.comprehension||[])])items.push(asWork({...item,sourceRefs:[source]},item.kind==='newsMeaning'?'newsMeaning':'newsTranslation'));
     run(items,{returnPage:'news',title:'뉴스 미니 수업',article});
   }
-  return Object.freeze({openHub,openPersonal,openWeakness,openTransforms,openConfusions,confusionItems,deriveConfusion,todayItems,renderItem,run,runNews,stop,record,observeLegacy,correctLegacy,catalog,weaknessSummary,personalItems,dictationItems,accepted,focusOf});
+  return Object.freeze({openHub,openPersonal,openWeakness,openTransforms,openConfusions,confusionItems,deriveConfusion,todayItems,dueItems,reviewItems,renderItem,run,runNews,stop,record,observeLegacy,correctLegacy,catalog,weaknessSummary,personalItems,dictationItems,accepted,focusOf});
 })();
