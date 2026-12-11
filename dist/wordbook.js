@@ -5,8 +5,8 @@ window.Wordbook = (() => {
   const icons={search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',list:'<path d="M8 6h12M8 12h12M8 18h12M3 6h.01M3 12h.01M3 18h.01"/>',card:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9h8M8 13h6"/>',audio:'<path d="m11 5-6 4H2v6h3l6 4Z"/><path d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/>',previous:'<path d="m14 5-7 7 7 7"/>',next:'<path d="m10 5 7 7-7 7"/>'};
   const icon=name=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]||''}</svg>`;
   const keyOf = word => String(word).trim().toLowerCase();
-  const selectionKey = word => wordFilter==='custom'?'custom:'+word.id:keyOf(word.word);
-  const labels = [['all','전체'],['saved','저장한 단어'],['custom','직접 추가'],['learning','학습 중']];
+  const selectionKey = word => ['custom','personal','sentences'].includes(wordFilter)?'custom:'+word.id:keyOf(word.word);
+  const labels = [['all','전체 단어'],['personal','나만의 단어'],['sentences','문장에서 저장'],['saved','별표 단어'],['custom','직접 추가'],['learning','학습 중']];
   let readerRestored=false;
   function restoreReader(){
     if(readerRestored)return;readerRestored=true;
@@ -35,11 +35,11 @@ window.Wordbook = (() => {
   }
   function rows() {
     const query=ui.query.trim().toLowerCase(), grouped=groups();
-    const candidates=wordFilter==='custom'?state.custom:vocabulary();
+    const candidates=['personal','sentences','custom'].includes(wordFilter)?state.custom:vocabulary();
     return candidates.filter(word => {
       const peers=grouped.get(keyOf(word.word))||[word];
       return (!query||word.word.toLowerCase().includes(query)||word.meaning.includes(query)) &&
-        (wordFilter==='all'||wordFilter==='custom'||wordFilter==='saved'&&peers.some(w=>state.progress[w.id]?.star)||wordFilter==='learning'&&peers.some(w=>state.progress[w.id]));
+        (wordFilter==='all'||wordFilter==='personal'||wordFilter==='sentences'&&word.savedFromSentence||wordFilter==='custom'&&!word.savedFromSentence||wordFilter==='saved'&&peers.some(w=>state.progress[w.id]?.star)||wordFilter==='learning'&&peers.some(w=>state.progress[w.id]));
     });
   }
   function displayRows() {
@@ -65,8 +65,10 @@ window.Wordbook = (() => {
     // Preserve a user's own bilingual example, including one imported in an older backup.
     const customRows=word.id.startsWith('c')?[word]:state.custom.filter(w=>keyOf(w.word)===keyOf(word.word));
     for(const custom of customRows) {
+      if(custom.savedFromSentence&&Array.isArray(custom.sentenceExamples))for(const example of [...custom.sentenceExamples].reverse())if(example&&typeof example.sentence==='string'&&keyOf(example.sentence)!==keyOf(custom.word))all.push([example.sentence,example.translation||'한국어 해석 미등록']);
       const translation=custom.exampleTranslation||(custom.translation!==custom.meaning?custom.translation:'');
-      if(custom.sentence&&keyOf(custom.sentence)!==keyOf(custom.word)&&translation&&/[가-힣]/.test(translation))all.push([custom.sentence,translation]);
+      if(custom.sentence&&keyOf(custom.sentence)!==keyOf(custom.word))all.push([custom.sentence,translation||'한국어 해석 미등록']);
+      for(const example of Array.isArray(custom.sentenceExamples)?custom.sentenceExamples:[])if(example&&typeof example.sentence==='string'&&keyOf(example.sentence)!==keyOf(custom.word))all.push([example.sentence,example.translation||'한국어 해석 미등록']);
     }
     all.push(...(window.WORDBOOK_DATA?.[keyOf(word.word)]?.examples||[]));
     const seen=new Set();
@@ -101,11 +103,12 @@ window.Wordbook = (() => {
     restoreReader();
     main.innerHTML=title('MY VOCABULARY','나의 단어장',`${fmt(vocabulary().length)}개 단어·표현 · 소리와 문맥으로 기억해요.`)+`
       <section class="wb-workspace" aria-label="나의 단어장">
-        <div class="wb-topbar focus-browser-toolbar"><div class="wb-modes" role="group" aria-label="단어장 보기 방식"><button data-wordbook-mode="card" aria-pressed="${ui.mode==='card'}">${icon('card')}<span>카드</span></button><button data-wordbook-mode="list" aria-pressed="${ui.mode==='list'}">${icon('list')}<span>목록</span></button></div><div class="wb-top-actions"><button type="button" class="wb-filter-toggle ${ui.query.trim()||wordFilter!=='all'?'has-filter':''}" id="wbFiltersToggle" aria-expanded="${ui.filtersOpen}" aria-controls="wbFiltersPanel"><span>도구</span></button></div></div>
+        <div class="wb-topbar focus-browser-toolbar"><div class="wb-modes" role="group" aria-label="단어장 보기 방식"><button data-wordbook-mode="card" aria-pressed="${ui.mode==='card'}">${icon('card')}<span>카드</span></button><button data-wordbook-mode="list" aria-pressed="${ui.mode==='list'}">${icon('list')}<span>목록</span></button></div><div class="wb-top-actions"><select id="wbCollection" class="wb-collection-select" aria-label="단어장 선택">${labels.map(([value,label])=>`<option value="${value}" ${wordFilter===value?'selected':''}>${label}</option>`).join('')}</select><button type="button" class="wb-filter-toggle ${ui.query.trim()||wordFilter!=='all'?'has-filter':''}" id="wbFiltersToggle" aria-expanded="${ui.filtersOpen}" aria-controls="wbFiltersPanel"><span>도구</span></button></div></div>
         <section class="wb-search-panel" id="wbFiltersPanel" tabindex="-1" aria-label="단어장 도구" ${ui.filtersOpen?'':'hidden'}><div class="focus-tools-heading"><strong>도구</strong><button type="button" class="secondary" id="wbToolsClose" aria-label="단어장 도구 닫기">닫기 ×</button></div><label class="word-toolbar"><span class="wb-search-label">단어 찾기</span><input id="search" type="search" value="${esc(ui.query)}" placeholder="영어 단어 또는 뜻 검색" aria-label="단어 검색" autocomplete="off"></label><div class="wb-filters" role="group" aria-label="단어 필터">${labels.map(([key,label])=>`<button type="button" class="${wordFilter===key?'primary':'secondary'}" data-filter="${key}" aria-pressed="${wordFilter===key}">${label}</button>`).join('')}</div><div class="focus-tools-actions"><button type="button" class="wb-add-button focus-tools-action" id="addWord">+ 단어 추가</button><button type="button" class="secondary focus-tools-action" id="wbRepeatAudio" data-menu-audio-open>전체 반복듣기</button></div></section>
         <div id="wordbookCount" class="wb-result-count" role="status"></div><div id="wordList" class="wb-results"></div><p class="wb-card-hint wb-page-hint">미국 영어 기준 발음기호이며, 일부 단어는 강세 표시를 생략했어요.</p>
       </section>`;
     document.querySelector('#search').oninput=e=>{clearAudioFocus();ui.query=e.target.value;wordLimit=40;ui.selected='';render();};
+    document.querySelector('#wbCollection').onchange=e=>{window.MobileUI?.cancelMotion?.();clearAudioFocus();wordFilter=e.target.value;wordLimit=40;ui.selected='';render();};
     document.querySelectorAll('[data-filter]').forEach(button=>button.onclick=()=>{window.MobileUI?.cancelMotion?.();clearAudioFocus();wordFilter=button.dataset.filter;wordLimit=40;ui.selected='';render();});
     document.querySelectorAll('[data-wordbook-mode]').forEach(button=>button.onclick=()=>{setTools(false);clearAudioFocus();ui.mode=button.dataset.wordbookMode;render();if(ui.mode==='card')window.MenuAudio?.follow?.();});
     document.querySelector('#wbFiltersToggle').onclick=()=>setTools(!ui.filtersOpen,true);
@@ -132,7 +135,7 @@ window.Wordbook = (() => {
   function wordMarkup(word,cardMode,grouped) {
     const data=metadata(word),peers=grouped.get(keyOf(word.word))||[word],star=peers.some(w=>state.progress[w.id]?.star);
     return `<article class="wb-item ${cardMode?'wb-flashcard':''} ${word.word.length>24?'wb-long-headword':''}" data-wordbook-id="${esc(word.id)}" aria-label="${esc(word.word)} 단어 카드">
-      <div class="wb-card-top"><span class="wb-category">${esc(word.category)}</span>${sourceMarkup(word)}<div class="wb-tools"><button class="wb-icon ${star?'is-saved':''}" data-wb-star="${esc(word.id)}" aria-label="${esc(word.word)} ${star?'저장 해제':'저장'}" aria-pressed="${star}">${star?'★':'☆'}</button>${word.id.startsWith('c')?`<button class="wb-icon" data-wb-delete="${esc(word.id)}" aria-label="${esc(word.word)} 직접 추가한 단어 삭제">×</button>`:''}</div></div>
+      <div class="wb-card-top"><span class="wb-category">${esc(word.category)}</span>${sourceMarkup(word)}<div class="wb-tools"><button class="wb-icon ${star?'is-saved':''}" data-wb-star="${esc(word.id)}" aria-label="${esc(word.word)} ${star?'저장 해제':'저장'}" aria-pressed="${star}">${star?'★':'☆'}</button>${word.id.startsWith('c')?`<button class="wb-icon" data-wb-edit="${esc(word.id)}" aria-label="${esc(word.word)} 내 단어 수정">✎</button><button class="wb-icon" data-wb-delete="${esc(word.id)}" aria-label="${esc(word.word)} 직접 추가한 단어 삭제">×</button>`:''}</div></div>
       <div class="wb-heading"><h2 ${cardMode?'tabindex="-1" id="wordbookCurrent"':''} lang="en">${esc(word.word)}</h2><button class="wb-icon wb-word-audio" data-wb-listen="${esc(word.id)}" aria-label="${esc(word.word)} 발음 듣기">${icon('audio')}</button></div>
       <p class="wb-ipa" aria-label="미국식 발음기호">${data.ipa?`<span lang="en">/${esc(data.ipa)}/</span>`:'발음기호 미등록'}<span class="wb-ipa-label">미국식</span></p>
       <div class="wb-definition"><div class="wb-pos" aria-label="품사">${data.pos.length?data.pos.map(pos=>`<span>${esc(pos)}</span>`).join(''):'<span class="wb-unclassified">품사 미분류</span>'}</div><p>${esc(data.meaning)}</p></div>
@@ -149,9 +152,10 @@ window.Wordbook = (() => {
     const items=displayRows(),index=selection(items),grouped=groups();
     document.querySelectorAll('[data-wordbook-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.wordbookMode===ui.mode)));
     document.querySelectorAll('[data-filter]').forEach(button=>{const active=button.dataset.filter===wordFilter;button.setAttribute('aria-pressed',String(active));button.classList.toggle('primary',active);button.classList.toggle('secondary',!active);});
+    const collection=document.querySelector('#wbCollection');if(collection)collection.value=wordFilter;
     document.querySelector('#wordbookCount').textContent=`${labels.find(([key])=>key===wordFilter)?.[1]||'전체'} · ${fmt(items.length)}개${ui.query.trim()?` · “${ui.query.trim()}” 검색 결과`:''}`;
     document.querySelector('#wbFiltersToggle').classList.toggle('has-filter',Boolean(ui.query.trim()||wordFilter!=='all'));
-    if(!items.length){container.innerHTML='<section class="card empty wb-empty"><h2>표시할 단어가 없어요</h2><p class="muted">검색·필터를 열어 다른 조건으로 찾아보세요.</p></section>';rememberReader(items);window.MenuAudio?.refresh();return;}
+    if(!items.length){container.innerHTML=`<section class="card empty wb-empty"><h2>${['personal','sentences'].includes(wordFilter)?'저장한 단어가 없어요':'표시할 단어가 없어요'}</h2><p class="muted">${['personal','sentences'].includes(wordFilter)?'영어 문장의 단어를 선택한 뒤 + 버튼으로 저장하세요.':'도구에서 검색·필터를 확인해 보세요.'}</p></section>`;rememberReader(items);window.MenuAudio?.refresh();return;}
     if(ui.mode==='card') {
       container.innerHTML=`<div class="wb-card-view"><div class="wb-card-stage">${wordMarkup(items[index],true,grouped)}</div><div class="wb-navigation" role="group" aria-label="단어 카드 이동"><button class="secondary" id="wordbookPrev" ${index===0?'disabled':''}>${icon('previous')}<span>이전</span></button><span role="status" aria-live="polite"><strong>${fmt(index+1)}</strong><span> / ${fmt(items.length)}</span><small class="wb-swipe-hint" aria-hidden="true">좌우로 넘기기</small></span><button class="primary" id="wordbookNext" ${index===items.length-1?'disabled':''}><span>다음</span>${icon('next')}</button></div></div>`;
       const target=()=>container.querySelector('.wb-flashcard');
@@ -178,6 +182,7 @@ window.Wordbook = (() => {
       else {const progress=state.progress[word.id]||{level:0,attempts:0,correct:0,due:Date.now()};state.progress[word.id]={...progress,star:true};}
       save();render();
     });
+    container.querySelectorAll('[data-wb-edit]').forEach(button=>button.onclick=()=>window.PersonalVocabulary?.edit(button.dataset.wbEdit,button));
     container.querySelectorAll('[data-wb-delete]').forEach(button=>button.onclick=()=>{if(confirm('직접 추가한 이 단어를 삭제할까요?')){clearAudioFocus();state.custom=state.custom.filter(w=>w.id!==button.dataset.wbDelete);delete state.progress[button.dataset.wbDelete];save();render();}});
     if(focus)document.querySelector('#wordbookCurrent')?.focus({preventScroll:true});
     markAudio();scheduleFit();rememberReader(items);

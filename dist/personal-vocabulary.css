@@ -1,0 +1,15 @@
+.wb-top-actions{min-width:0}
+.wb-collection-select{width:124px;max-width:32vw;min-height:44px;margin:0;padding:8px 22px 8px 9px;border:1px solid #b9d0c1;border-radius:10px;background:#fff;color:var(--ink,#17243a);font:inherit;font-size:13px;box-sizing:border-box;text-overflow:ellipsis;touch-action:manipulation}
+.wb-collection-select:focus-visible{outline:2px solid var(--accent,#23764c);outline-offset:2px}
+.pv-edit-dialog{box-sizing:border-box;width:min(480px,calc(100vw - 28px));max-height:calc(100dvh - 32px);overflow:auto;padding:22px;border:1px solid #b9d0c1;border-radius:16px;color:var(--ink,#17243a);background:#fff}
+.pv-edit-dialog::backdrop{background:#0e251d70}
+.pv-edit-dialog h2{font-size:20px;margin:0 0 12px}
+.pv-edit-dialog .pv-edit-word{font-size:25px;overflow-wrap:anywhere;margin:0 0 16px}
+.pv-edit-dialog label{display:grid;gap:6px;font-size:13px;margin:12px 0}
+.pv-edit-dialog input,.pv-edit-dialog textarea{box-sizing:border-box;width:100%;min-height:44px;font-size:16px;padding:10px;border:1px solid #b9d0c1;border-radius:8px;background:#fff;color:inherit}
+.pv-edit-dialog textarea{resize:vertical}
+.pv-edit-dialog .actions{position:sticky;bottom:-22px;display:flex;gap:10px;padding:14px 0;background:#fff}
+.pv-edit-dialog .actions button{flex:1;min-height:44px}
+.pv-edit-error{color:#b12424;font-size:13px}
+@media(max-width:760px){.wb-workspace .wb-topbar{gap:6px}.wb-workspace .wb-top-actions{gap:6px}.wb-workspace .wb-collection-select{width:119px;max-width:32vw}.wb-workspace .wb-modes button{min-width:51px;padding:9px 8px}.wb-workspace .wb-top-actions button{min-width:44px;padding:9px 8px}}
+@media(max-width:360px){.wb-workspace .wb-collection-select{width:110px;font-size:12px}.wb-workspace .wb-topbar,.wb-workspace .wb-top-actions{gap:4px}.wb-workspace .wb-modes button{min-width:48px;padding:9px 6px}}

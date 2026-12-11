@@ -161,6 +161,9 @@
     encodedRows=rows;encodedQueue=rows.map(item=>{
       if(item.menuAudioKind==='news')return['n',String(item.id),item.english];
       if(item.menuAudioKind==='recorded')return['r',rawId(item)];
+      // A personal word's examples can be edited or refreshed when saving a new context.
+      // Persist the exact queued text so its former example index cannot resolve to another sentence.
+      if(item.audioOwnerPage==='words'&&String(item.audioOwnerId||'').startsWith('c'))return['t',item.english,item.lang||'en-US',Number.isFinite(item.rate)?item.rate:.92,String(item.id||'')];
       if(['words','lab'].includes(item.audioOwnerPage)&&item.audioOwnerId&&Number.isInteger(item.audioExampleIndex))return[item.audioOwnerPage==='words'?'w':'l',String(item.audioOwnerId),item.audioExampleIndex];
       return['t',item.english,item.lang||'en-US',Number.isFinite(item.rate)?item.rate:.92,String(item.id||'')];
     });return encodedQueue;
@@ -219,6 +222,7 @@
   document.addEventListener('freeze',suspendForLifecycle);
   document.addEventListener('resume',reconcileLifecycle);
   window.addEventListener('pagehide',()=>checkpoint(true));
+  window.addEventListener('personal-vocabulary-change',()=>{encodedRows=null;checkpoint(true);});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)checkpoint(true);});
   document.addEventListener('freeze',()=>checkpoint(true));
   if(window.MutationObserver){observer=new MutationObserver(records=>{if(panelOpen&&records.some(r=>r.type==='childList'||r.attributeName==='open')){const bar=document.querySelector('#menuAudioBar'),modal=Array.from(document.querySelectorAll('dialog[open]')).at(-1),host=modal||document.querySelector('.main-wrap')||document.body;if(bar&&bar.parentElement!==host){host.append(bar);layout();}}});observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});}
