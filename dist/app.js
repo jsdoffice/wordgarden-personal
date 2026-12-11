@@ -52,7 +52,32 @@ function home(){
 function show(p){window.LearningWorkouts?.stop?.();window.WorkoutAudio?.stop?.();if(p==='practice')p='home';window.News?.leave?.();window.AppResume?.savePage?.(p);window.Pronunciation?.stop();page=p;session=null;window.MobileUI?.lessonMode(false);window.MobileUI?.homeMode(false);window.MobileUI?.cardMode(false);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));({home,words:wordPage,review:reviewPage,lab:labPage,translation:translationPage,everyday:everydayPage,pronunciation:pronunciationPage,news:()=>window.News?.open(),stats,settings}[p]||home)();window.DeviceBackup?.offerMove?.(p);window.MobileUI?.updateNav(p);window.MenuAudio?.update?.(p);window.scrollTo(0,0);badge();window.AppUpdates?.applyIfReady?.()}function reviewPage(){main.innerHTML=title('MAKE IT STICK','복습','틀린 항목은 바로, 맞힌 항목은 간격을 두고 복습해요.')+`<section class="card empty"><div class="big">${due().length?'🌱':'✳'}</div><h2>${due().length?`지금 복습할 항목 ${due().length}개`:'지금은 복습할 항목이 없어요'}</h2><p class="muted">${due().length?'기억을 한 번 더 단단하게 만들어 볼까요?':'새로운 문장으로 정원을 조금 더 키워 보세요.'}</p><div class="actions" style="justify-content:center"><button type="button" class="secondary" data-workout-open="weakness">약점별 연습</button><button class="primary" id="reviewStart">${due().length?'복습 시작하기':'새 단어 학습하기'}</button></div></section>`;document.querySelector('#reviewStart').onclick=()=>start(due().length>0)}
 function learningPool(items){const now=Date.now(),ready=w=>!state.progress[w.id]||state.progress[w.id].due<=now;const chosen=TranslationCards.shuffle(items);chosen.sort((a,b)=>Number(!ready(a))-Number(!ready(b))||(state.progress[a.id]?.attempts||0)-(state.progress[b.id]?.attempts||0));return chosen}
 function uniqueWords(items){const seen=new Set();return items.filter(w=>{const key=w.word.toLowerCase();if(seen.has(key))return false;seen.add(key);return true})}
-function start(review){window.MobileUI?.cardMode(false);window.Pronunciation?.stop();let items;if(review){items=due().sort((a,b)=>state.progress[a.id].due-state.progress[b.id].due).slice(0,state.goal)}else{const prepare=rows=>SentencePractice.filter(rows).map(w=>SentencePractice.toMode(w)),everyday=prepare(everydayLearningItems()),voa=prepare(translationItems());const first=everyday.length?everyday:voa,second=voa.length?voa:everyday;const firstPool=learningPool(first),secondPool=learningPool(second),pools=[firstPool,secondPool,WordGap.pool(),firstPool,secondPool];items=[];const used=new Set();for(let round=0;items.length<state.goal&&round<state.goal;round++){for(let slot=0;slot<pools.length;slot++){const take=pool=>{while(pool.length){const candidate=pool.shift(),id=candidate.sourceId||candidate.id;if(!used.has(id)){used.add(id);return candidate}}};let w=take(pools[slot]);if(!w&&slot!==2)w=take(pools[slot]===firstPool?secondPool:firstPool);if(w)items.push(w);if(items.length>=state.goal)break}}}if(!review&&window.LearningWorkouts){const extra=window.LearningWorkouts.todayItems(Math.max(1,Math.ceil(state.goal*.4))),reserved=new Set(extra.map(entry=>entry.sourceId||entry.id)),ordinary=items.filter(entry=>!reserved.has(entry.sourceId||entry.id)),queue=[],seen=new Set();for(let i=0;i<Math.max(ordinary.length,extra.length);i++)for(const entry of [extra[i],ordinary[i]])if(entry){const id=entry.sourceId||entry.id;if(!seen.has(id)){seen.add(id);queue.push(entry);}}items=queue.slice(0,state.goal);}if(!items.length){toast('지금 복습할 항목이 없어요.');return}session={items,index:0,correct:0,answered:false,review,sentenceMode:SentencePractice.getMode(),sentenceLevel:SentencePractice.getLevel()};quiz()}
+function start(review){
+ window.MobileUI?.cardMode(false);window.Pronunciation?.stop();let items;
+ if(review){
+  items=due().sort((a,b)=>state.progress[a.id].due-state.progress[b.id].due).slice(0,state.goal);
+ }else{
+  const extra=window.LearningWorkouts?.todayItems(Math.max(1,Math.ceil(state.goal*.4)))||[];
+  const sourceKey=entry=>entry.sourceId||entry.id;
+  const sentenceKey=entry=>String(entry.english||entry.sentence||'').normalize('NFC').replace(/[‘’]/g,"'").trim().replace(/[.!?]+$/,'').replace(/\s+/g,' ').toLowerCase();
+  const reserved=new Set(extra.map(sourceKey)),reservedText=new Set(extra.map(sentenceKey).filter(Boolean));
+  const prepare=rows=>SentencePractice.filter(rows).map(w=>SentencePractice.toMode(w)),everyday=prepare(everydayLearningItems()),voa=prepare(translationItems());
+  const first=everyday.length?everyday:voa,second=voa.length?voa:everyday,firstPool=learningPool(first),secondPool=learningPool(second),pools=[firstPool,secondPool,WordGap.pool(),firstPool,secondPool];
+  const ordinary=[],used=new Set(),usedText=new Set();
+  const take=pool=>{while(pool.length){const candidate=pool.shift(),id=sourceKey(candidate),text=sentenceKey(candidate);if(!used.has(id)&&!reserved.has(id)&&(!text||!usedText.has(text)&&!reservedText.has(text))){used.add(id);if(text)usedText.add(text);return candidate;}}};
+  // Exclude the reserved routines before taking a goal-sized ordinary pool, so
+  // source aliases do not leave a short session after the final merge.
+  for(let round=0;ordinary.length<state.goal&&round<state.goal;round++)for(let slot=0;slot<pools.length;slot++){
+   let item=take(pools[slot]);if(!item&&slot!==2)item=take(pools[slot]===firstPool?secondPool:firstPool);
+   if(item)ordinary.push(item);if(ordinary.length>=state.goal)break;
+  }
+  const queue=[],seen=new Set(),seenText=new Set();
+  for(let i=0;i<Math.max(ordinary.length,extra.length);i++)for(const entry of [extra[i],ordinary[i]])if(entry){const id=sourceKey(entry),text=sentenceKey(entry);if(!seen.has(id)&&(!text||!seenText.has(text))){seen.add(id);if(text)seenText.add(text);queue.push(entry);}}
+  items=queue.slice(0,state.goal);
+ }
+ if(!items.length){toast('지금 복습할 항목이 없어요.');return;}
+ session={items,index:0,correct:0,answered:false,review,sentenceMode:SentencePractice.getMode(),sentenceLevel:SentencePractice.getLevel()};quiz();
+}
 function startTranslation(items,mode=SentencePractice.getMode()){
  
  items=SentencePractice.filter(items);
@@ -110,7 +135,7 @@ async function showOfflineStatus() {
   const el = document.querySelector('#offlineStatus');
   if (!el) return;
   try {
-    const cache = await caches.open('jvoca-v76-quiz-tap-20261211');
+    const cache = await caches.open('jvoca-v77-daily-priority-20261211');
     const urls = ["./news-audio.js","./news-audio.json","./news.js","./news.css","./news-data.json","./resume-state.js","./focus-ui.css","./release-updates.js","./sentence-levels.js","./sentence-practice.js","./sentence-diff.js","./menu-audio.js","./orange-theme.css",'./mobile.css','./mobile-ui.js','./index.html','./dictionary.js','./questions.js','./app.js','./style.css','./lab-data.js','./lab.js','./lab.css','./lab-attribution.txt','./translation-data.js','./translation.js','./translation.css','./focus-theme.css','./translation-audio-v5.json','./everyday-data.js','./everyday.js','./everyday.css','./everyday-audio.json','./everyday-pronunciation-targets.json','./form-data.js','./forms.js','./forms.css'];
     const cached = await Promise.all(urls.map(url => cache.match(url)));
     el.textContent = cached.every(Boolean) ? '학습 자료가 이 기기에 저장되어 있어요. 인터넷 없이 단어·예문 학습, 영어 연구실 전체 자료, 생활영어 1,500문장, 번역 카드·직접 입력과 뉴스 읽기를 사용할 수 있습니다. 미국 남성 음성 연속 듣기는 인터넷이 필요하며, 한국어 읽기와 기존 발음은 기기에 설치된 음성에 따라 달라요.' : '오프라인 자료를 준비 중이에요. 인터넷에 연결한 상태로 잠시 뒤 다시 확인해 주세요.';

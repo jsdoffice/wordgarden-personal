@@ -148,12 +148,13 @@ window.LearningWorkouts = (() => {
     }
     return true;
   }
-  function confusionItems(){
+  function confusionItems(selectedLevel=0){
+    const now=Date.now();
     return Object.values(data().confusions).filter(row=>row&&phraseOK(row.correct)&&phraseOK(row.wrong)&&Array.isArray(row.contexts)).flatMap(row=>{
-      const contexts=row.contexts.filter(liveContext);if(!contexts.length)return[];
+      const contexts=row.contexts.filter(context=>liveContext(context)&&(!selectedLevel||Number(context.level||3)===Number(selectedLevel)));if(!contexts.length)return[];
       const context=contexts[(Number(row.reviewAttempts)||0)%contexts.length];
-      return[{id:'lw:confusion:'+row.id,kind:'workout',workoutType:'confusion',confusionId:row.id,sourceId:context.queueSourceId||context.sourceWordId||context.sourceId,focus:FOCUS[row.focus]?row.focus:'other',level:context.level,english:context.english,korean:context.korean,question:context.question,answer:row.correct,choices:[row.correct,row.wrong],prompt:'이 문장에서 예시 답안에 해당하는 표현을 고르세요.',explanation:`내가 제출한 표현: ${row.wrong}\n예시 답안의 표현: ${row.correct}${context.explanation?'\n'+context.explanation:''}`,sourceRefs:context.sourceRefs,confusionContext:context,confusionWrong:row.wrong,occurrences:row.occurrences,due:row.due||0}];
-    }).sort((a,b)=>Number(a.due>Date.now())-Number(b.due>Date.now())||(b.occurrences||0)-(a.occurrences||0)||a.due-b.due);
+      return[{id:'lw:confusion:'+row.id,kind:'workout',workoutType:'confusion',confusionId:row.id,sourceId:context.queueSourceId||context.sourceWordId||context.sourceId,focus:FOCUS[row.focus]?row.focus:'other',level:context.level,english:context.english,korean:context.korean,question:context.question,answer:row.correct,choices:[row.correct,row.wrong],prompt:'이 문장에서 예시 답안에 해당하는 표현을 고르세요.',explanation:`내가 제출한 표현: ${row.wrong}\n예시 답안의 표현: ${row.correct}${context.explanation?'\n'+context.explanation:''}`,sourceRefs:context.sourceRefs,confusionContext:context,confusionWrong:row.wrong,occurrences:row.occurrences,reviewMistakes:Math.max(0,(Number(row.reviewAttempts)||0)-(Number(row.reviewCorrect)||0)),wrongCount:(Number(row.occurrences)||0)+Math.max(0,(Number(row.reviewAttempts)||0)-(Number(row.reviewCorrect)||0)),currentWrong:Boolean(row.lastReviewWrong)||!row.lastReviewAt||Number(row.lastWrongAt||0)>Number(row.lastReviewAt||0),recentWrongAt:Math.max(Number(row.lastWrongAt)||0,row.lastReviewWrong?Number(row.lastReviewAt)||0:0),due:row.due||0}];
+    }).sort((a,b)=>Number(a.due>now)-Number(b.due>now)||(b.wrongCount||0)-(a.wrongCount||0)||Number(b.currentWrong)-Number(a.currentWrong)||(b.recentWrongAt||0)-(a.recentWrongAt||0)||a.due-b.due||String(a.id).localeCompare(String(b.id)));
   }
   function openConfusions(returnPage=ctx().currentPage?.()||'home'){
     stop();hubReturn=returnPage;prepare();const all=confusionItems(),items=filterLevel(all);
@@ -213,11 +214,29 @@ window.LearningWorkouts = (() => {
   }
   function catalog(){const bank=window.WORKOUT_DATA||{};return[...(bank.transforms||[]).map(item=>asWork(item,'transform')),...(bank.collocations||[]).map(item=>asWork(item,'collocation')),...personalItems(),...dictationItems(),...confusionItems()];}
   function todayItems(limit=3){
-    const bank=window.WORKOUT_DATA||{},progress=data().progress,totals={};for(const row of Object.values(progress))if(row&&['transform','collocation','dictation'].includes(row.kind))totals[row.kind]=(totals[row.kind]||0)+(Number(row.attempts)||0);
-    const routines=[(bank.transforms||[]).map(item=>asWork(item,'transform')),(bank.collocations||[]).map(item=>asWork(item,'collocation')),dictationItems()].sort((a,b)=>(totals[a[0]?.workoutType]||0)-(totals[b[0]?.workoutType]||0));
-    const groups=[confusionItems().filter(item=>item.due<=Date.now()),personalItems(),...routines];
-    const wanted=Math.max(0,Math.min(30,Number(limit)||0)),out=[],seen=new Set(),seenEnglish=new Set();
-    for(let turn=0;out.length<wanted&&turn<wanted+1;turn++)for(const pool of groups){const items=arranged(pool.filter(item=>item.workoutType==='personal'||levelAllowed(item,Number(state().sentenceLevel)||0)));const item=items.find(candidate=>!seen.has(candidate.sourceId||candidate.sourceWordId||candidate.id)&&!seenEnglish.has(normal(candidate.english)));if(item){out.push(item);seen.add(item.sourceId||item.sourceWordId||item.id);seenEnglish.add(normal(item.english));}if(out.length>=wanted)break;}
+    const wanted=Math.max(0,Math.min(30,Number(limit)||0));if(!wanted)return[];
+    const now=Date.now(),bank=window.WORKOUT_DATA||{},progress=data().progress,selectedLevel=Number(state().sentenceLevel)||0,totals={};
+    for(const row of Object.values(progress))if(row&&['personal','collocation','dictation'].includes(row.kind))totals[row.kind]=(totals[row.kind]||0)+(Number(row.attempts)||0);
+    const eligible=items=>items.filter(item=>item.workoutType==='personal'||levelAllowed(item,selectedLevel));
+    // Pair frequency includes original mistakes and later failed pair reviews.
+    // Do not pass this ordered list through the generic low-attempt sorter.
+    const allPairs=eligible(confusionItems(selectedLevel)),duePairs=allPairs.filter(item=>item.due<=now),pairs=duePairs.length?duePairs:allPairs;
+    const transforms=eligible((bank.transforms||[]).map(item=>asWork(item,'transform'))).sort((a,b)=>{
+      const pa=progress[a.id]||{},pb=progress[b.id]||{},wrongA=Math.max(0,(Number(pa.attempts)||0)-(Number(pa.correct)||0)),wrongB=Math.max(0,(Number(pb.attempts)||0)-(Number(pb.correct)||0));
+      return wrongB-wrongA||Number((pa.due||0)>now)-Number((pb.due||0)>now)||Number(Boolean(pb.lastWrong))-Number(Boolean(pa.lastWrong))||(pb.lastWrong?pb.lastAttempt||0:0)-(pa.lastWrong?pa.lastAttempt||0:0)||(pa.due||0)-(pb.due||0)||String(a.id).localeCompare(String(b.id));
+    });
+    const sourceKey=item=>String(item.sourceId||item.sourceWordId||item.id),sameSource=(a,b)=>sourceKey(a)===sourceKey(b)||normal(a.english)===normal(b.english),out=[],seen=new Set(),seenEnglish=new Set();
+    const available=item=>item&&!seen.has(sourceKey(item))&&!seenEnglish.has(normal(item.english));
+    const add=item=>{if(out.length>=wanted||!available(item))return false;out.push(item);seen.add(sourceKey(item));seenEnglish.add(normal(item.english));return true;};
+    // Reserve one of each requested routine before optional practice can fill a
+    // short daily goal. Prefer the highest ranked pair that permits both types.
+    const firstPair=wanted>=2&&transforms.length?(pairs.find(pair=>transforms.some(item=>!sameSource(pair,item)))||pairs[0]):pairs[0];
+    add(firstPair);add(transforms.find(available));
+    const fillers=[{kind:'personal',items:arranged(eligible(personalItems()))},{kind:'collocation',items:arranged(eligible((bank.collocations||[]).map(item=>asWork(item,'collocation'))))},{kind:'dictation',items:arranged(eligible(dictationItems()))}].sort((a,b)=>(totals[a.kind]||0)-(totals[b.kind]||0));
+    const groups=[...fillers.map(group=>group.items),pairs,transforms];
+    for(let round=0;out.length<wanted&&round<wanted;round++){
+      let added=false;for(const pool of groups){if(add(pool.find(available)))added=true;if(out.length>=wanted)break;}if(!added)break;
+    }
     return out;
   }
   function prepare(){ctx().prepare?.();window.MobileUI?.homeMode?.(false);window.MobileUI?.lessonMode?.(false);window.MobileUI?.cardMode?.(false);document.body.classList.add('learning-workouts-mode');}
