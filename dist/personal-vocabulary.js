@@ -1,7 +1,7 @@
 /* Personal words stay in the existing device state and backups. No network lookup. */
 window.PersonalVocabulary = (() => {
   'use strict';
-  const normalize=value=>String(value||'').trim().replace(/[’‘]/g,"'").replace(/\s+/g,' ').toLowerCase();
+  const normalize=value=>String(value||'').normalize('NFC').trim().replace(/[’‘]/g,"'").replace(/\s+/g,' ').toLowerCase();
   const clean=(value,max)=>String(value||'').trim().slice(0,max);
   let lookup=null,dialog=null,editingId='',opener=null;
   function dictionary(word){
@@ -21,8 +21,8 @@ window.PersonalVocabulary = (() => {
     return sentence?{sentence,translation}:null;
   }
   function add(input={}){
-    const word=clean(input.word,61).replace(/[’‘]/g,"'");
-    if(!/^[A-Za-z]+(?:['-][A-Za-z]+)*(?: [A-Za-z]+(?:['-][A-Za-z]+)*)*$/.test(word)||word.length>60)return{ok:false,error:'영어 단어나 짧은 표현을 선택해 주세요.'};
+    const word=clean(input.word,61).normalize('NFC').replace(/[’‘]/g,"'");
+    if(!/^\p{Script=Latin}[\p{Script=Latin}\p{M}]*(?:['-]\p{Script=Latin}[\p{Script=Latin}\p{M}]*)*(?: \p{Script=Latin}[\p{Script=Latin}\p{M}]*(?:['-]\p{Script=Latin}[\p{Script=Latin}\p{M}]*)*)*$/u.test(word)||word.length>60)return{ok:false,error:'영어 단어나 짧은 표현을 선택해 주세요.'};
     const existing=state.custom.find(entry=>normalize(entry.word)===normalize(word)),example=context(input);
     const entry=existing?{...existing}:{id:'c'+crypto.randomUUID(),word,meaning:'뜻 미등록',sentence:word,translation:'',category:'내 단어',exampleTranslation:'',...dictionary(word)};
     if(!entry.meaning){entry.meaning='뜻 미등록';entry.meaningMissing=true;}
