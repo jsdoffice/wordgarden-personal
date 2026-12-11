@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const SENTENCE = [
-    '.sentence-english','.tr-correct','.tr-detail-english','.se-english',
+    '.lw-gap','.lw-answer-english','.lw-source-english','.lw-news-example','.sentence-english','.tr-correct','.tr-detail-english','.se-english',
     '.news-sentence','.wb-examples p[lang="en"]','.lab-example',
     '.lab-pattern-examples p[lang="en"]','.lab-more-examples li>p:first-child',
     '.lab-correct>p','.lab-compare-example','.lab-quiz-question',
@@ -43,7 +43,7 @@
     const pair=source.closest('.sentence-copy,.se-sentence,.wb-examples li,.lab-inline-example,.lab-example-pair,.lab-pattern-examples li,.lab-more-examples li,.pron-target-motion-card,.pron-result-context,.word-prompt');
     if(pair)return usableTranslation(text(pair.querySelector('.sentence-korean,.se-korean,p[lang="ko"],.lab-translation,.pron-target-ko,.pron-result-context>p:not([lang="en"]),.translation')));
     const next=source.nextElementSibling;
-    if(next?.matches('.lab-translation,.tr-feedback-korean,[lang="ko"]') || source.matches('#feedback>.feedback>p[lang="en"],.tr-detail-english')&&next?.matches('p')&&/[가-힣]/.test(next.textContent))return usableTranslation(text(next));
+    if(next?.matches('.sentence-korean,.lab-translation,.tr-feedback-korean,[lang="ko"]') || source.matches('#feedback>.feedback>p[lang="en"],.tr-detail-english')&&next?.matches('p')&&/[가-힣]/.test(next.textContent))return usableTranslation(text(next));
     return '';
   }
   function rangeText(range){return clean(range?.toString?.());}

@@ -397,16 +397,16 @@
         if (selfCorrected || button.disabled || !isCurrent() || !s.answered) return;
         const p = state.progress[w.id], h = state.history[recordedDay];
         if (!p || !h || p !== recordedProgress || h !== recordedHistory) return;
-        selfCorrected = true; button.disabled = true;
         const level = Math.min(previous.level + 1, 7);
         const correctedHistory = {...h,correct:h.correct + 1,translationCorrect:(h.translationCorrect || 0) + 1,typingCorrect:(h.typingCorrect || 0) + 1};
         if (isEveryday(w)) {
           correctedHistory.everydayCorrect = (h.everydayCorrect || 0) + 1;
           correctedHistory.everydayTypingCorrect = (h.everydayTypingCorrect || 0) + 1;
         }
-        state.progress[w.id] = {...p,level,correct:p.correct + 1,due:Date.now() + [1,1,3,7,14,30,60,90][level] * 86400000};
-        state.history[recordedDay] = correctedHistory;
-        s.correct++; save();
+        const workouts=window.LearningWorkouts?.correctLegacy?.(w,{defer:true});
+        const nextState={...state,progress:{...state.progress,[w.id]:{...p,level,correct:p.correct+1,due:Date.now()+[1,1,3,7,14,30,60,90][level]*86400000}},history:{...state.history,[recordedDay]:correctedHistory},...(workouts&&typeof workouts==='object'?{workouts}:{})};
+        if(window.WorkoutContext){if(!window.WorkoutContext.commit(nextState))return;}else{state=nextState;save();}
+        selfCorrected=true;button.disabled=true;s.correct++;
         button.textContent = '✓ 직접 확인한 정답으로 기록했어요';
       });
       document.querySelector('#tr-listen-answer').onclick = () => {if(isCurrent())TranslationAudio.start([w],0,true);};

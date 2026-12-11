@@ -12,7 +12,7 @@
     return {target,key,isActive,canMove:direction=>direction===1&&isActive()&&canAdvance()};
   }
   function pool() {
-    const ordinary = uniqueWords(learningPool(words())), forms = learningPool(items()), mixed = [];
+    const ordinary = uniqueWords(learningPool(words().filter(word=>!word.meaningMissing))), forms = learningPool(items()), mixed = [];
     for (let i=0;i<Math.max(ordinary.length,forms.length);i++) {
       if (ordinary[i]) mixed.push(ordinary[i]);
       if (forms[i]) mixed.push(forms[i]);

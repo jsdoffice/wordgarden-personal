@@ -21,12 +21,24 @@
     if(d.wordAnswerMode!==undefined)must(['typing','choice','mixed'].includes(d.wordAnswerMode));
     if(d.sentenceAnswerMode!==undefined)must(['cards','typing'].includes(d.sentenceAnswerMode));
     if(d.sentenceLevel!==undefined)must(Number.isInteger(d.sentenceLevel)&&d.sentenceLevel>=0&&d.sentenceLevel<=5);
+    if(d.workouts!==undefined){
+      const w=d.workouts,focus=new Set(['tense','number','articles','prepositions','collocation','vocabulary','listening','reading','other']);
+      must(object(w)&&w.version===1&&object(w.progress)&&Array.isArray(w.attempts)&&w.attempts.length<=500&&object(w.newsLessons)&&object(w.settings));
+      must(['gap','full'].includes(w.settings.dictationMode)&&Number.isInteger(w.settings.level)&&w.settings.level>=0&&w.settings.level<=5);
+      for(const [id,p]of Object.entries(w.progress))must(id.length>0&&id.length<=240&&object(p)&&Number.isInteger(p.attempts)&&p.attempts>=1&&Number.isInteger(p.correct)&&p.correct>=0&&p.correct<=p.attempts&&typeof p.lastWrong==='boolean'&&number(p.lastAttempt)&&p.lastAttempt>=0&&number(p.due)&&p.due>=0&&Number.isInteger(p.streak)&&p.streak>=0&&focus.has(p.focus)&&typeof p.kind==='string'&&p.kind.length<=40);
+      for(const a of w.attempts)must(object(a)&&typeof a.id==='string'&&a.id.length>0&&a.id.length<=240&&focus.has(a.focus)&&typeof a.kind==='string'&&a.kind.length<=40&&typeof a.correct==='boolean'&&number(a.at)&&a.at>=0);
+      for(const [id,n]of Object.entries(w.newsLessons))must(id.length>0&&id.length<=180&&object(n)&&number(n.completedAt)&&n.completedAt>=0&&Number.isInteger(n.correct)&&Number.isInteger(n.graded)&&Number.isInteger(n.steps)&&n.correct>=0&&n.correct<=n.graded&&n.graded<=n.steps&&n.steps<=100);
+    }
     for(const w of d.custom)must(object(w)&&typeof w.id==='string'&&w.id.startsWith('c')&&['word','meaning','sentence','translation','category'].every(k=>typeof w[k]==='string')&&w.word.trim()&&w.word.length<=60);
     for(const p of Object.values(d.progress))must(object(p)&&Number.isInteger(p.level)&&p.level>=0&&p.level<=7&&[p.due,p.attempts,p.correct].every(number)&&p.correct<=p.attempts&&p.correct>=0);
     for(const [key,v]of Object.entries(d.history)){
       must(/^\d{4}-\d{2}-\d{2}$/.test(key)&&object(v)&&[v.total,v.correct].every(Number.isInteger)&&v.total>=0&&v.correct>=0&&v.correct<=v.total);
       for(const k of ['translationTotal','translationCorrect','typingTotal','typingCorrect','everydayTotal','everydayCorrect','everydayTypingTotal','everydayTypingCorrect'])if(v[k]!==undefined)must(Number.isInteger(v[k])&&v[k]>=0&&v[k]<=v.total);
       must((v.translationCorrect||0)<=(v.translationTotal||0)&&(v.typingCorrect||0)<=(v.typingTotal||0)&&(v.typingTotal||0)<=(v.translationTotal||0));
+      if(v.workoutTotal!==undefined||v.workoutCorrect!==undefined){
+        const wt=v.workoutTotal,wc=v.workoutCorrect,nonTranslation=v.total-(v.translationTotal||0),nonTranslationCorrect=v.correct-(v.translationCorrect||0);
+        must(Number.isInteger(wt)&&Number.isInteger(wc)&&wt>=0&&wc>=0&&wc<=wt&&wt<=nonTranslation&&wc<=nonTranslationCorrect&&wt-wc<=nonTranslation-nonTranslationCorrect);
+      }
       const et=v.everydayTotal||0,ec=v.everydayCorrect||0,ett=v.everydayTypingTotal||0,etc=v.everydayTypingCorrect||0,tr=v.translationTotal||0,tc=v.translationCorrect||0,tt=v.typingTotal||0,ttc=v.typingCorrect||0;
       const parts=[[et-ett,ec-etc],[ett,etc],[tr-et-tt+ett,tc-ec-ttc+etc],[tt-ett,ttc-etc],[v.total-tr,v.correct-tc]];
       must(et<=tr&&ec<=tc&&ett<=tt&&etc<=ttc&&parts.every(([total,correct])=>total>=0&&correct>=0&&correct<=total));

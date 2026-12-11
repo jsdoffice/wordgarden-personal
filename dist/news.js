@@ -251,7 +251,8 @@
     ]));
     const listen=button('이 기사 듣기',{class:'news-audio-button','data-news-audio-article':'','aria-label':'현재 기사 영어로 듣기'});
     listen.onclick=()=>startAudio(false);
-    shell.append(node('div',{class:'news-audio-actions','aria-label':'뉴스 듣기'},[listen,audioAllButton()]));
+    const study=button('미니 수업',{class:'news-audio-button','aria-label':'이 기사로 미니 수업 시작'});study.onclick=()=>window.NewsStudy?.start(article);
+    shell.append(node('div',{class:'news-audio-actions','aria-label':'뉴스 학습과 듣기'},[study,listen,audioAllButton()]));
     const english=node('section',{id:'newsEnglish',class:'news-pane news-english',tabindex:'0','aria-labelledby':'newsEnglishHeading'},[
       node('h2',{id:'newsEnglishHeading'},[node('span',{text:'English'}),node('span',{id:'newsPlaybackState',text:'',role:'status'})]),groupSentences(article,'en')
     ]);
