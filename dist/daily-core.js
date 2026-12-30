@@ -16,46 +16,59 @@ globalThis.DailyEngine = (() => {
     }
     return out;
   }
-  function select(bank,logs,studied,key,academic){
+  // A date stores one current routine and a flat list of its completed predecessors.
+  // Old backups have only the current routine.
+  const routines=s=>s?[...(s.previous||[]),s]:[];
+  const completed=s=>(s?.previous?.length||0)+Number(s?.stage===3);
+  const limits=[5,5,4,6];
+  function select(bank,logs,studied,key){
     const recent=new Map();
+    let sequence=0;
     for(const day of Object.keys(logs).sort()){
-      if(day>=key)continue;
-      for(const word of logs[day].words)recent.set(word,day);
+      if(day>key)break;
+      for(const routine of routines(logs[day])){
+        if(day===key&&!routine.tries)continue;
+        sequence++;
+        for(const word of routine.words)recent.set(word,sequence);
+      }
     }
-    // Respect both the learner's ordinary wordbook and all previous daily sets.
     const fresh=[],known=[],review=[];
     for(const word of bank.keys()){
       (recent.has(word)?review:studied.has(word)?known:fresh).push(word);
     }
-    const words=[],glosses=new Set(),sentences=new Set();
-    // 2,400 everyday and 1,100 academic prompts across 175 study days.
-    const day=Math.floor(recent.size/SIZE)%7;
-    const examLimit=day===2||day===5?7:6;
-    let examCount=0;
+    review.sort((a,b)=>recent.get(a)-recent.get(b));
+    const words=[],glosses=new Set(),sentences=new Set(),remaining=limits.slice();
+    // Keep level quotas even with earlier study history. Only revisit a level's
+    // oldest words once no unassigned words in that level remain.
     for(const pool of [fresh,known,review]){
       if(words.length===SIZE)break;
-      if(pool===review)pool.sort((a,b)=>recent.get(a).localeCompare(recent.get(b)));
-      // Prefer different examples and meanings. Finish unseen words before repeats
-      // even if a learner's existing wordbook leaves only similar items.
-      for(const pass of [0,1,2]){
+      for(const strict of [true,false]){
         if(words.length===SIZE)break;
         for(const word of pool){
-          if(words.includes(word))continue;
-          const row=bank.get(word),gloss=row.ko.split(/[,;·(]/)[0].trim();
-          const exam=academic?.has(word);
-          if(!pass&&academic&&(exam?examCount>=examLimit:words.length-examCount>=SIZE-examLimit))continue;
-          if(pass<2&&(glosses.has(gloss)||sentences.has(row.en)))continue;
-          if(exam)examCount++;
-          glosses.add(gloss);sentences.add(row.en);words.push(word);
+          const row=bank.get(word),i=row.level-1;
+          if(!remaining[i]||words.includes(word))continue;
+          const gloss=row.ko.split(/[,;·(]/)[0].trim();
+          if(strict&&(glosses.has(gloss)||sentences.has(row.en)))continue;
+          remaining[i]--;glosses.add(gloss);sentences.add(row.en);words.push(word);
           if(words.length===SIZE)break;
         }
       }
     }
     if(words.length!==SIZE)throw Error('단어가 부족합니다.');
     const repeats=words.filter(w=>recent.has(w)||studied.has(w)).length;
-    return {words,stage:0,round:0,order:indices(),pos:0,miss:[],errors:[[],[],[]],tries:0,repeats};
+    return {words,stage:0,round:0,order:indices(),pos:0,miss:[],errors:[[],[],[]],tries:0,repeats,curriculum:83};
+  }
+  function nextRoutine(bank,logs,studied,key){
+    const current=logs[key];
+    if(!valid(current)||current.stage!==3)return null;
+    const {previous=[],...finished}=current;
+    return {...select(bank,logs,studied,key),previous:[...previous,finished]};
   }
   function valid(s){
+    return Boolean(validSet(s)&&(s.previous===undefined||Array.isArray(s.previous)&&
+      s.previous.every(p=>validSet(p)&&p.stage===3&&p.previous===undefined)));
+  }
+  function validSet(s){
     const ints=a=>Array.isArray(a)&&a.length<=SIZE&&new Set(a).size===a.length&&a.every(x=>Number.isInteger(x)&&x>=0&&x<SIZE);
     return s&&Array.isArray(s.words)&&s.words.length===SIZE&&new Set(s.words).size===SIZE&&s.words.every(w=>typeof w==='string'&&/^[a-z]{2,30}$/.test(w))&&
       [0,1,2,3].includes(s.stage)&&[s.pos,s.round,s.tries,s.repeats].every(n=>Number.isSafeInteger(n)&&n>=0)&&s.repeats<=SIZE&&
@@ -121,9 +134,9 @@ globalThis.DailyEngine = (() => {
     return {...state,history:{...state.history,[key]:stats},progress:{...state.progress,[row.id]:p},daily:{...state.daily,[key]:next}};
   }
   function streak(logs,key){
-    let d=logs[key]?.stage===3?key:shift(key,-1),count=0;
-    while(logs[d]?.stage===3){count++;d=shift(d,-1);}
+    let d=completed(logs[key])?key:shift(key,-1),count=0;
+    while(completed(logs[d])){count++;d=shift(d,-1);}
     return count;
   }
-  return {dateKey,shift,select,shuffle,valid,options,advance,record,check,streak};
+  return {dateKey,shift,select,nextRoutine,completed,routines,shuffle,valid,options,advance,record,check,streak};
 })();

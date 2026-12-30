@@ -228,3 +228,11 @@ body.dy-typing #dy-lesson{
 #dy-lesson[data-fit=small] .dy-kr{font-size:13px;line-height:1.2}
 #dy-lesson[data-fit=small] :is(.dy-skip,.dy-feedback,.dy-dismiss){min-height:32px;height:auto;font-size:13px}
 #dy-lesson[data-fit=small] :is(.dy-go,input){min-height:38px;height:38px}
+
+.dy .dy-review-link{width:100%;min-height:44px;margin-top:6px;color:var(--d-dark);font-weight:600;font-size:14px}
+.dy .dy-review-link:hover{text-decoration:underline}
+.dy-history{border-top:1px solid var(--d-line)}
+.dy-history summary{color:var(--d-dark);padding:13px 0;cursor:pointer;font-weight:650}
+.dy-history summary:focus-visible{outline:2px solid var(--d-green);outline-offset:2px}
+.dy-history .dy-list{margin-bottom:10px}
+.dy-history .dy-list b{overflow-wrap:anywhere}

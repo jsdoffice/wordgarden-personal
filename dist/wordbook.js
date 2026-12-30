@@ -6,7 +6,7 @@ window.Wordbook = (() => {
   const icon=name=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]||''}</svg>`;
   const keyOf = word => String(word).trim().toLowerCase();
   const selectionKey = word => ['custom','personal','sentences'].includes(wordFilter)?'custom:'+word.id:keyOf(word.word);
-  const labels = [['all','전체 학습 단어'],['life','생활 영어'],['exam','IELTS · TOEFL'],['daily','오늘의 데일리'],['personal','나만의 단어'],['sentences','문장에서 저장'],['saved','별표 단어'],['custom','직접 추가'],['learning','학습 중']];
+  const labels = [['all','전체 학습 단어'],['life','생활 영어 전체'],['level1','생활 영어 · 하'],['level2','생활 영어 · 중'],['level3','생활 영어 · 중상'],['exam','고급 어휘'],['daily','이번 데일리 루틴'],['personal','나만의 단어'],['sentences','문장에서 저장'],['saved','별표 단어'],['custom','직접 추가'],['learning','학습 중']];
   let readerRestored=false;
   function restoreReader(){
     if(readerRestored)return;readerRestored=true;
@@ -34,17 +34,24 @@ window.Wordbook = (() => {
     return map;
   }
   function rows() {
-    const query=ui.query.trim().toLowerCase(), grouped=groups();
-    if(['all','life','exam'].includes(wordFilter)){
-      return studyWords.filter(row=>(wordFilter==='all'||row.track===wordFilter)&&
+    const query=ui.query.trim().toLowerCase();
+    if(['all','life','exam','level1','level2','level3'].includes(wordFilter)){
+      return studyWords.filter(row=>(wordFilter==='all'||row.track===wordFilter||'level'+row.level===wordFilter)&&
         (!query||row.word.includes(query)||row.meaning.includes(query)));
     }
-    const todayWords=wordFilter==='daily'?Daily.wordSet():null;
+    if(wordFilter==='daily'){
+      const index=new Map(studyWords.map(row=>[row.word,row]));
+      return Array.from(Daily.wordSet(),word=>{
+        const r=Daily.row(word);
+        return index.get(word)||{word,id:r.id,meaning:r.ko,category:'이전 루틴'};
+      }).filter(row=>!query||row.word.includes(query)||row.meaning.includes(query));
+    }
+    const grouped=groups();
     const candidates=['personal','sentences','custom'].includes(wordFilter)?state.custom:vocabulary();
     return candidates.filter(word => {
       const peers=grouped.get(keyOf(word.word))||[word];
       return (!query||word.word.toLowerCase().includes(query)||word.meaning.includes(query)) &&
-        (todayWords?.has(keyOf(word.word))||wordFilter==='personal'||wordFilter==='sentences'&&word.savedFromSentence||wordFilter==='custom'&&!word.savedFromSentence||wordFilter==='saved'&&peers.some(w=>state.progress[w.id]?.star)||wordFilter==='learning'&&peers.some(w=>state.progress[w.id]));
+        (wordFilter==='personal'||wordFilter==='sentences'&&word.savedFromSentence||wordFilter==='custom'&&!word.savedFromSentence||wordFilter==='saved'&&peers.some(w=>state.progress[w.id]?.star)||wordFilter==='learning'&&peers.some(w=>state.progress[w.id]));
     });
   }
   function displayRows() {
@@ -110,7 +117,7 @@ window.Wordbook = (() => {
     if(typeof swipeCleanup==='function')swipeCleanup();swipeCleanup=null;
     ui.filtersOpen=false;clearAudioFocus();
     restoreReader();
-    main.innerHTML=title('MY VOCABULARY','나의 단어장',`${fmt(studyWords.length)}개 단어 · 생활 영어 2,400개 · IELTS·TOEFL 1,100개`)+`
+    main.innerHTML=title('MY VOCABULARY','나의 단어장',`${fmt(studyWords.length)}개 단어 · 생활 영어 2,450개 · 고급 1,050개`)+`
       <section class="wb-workspace" aria-label="나의 단어장">
         <div class="wb-topbar focus-browser-toolbar"><div class="wb-modes" role="group" aria-label="단어장 보기 방식"><button data-wordbook-mode="card" aria-pressed="${ui.mode==='card'}">${icon('card')}<span>카드</span></button><button data-wordbook-mode="list" aria-pressed="${ui.mode==='list'}">${icon('list')}<span>목록</span></button></div><div class="wb-top-actions"><select id="wbCollection" class="wb-collection-select" aria-label="단어장 선택">${labels.map(([value,label])=>`<option value="${value}" ${wordFilter===value?'selected':''}>${label}</option>`).join('')}</select><button type="button" class="wb-filter-toggle ${ui.query.trim()||wordFilter!=='all'?'has-filter':''}" id="wbFiltersToggle" aria-expanded="${ui.filtersOpen}" aria-controls="wbFiltersPanel"><span>도구</span></button></div></div>
         <section class="wb-search-panel" id="wbFiltersPanel" tabindex="-1" aria-label="단어장 도구" ${ui.filtersOpen?'':'hidden'}><div class="focus-tools-heading"><strong>도구</strong><button type="button" class="secondary" id="wbToolsClose" aria-label="단어장 도구 닫기">닫기 ×</button></div><label class="word-toolbar"><span class="wb-search-label">단어 찾기</span><input id="search" type="search" value="${esc(ui.query)}" placeholder="영어 단어 또는 뜻 검색" aria-label="단어 검색" autocomplete="off"></label><div class="wb-filters" role="group" aria-label="단어 필터">${labels.map(([key,label])=>`<button type="button" class="${wordFilter===key?'primary':'secondary'}" data-filter="${key}" aria-pressed="${wordFilter===key}">${label}</button>`).join('')}</div><div class="focus-tools-actions"><button type="button" class="secondary focus-tools-action" data-workout-open="personal">내 단어 실전 연습</button><button type="button" class="wb-add-button focus-tools-action" id="addWord">+ 단어 추가</button><button type="button" class="secondary focus-tools-action" id="wbRepeatAudio" data-menu-audio-open>전체 반복듣기</button></div></section>

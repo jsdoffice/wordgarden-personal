@@ -15,7 +15,7 @@ window.Daily=(()=>{
   const dateTitle=k=>Number(k.slice(5,7))+'월 '+Number(k.slice(8))+'일 '+ '일월화수목금토'[new Date(k+'T00:00Z').getUTCDay()]+'요일';
   let bank=null,active='',live=null,clock=null,month='',busy=false,opened=false;
   // Keep old prompts available for saved lessons, but never assign them to new ones.
-  const course=new Map();
+  const course=new Map(),levels=['생활 영어 · 하','생활 영어 · 중','생활 영어 · 중상','고급'];
   const logs=()=>state.daily||{};
   function getBank(){
     if(bank)return bank;
@@ -30,7 +30,7 @@ window.Daily=(()=>{
       if(!kr||!en||!pos||!ko||!ipa)continue;
       const parts=en.split(new RegExp('\\b'+word+'\\b','i'));
       if(parts.length!==2)continue;
-      bank.set(word,{word,pos,ipa,ko,en,kr,parts,id:src.id});
+      bank.set(word,{word,pos,ipa,ko,en,kr,parts,id:src.id,level:window.DAILY_LEVELS[word]||0});
       if(rows===window.DAILY_LEXICON)course.set(word,bank.get(word));
     }
     return bank;
@@ -38,22 +38,33 @@ window.Daily=(()=>{
   function studyWords(){
     getBank();
     return Array.from(course.values(),r=>{
-      const exam=window.DAILY_ACADEMIC.has(r.word);
+      const exam=r.level===4;
       return {id:r.id,word:r.word,kind:'word',meaning:r.ko,ipa:r.ipa,
         sentence:r.en,translation:r.kr,track:exam?'exam':'life',
-        category:exam?'IELTS · TOEFL':'생활 영어'};
+        level:r.level,category:levels[r.level-1]};
     });
+  }
+  function studiedWords(){
+    const studied=new Set();
+    for(const row of words())if(state.progress[row.id]?.attempts)studied.add(row.word.toLowerCase());
+    return studied;
   }
   function lesson(k){
     const map=getBank(),prior=logs()[k];
-    if(E.valid(prior)&&(prior.tries||prior.curriculum===3500)&&prior.words.every(w=>(prior.tries?map:course).has(w)))return prior;
-    const studied=new Set();
-    for(const row of words())if(state.progress[row.id]?.attempts)studied.add(row.word.toLowerCase());
-    return {...E.select(course,logs(),studied,k,window.DAILY_ACADEMIC),curriculum:3500};
+    if(E.valid(prior)&&(prior.tries||prior.curriculum===83)&&prior.words.every(w=>(prior.tries?map:course).has(w)))return prior;
+    return E.select(course,logs(),studiedWords(),k);
+  }
+  function startNext(){
+    if(!opened||busy||roll()||live.stage!==3)return;
+    if(logs()[active]!==live&&JSON.stringify(logs()[active])!==JSON.stringify(live)){pageView();return;}
+    const next=E.nextRoutine(course,logs(),studiedWords(),active);
+    if(!next||!window.WorkoutContext?.commit({...state,daily:{...logs(),[active]:next}}))return;
+    pageView();
+    window.scrollTo(0,0);
   }
   function homeLabel(){
-    const s=logs()[todayKey()];
-    return !s?.tries?'오늘의 20단어':s.stage===3?'도장 완료 ✓':(s.stage+1)+'단계 이어서';
+    const s=logs()[todayKey()],n=E.completed(s);
+    return s?.stage===3?n+'회 완료 ✓':n?(n+1)+'회차 이어서':!s?.tries?'오늘의 20단어':(s.stage+1)+'단계 이어서';
   }
   // MobileUI tracks both the height and the pan of the visual viewport.
   // Fit the actual question, including the translation, before the next paint.
@@ -96,7 +107,7 @@ window.Daily=(()=>{
       </div>
       <div class="dy-layout"><div id="dy-lesson"></div>
         <div class="dy-side"><section class="dy-calendar" aria-label="도장 달력" id="dy-cal"></section>
-        <button type="button" class="dy-book">${svg('book')}<span>오늘의 단어장</span><b>20개</b>${svg('next')}</button>
+        <button type="button" class="dy-book">${svg('book')}<span>이번 루틴 단어장</span><b>20개</b>${svg('next')}</button>
         <button type="button" class="dy-book dy-course">${svg('book')}<span>전체 학습 단어</span><b>${course.size.toLocaleString('ko-KR')}개</b>${svg('next')}</button>
         <button type="button" class="dy-reminder">${svg('bell')} 오전 9시 30분 캘린더 알림</button></div>
       </div>
@@ -129,12 +140,12 @@ window.Daily=(()=>{
     if(!el)return;
     const first=new Date(month+'-01T00:00:00Z');
     const y=first.getUTCFullYear(),m=first.getUTCMonth(),days=new Date(Date.UTC(y,m+1,0)).getUTCDate();
-    const count=Object.keys(logs()).filter(k=>k.slice(0,7)===month&&logs()[k].stage===3).length;
+    const count=Object.keys(logs()).filter(k=>k.slice(0,7)===month&&E.completed(logs()[k])>0).length;
     let cells='<span></span>'.repeat(first.getUTCDay());
     for(let i=1;i<=days;i++){
-      const k=month+'-'+String(i).padStart(2,'0'),s=logs()[k]?.tries?logs()[k]:null,done=s?.stage===3;
+      const k=month+'-'+String(i).padStart(2,'0'),done=E.completed(logs()[k]),s=(done||logs()[k]?.tries)?logs()[k]:null;
       const cls=[done?'stamped':s?'partial':'',k===active?'today':'',k>active?'later':''].join(' ');
-      const label=dateTitle(k)+(done?' 완료':s?' 진행 중':'');
+      const label=dateTitle(k)+(done?' '+done+'회 완료':s?' 진행 중':'');
       const date=`<span>${i}</span>${done?svg('check'):''}`;
       cells+=s?`<button type="button" class="${cls}" data-log="${k}" aria-label="${label}">${date}</button>`:`<span class="${cls}" aria-label="${label}">${date}</span>`;
     }
@@ -146,26 +157,30 @@ window.Daily=(()=>{
     });
     el.querySelectorAll('[data-log]').forEach(b=>b.onclick=()=>{
       const k=b.dataset.log,s=logs()[k];
-      const sub=s.stage===3?'세 단계 완료 · '+s.tries+'문항':(s.stage+1)+'단계 진행 중 · '+s.tries+'문항';
-      const list=s.words.map((w,i)=>{
-        const r=getBank().get(w);
-        if(!r)return '';
-        const wrong=s.errors.some(a=>a.includes(i));
-        return `<li><b lang="en">${esc(w)}</b><span>${esc(r.ko)}</span>${wrong?'<small>오답</small>':''}</li>`;
-      }).join('');
-      modal(dateTitle(k),'<p>'+sub+'</p><ul class="dy-list">'+list+'</ul>');
+      const summary=E.routines(s).map((set,n)=>{
+        const status=set.stage===3?'완료':set.tries?(set.stage+1)+'단계 진행 중':'시작 전';
+        const list=set.words.map((w,i)=>{
+          const r=getBank().get(w);
+          if(!r)return '';
+          const wrong=set.errors.some(a=>a.includes(i));
+          return `<li><b lang="en">${esc(w)}</b><span>${esc(r.ko)}</span>${wrong?'<small>오답</small>':''}</li>`;
+        }).join('');
+        return `<details class="dy-history" ${set===s?'open':''}><summary>${n+1}회차 · ${status} · ${set.tries}문항</summary><ul class="dy-list">${list}</ul></details>`;
+      }).reverse().join('');
+      modal(dateTitle(k),'<p>완료한 루틴 '+E.completed(s)+'회 · '+E.completed(s)*20+'단어</p>'+summary);
     });
   }
   function stepper(){
     return '<ol class="dy-steps">'+stages.map((label,i)=>`<li class="${i===live.stage?'now':i<live.stage?'past':''}" ${i===live.stage?'aria-current="step"':''}><i>${i<live.stage?svg('check'):i+1}</i>${label}</li>`).join('')+'</ol>';
   }
   function finish(){
-    const missed=new Set(live.errors.flat()).size;
-    return `<div class="dy-complete"><div class="dy-seal">${svg('check')}<b>완료</b></div><h2>오늘의 20단어를 다 익혔어요</h2>
-      <p>${dateTitle(active)}에 도장을 찍었어요.</p>
+    const missed=new Set(live.errors.flat()).size,done=E.completed(live);
+    return `<div class="dy-complete"><div class="dy-seal">${svg('check')}<b>완료</b></div><h2>오늘 ${done}회차를 마쳤어요</h2>
+      <p>오늘 총 ${done*20}단어 · ${done===1?'도장을 찍었어요':'도장 완료'}</p>
       <div class="dy-results">${stages.map((name,i)=>`<div><span>${name}</span><b>${20-live.errors[i].length} / 20</b></div>`).join('')}</div>
       <p>첫 시도 정답 수예요.<br>${missed?'틀린 '+missed+'개도 모두 다시 맞혔어요.':'세 단계 모두 한 번에 맞혔어요.'}</p>
-      <button class="dy-go" type="button" id="dy-review">오늘의 단어장 열기 ${svg('arrow')}</button></div>`;
+      <button class="dy-go" type="button" id="dy-next">다음 20단어 시작 ${svg('arrow')}</button>
+      <button class="dy-review-link" type="button" id="dy-review">이번 루틴 단어장 보기</button></div>`;
   }
   function draw(focus=false){
     if(!opened)return;
@@ -175,6 +190,7 @@ window.Daily=(()=>{
     if(s.stage===3){
       root.innerHTML=stepper()+'<div class="dy-card">'+finish()+'</div>';
       scheduleFit();
+      root.querySelector('#dy-next').onclick=startNext;
       root.querySelector('#dy-review').onclick=()=>Wordbook.openDaily();
       calendar(main.querySelector('#dy-cal'));
       if(focus)window.scrollTo(0,0);
@@ -192,7 +208,7 @@ window.Daily=(()=>{
     const interaction=step===0?
       '<div class="dy-choices">'+opts.map((v,i)=>`<button type="button" data-index="${i}"><i>${i+1}</i><span>${esc(v)}</span></button>`).join('')+'</div>':
       `<form class="dy-form"><input type="text" aria-label="영단어 입력" placeholder="영단어 입력" lang="en" inputmode="text" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" maxlength="70" spellcheck="false"><button type="submit" class="dy-go" disabled>정답 확인 ${svg('arrow')}</button></form>`;
-    const round=s.round?'오답 재도전 '+s.round+'회':s.repeats?'복습 '+s.repeats+'개 포함':'오늘의 20단어';
+    const round=s.round?'오답 재도전 '+s.round+'회':(E.completed(s)+1)+'회차 · '+(s.repeats?'복습 '+s.repeats+'개':'20단어');
     const card=stepper()+`<section class="dy-card" data-stage="${step}">
       <div class="dy-counter"><span>${round}</span><div role="progressbar" aria-label="이번 회차" aria-valuemin="0" aria-valuenow="${s.pos}" aria-valuemax="${s.order.length}"><i style="width:${s.pos/s.order.length*100}%"></i></div><strong>${s.pos+1} <span>/ ${s.order.length}</span></strong>
         ${step?'<button class="dy-dismiss" type="button" aria-label="키보드 닫기">'+svg('next')+'</button>':''}</div>
@@ -248,7 +264,7 @@ window.Daily=(()=>{
       const feedback=root.querySelector('.dy-feedback');
       feedback.classList.add(ok?'right':'wrong');
       const transition=live.stage!==step||live.round!==s.round;
-      const status=transition?(live.stage===3?'오늘 학습 완료':live.stage!==step?'다음은 '+stages[live.stage]:'오답 '+live.order.length+'개 다시 풀기'):'';
+      const status=transition?(live.stage===3?'이번 루틴 완료':live.stage!==step?'다음은 '+stages[live.stage]:'오답 '+live.order.length+'개 다시 풀기'):'';
       feedback.innerHTML=svg(ok?'check':'wrong')+'<span>'+(ok?'정답이에요':esc(row.word)+' · '+esc(row.ko))+(status?'<small>'+esc(status)+'</small>':'')+'</span>';
       if(input)scheduleFit();
       if(live.stage===3)calendar(main.querySelector('#dy-cal'));
