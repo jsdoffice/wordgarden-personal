@@ -6,7 +6,7 @@ window.Wordbook = (() => {
   const icon=name=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]||''}</svg>`;
   const keyOf = word => String(word).trim().toLowerCase();
   const selectionKey = word => ['custom','personal','sentences'].includes(wordFilter)?'custom:'+word.id:keyOf(word.word);
-  const labels = [['all','전체 단어'],['personal','나만의 단어'],['sentences','문장에서 저장'],['saved','별표 단어'],['custom','직접 추가'],['learning','학습 중']];
+  const labels = [['all','전체 단어'],['daily','오늘의 데일리'],['personal','나만의 단어'],['sentences','문장에서 저장'],['saved','별표 단어'],['custom','직접 추가'],['learning','학습 중']];
   let readerRestored=false;
   function restoreReader(){
     if(readerRestored)return;readerRestored=true;
@@ -35,11 +35,12 @@ window.Wordbook = (() => {
   }
   function rows() {
     const query=ui.query.trim().toLowerCase(), grouped=groups();
+    const todayWords=wordFilter==='daily'?Daily.wordSet():null;
     const candidates=['personal','sentences','custom'].includes(wordFilter)?state.custom:vocabulary();
     return candidates.filter(word => {
       const peers=grouped.get(keyOf(word.word))||[word];
       return (!query||word.word.toLowerCase().includes(query)||word.meaning.includes(query)) &&
-        (wordFilter==='all'||wordFilter==='personal'||wordFilter==='sentences'&&word.savedFromSentence||wordFilter==='custom'&&!word.savedFromSentence||wordFilter==='saved'&&peers.some(w=>state.progress[w.id]?.star)||wordFilter==='learning'&&peers.some(w=>state.progress[w.id]));
+        (todayWords?.has(keyOf(word.word))||wordFilter==='all'||wordFilter==='personal'||wordFilter==='sentences'&&word.savedFromSentence||wordFilter==='custom'&&!word.savedFromSentence||wordFilter==='saved'&&peers.some(w=>state.progress[w.id]?.star)||wordFilter==='learning'&&peers.some(w=>state.progress[w.id]));
     });
   }
   function displayRows() {
@@ -48,6 +49,8 @@ window.Wordbook = (() => {
   }
   function clearAudioFocus(){ui.audioFocus=null;ui.audioText='';ui.audioWordId='';}
   function metadata(word) {
+    const daily=wordFilter==='daily'&&Daily.row(word.word);
+    if(daily)return {meaning:daily.ko,ipa:daily.ipa,pos:[daily.pos]};
     const data=window.WORDBOOK_DATA?.[keyOf(word.word)]||{};
     return {ipa:word.ipaInput||data.ipa||word.ipa?.replace(/^\/|\/$/g,'')||'',pos:word.posInput?[word.posInput]:data.pos||[],meaning:word.id.startsWith('c')?word.meaning:data.meaning||word.meaning};
   }
@@ -62,6 +65,8 @@ window.Wordbook = (() => {
   }
   function examples(word) {
     const all=[];
+    const daily=wordFilter==='daily'&&Daily.row(word.word);
+    if(daily)all.push([daily.en,daily.kr]);
     // Preserve a user's own bilingual example, including one imported in an older backup.
     const customRows=word.id.startsWith('c')?[word]:state.custom.filter(w=>keyOf(w.word)===keyOf(word.word));
     for(const custom of customRows) {
@@ -230,5 +235,9 @@ window.Wordbook = (() => {
     else{markAudio();scheduleFit();rememberReader();}
     return true;
   }
-  return {page:pageView,render,examples,metadata,rows,followAudio,resumeAudioItem,audioItems:()=>audioItemsFor(rows())};
+  function openDaily(){
+    restoreReader();wordFilter='daily';wordLimit=40;ui.mode='list';ui.query='';ui.selected='';ui.exampleIndex=0;
+    show('words');
+  }
+  return {page:pageView,openDaily,render,examples,metadata,rows,followAudio,resumeAudioItem,audioItems:()=>audioItemsFor(rows())};
 })();

@@ -1,0 +1,229 @@
+/* Daily is a separate route. It shares the existing word IDs and one backup transaction. */
+window.Daily=(()=>{
+  'use strict';
+  const E=DailyEngine, todayKey=()=>E.dateKey(), stages=['뜻 고르기','영단어 쓰기','빈칸 채우기'];
+  const icons={
+    audio:'<path d="M11 4 5 9H2v6h3l6 5zM15 8q4 4 0 8M18 5q7 7 0 14"/>',
+    prev:'<path d="m15 6-6 6 6 6"/>',next:'<path d="m9 6 6 6-6 6"/>',
+    calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/>',
+    check:'<path d="m5 12 5 5 9-10"/>',wrong:'<path d="m6 6 12 12M18 6 6 18"/>',
+    bell:'<path d="M18 10a6 6 0 0 0-12 0c0 5-2 5-2 7h16c0-2-2-2-2-7M10 20q2 2 4 0M12 2v2"/>',
+    book:'<path d="M12 6Q8 3 2 5v14q5-2 10 1 5-3 10-1V5q-6-2-10 1v14"/>',
+    arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>'
+  };
+  const svg=name=>'<svg class="dy-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>';
+  const dateTitle=k=>Number(k.slice(5,7))+'월 '+Number(k.slice(8))+'일 '+ '일월화수목금토'[new Date(k+'T00:00Z').getUTCDay()]+'요일';
+  let bank=null,active='',live=null,clock=null,month='',busy=false,opened=false;
+  const logs=()=>state.daily||{};
+  function getBank(){
+    if(bank)return bank;
+    const dict=new Map(DICTIONARY.map(row=>[row.word,row]));
+    const examples=new Map([...window.EVERYDAY_BANK,...window.TRANSLATION_BANK].map(r=>[r.id,r]));
+    bank=new Map();
+    for(const [word,pos,ipa,ko,example,meaning] of window.DAILY_LEXICON){
+      const src=dict.get(word);
+      if(!src||bank.has(word))continue;
+      const pair=meaning?null:examples.get(example);
+      const en=pair?pair.english:example,kr=pair?pair.korean:meaning;
+      if(!kr||!en||!pos||!ko||!ipa)continue;
+      const parts=en.split(new RegExp('\\b'+word+'\\b','i'));
+      if(parts.length!==2)continue;
+      bank.set(word,{word,pos,ipa,ko,en,kr,parts,id:src.id});
+    }
+    return bank;
+  }
+  function lesson(k){
+    const map=getBank(),prior=logs()[k];
+    if(E.valid(prior)&&prior.words.every(w=>map.has(w)))return prior;
+    const studied=new Set();
+    for(const row of words())if(state.progress[row.id]?.attempts)studied.add(row.word.toLowerCase());
+    return E.select(map,logs(),studied,k);
+  }
+  function homeLabel(){
+    const s=logs()[todayKey()];
+    return !s?.tries?'오늘의 20단어':s.stage===3?'도장 완료 ✓':(s.stage+1)+'단계 이어서';
+  }
+  function stop(){
+    clearTimeout(clock);clock=null;busy=false;opened=false;
+    document.body.classList.remove('daily-mode');
+  }
+  function pageView(){
+    stop();opened=true;
+    document.body.classList.add('daily-mode');
+    active=todayKey();live=lesson(active);month=active.slice(0,7);
+    main.innerHTML=`<section class="dy" aria-label="데일리 학습">
+      <div class="dy-heading"><h1>데일리</h1><span class="dy-date">${dateTitle(active)}</span>
+        <button class="dy-mobile-cal" type="button">${svg('calendar')} 도장 달력</button>
+      </div>
+      <div class="dy-layout"><div id="dy-lesson"></div>
+        <div class="dy-side"><section class="dy-calendar" aria-label="도장 달력" id="dy-cal"></section>
+        <button type="button" class="dy-book">${svg('book')}<span>오늘의 단어장</span><b>20개</b>${svg('next')}</button>
+        <button type="button" class="dy-reminder">${svg('bell')} 오전 9시 30분 캘린더 알림</button></div>
+      </div>
+      <dialog class="dy-dialog" aria-label="데일리 정보"></dialog>
+    </section>`;
+    main.querySelector('.dy-book').onclick=()=>{if(roll())return;Wordbook.openDaily();};
+    main.querySelector('.dy-reminder').onclick=reminder;
+    main.querySelector('.dy-mobile-cal').onclick=()=>{month=active.slice(0,7);modal('도장 달력','<div id="dy-cal-pop"></div>');calendar(main.querySelector('#dy-cal-pop'));};
+    draw();calendar(main.querySelector('#dy-cal'));
+    // Preserve the daily selection even when other quizzes change vocabulary progress.
+    const pin=()=>{
+      if(opened&&!logs()[active])window.WorkoutContext?.commit({...state,daily:{...logs(),[active]:live}});
+    };
+    if(window.WorkoutContext)pin();
+    else document.addEventListener('DOMContentLoaded',pin,{once:true});
+  }
+  function modal(title,html){
+    const box=main.querySelector('.dy-dialog');
+    box.innerHTML=`<div class="dy-dialog-head"><h2>${esc(title)}</h2><button type="button" aria-label="닫기">${svg('wrong')}</button></div>${html}`;
+    box.querySelector('button').onclick=()=>box.close();
+    if(!box.open)box.showModal();
+  }
+  function reminder(){
+    modal('데일리 알림',`<p>매일 오전 9시 30분 일정이에요.<br>한국 시간 기준이에요.</p>
+      <p>아래 일정을 기기 캘린더에 추가하세요.<br>캘린더 알림을 켜야 받을 수 있어요.</p>
+      <a class="dy-go" href="daily.ics">캘린더에 추가하기 ${svg('calendar')}</a>`);
+  }
+  function calendar(el){
+    if(!el)return;
+    const first=new Date(month+'-01T00:00:00Z');
+    const y=first.getUTCFullYear(),m=first.getUTCMonth(),days=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+    const count=Object.keys(logs()).filter(k=>k.slice(0,7)===month&&logs()[k].stage===3).length;
+    let cells='<span></span>'.repeat(first.getUTCDay());
+    for(let i=1;i<=days;i++){
+      const k=month+'-'+String(i).padStart(2,'0'),s=logs()[k]?.tries?logs()[k]:null,done=s?.stage===3;
+      const cls=[done?'stamped':s?'partial':'',k===active?'today':'',k>active?'later':''].join(' ');
+      const label=dateTitle(k)+(done?' 완료':s?' 진행 중':'');
+      const date=`<span>${i}</span>${done?svg('check'):''}`;
+      cells+=s?`<button type="button" class="${cls}" data-log="${k}" aria-label="${label}">${date}</button>`:`<span class="${cls}" aria-label="${label}">${date}</span>`;
+    }
+    el.innerHTML=`<div class="dy-cal-top"><strong>${y}년 ${m+1}월</strong><button type="button" aria-label="이전 달">${svg('prev')}</button><button type="button" aria-label="다음 달" ${month>=active.slice(0,7)?'disabled':''}>${svg('next')}</button></div>
+    <div class="dy-grid">${[...'일월화수목금토'].map(d=>'<b>'+d+'</b>').join('')}${cells}</div>
+    <div class="dy-cal-foot"><span>이달의 도장 <b>${count}개</b></span><span>연속 완료 <b>${E.streak(logs(),active)}일</b></span></div>`;
+    el.querySelectorAll('.dy-cal-top button').forEach((b,i)=>b.onclick=()=>{
+      month=new Date(Date.UTC(y,m+(i?1:-1),1)).toISOString().slice(0,7);calendar(el);
+    });
+    el.querySelectorAll('[data-log]').forEach(b=>b.onclick=()=>{
+      const k=b.dataset.log,s=logs()[k];
+      const sub=s.stage===3?'세 단계 완료 · '+s.tries+'문항':(s.stage+1)+'단계 진행 중 · '+s.tries+'문항';
+      const list=s.words.map((w,i)=>{
+        const r=getBank().get(w);
+        if(!r)return '';
+        const wrong=s.errors.some(a=>a.includes(i));
+        return `<li><b lang="en">${esc(w)}</b><span>${esc(r.ko)}</span>${wrong?'<small>오답</small>':''}</li>`;
+      }).join('');
+      modal(dateTitle(k),'<p>'+sub+'</p><ul class="dy-list">'+list+'</ul>');
+    });
+  }
+  function stepper(){
+    return '<ol class="dy-steps">'+stages.map((label,i)=>`<li class="${i===live.stage?'now':i<live.stage?'past':''}" ${i===live.stage?'aria-current="step"':''}><i>${i<live.stage?svg('check'):i+1}</i>${label}</li>`).join('')+'</ol>';
+  }
+  function finish(){
+    const missed=new Set(live.errors.flat()).size;
+    return `<div class="dy-complete"><div class="dy-seal">${svg('check')}<b>완료</b></div><h2>오늘의 20단어를 다 익혔어요</h2>
+      <p>${dateTitle(active)}에 도장을 찍었어요.</p>
+      <div class="dy-results">${stages.map((name,i)=>`<div><span>${name}</span><b>${20-live.errors[i].length} / 20</b></div>`).join('')}</div>
+      <p>첫 시도 정답 수예요.<br>${missed?'틀린 '+missed+'개도 모두 다시 맞혔어요.':'세 단계 모두 한 번에 맞혔어요.'}</p>
+      <button class="dy-go" type="button" id="dy-review">오늘의 단어장 열기 ${svg('arrow')}</button></div>`;
+  }
+  function draw(focus=false){
+    if(!opened)return;
+    const root=main.querySelector('#dy-lesson');
+    if(!root)return;
+    const s=live;
+    if(s.stage===3){
+      root.innerHTML=stepper()+'<div class="dy-card">'+finish()+'</div>';
+      root.querySelector('#dy-review').onclick=()=>Wordbook.openDaily();
+      calendar(main.querySelector('#dy-cal'));
+      if(focus)window.scrollTo(0,0);
+      return;
+    }
+    const row=bank.get(s.words[s.order[s.pos]]),step=s.stage;
+    const instruction=['단어의 뜻을 고르세요','뜻에 맞는 영단어를 쓰세요','빈칸에 들어갈 단어를 쓰세요'][step];
+    const pos='<span class="dy-pos">'+esc(row.pos)+'</span>';
+    const prompt=[
+      `<div class="dy-word"><span lang="en">${esc(row.word)}</span><button class="dy-sound" type="button" aria-label="발음 듣기">${svg('audio')}</button></div><div class="dy-ipa">${pos}<span lang="en">/${esc(row.ipa)}/</span></div>`,
+      `<div class="dy-meaning">${esc(row.ko)}</div>${pos}`,
+      `<div class="dy-sentence" lang="en">${esc(row.parts[0])}<span class="dy-gap" aria-label="빈칸"></span>${esc(row.parts[1])}</div><p class="dy-kr">${esc(row.kr)}</p>`
+    ][step];
+    const opts=step===0?E.options(s,bank,active):[];
+    const interaction=step===0?
+      '<div class="dy-choices">'+opts.map((v,i)=>`<button type="button" data-index="${i}"><i>${i+1}</i><span>${esc(v)}</span></button>`).join('')+'</div>':
+      `<form class="dy-form"><input type="text" aria-label="영단어 입력" placeholder="영단어 입력" lang="en" inputmode="text" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" maxlength="70" spellcheck="false"><button type="submit" class="dy-go" disabled>정답 확인 ${svg('arrow')}</button></form>`;
+    const round=s.round?'오답 재도전 '+s.round+'회':s.repeats?'복습 '+s.repeats+'개 포함':'오늘의 20단어';
+    root.innerHTML=stepper()+`<section class="dy-card" data-stage="${step}">
+      <div class="dy-counter"><span>${round}</span><div role="progressbar" aria-label="이번 회차" aria-valuemin="0" aria-valuenow="${s.pos}" aria-valuemax="${s.order.length}"><i style="width:${s.pos/s.order.length*100}%"></i></div><strong>${s.pos+1} <span>/ ${s.order.length}</span></strong></div>
+      <div class="dy-prompt" aria-live="polite"><h2>${instruction}</h2>${prompt}</div>
+      ${interaction}
+      <div class="dy-feedback" role="status"><button type="button" class="dy-skip">모르겠어요</button></div></section>`;
+    const sound=root.querySelector('.dy-sound');
+    if(sound)sound.onclick=()=>speak(row.word);
+    const input=root.querySelector('input'),form=root.querySelector('form');
+    if(form){
+      const go=form.querySelector('button');
+      input.oninput=()=>go.disabled=!input.value.trim();
+      input.onkeydown=e=>{if(e.key==='Enter'&&(e.isComposing||e.keyCode===229||e.repeat))e.preventDefault();};
+      form.onsubmit=e=>{e.preventDefault();if(input.value.trim())answer(input.value);};
+      go.onpointerdown=e=>{if(document.activeElement===input)e.preventDefault();};
+      if(focus)input.focus({preventScroll:true});
+    }
+    const buttons=root.querySelectorAll('[data-index]');
+    buttons.forEach(b=>b.onclick=()=>answer(opts[Number(b.dataset.index)]));
+    root.querySelector('.dy-skip').onclick=()=>answer('');
+    function answer(value){
+      if(!opened||busy||s!==live||roll())return;
+      busy=true;
+      const ok=E.check(value,row,step);
+      const next=E.record(state,s,row,ok,active,Date.now());
+      if(!window.WorkoutContext?.commit(next)){busy=false;return;}
+      live=next.daily[active];
+      buttons.forEach(b=>{
+        b.disabled=true;
+        const v=opts[Number(b.dataset.index)];
+        if(v===row.ko)b.classList.add('right');
+        else if(value===v)b.classList.add('wrong');
+      });
+      if(input){input.readOnly=true;input.classList.add(ok?'right':'wrong');form.querySelector('button').disabled=true;}
+      const feedback=root.querySelector('.dy-feedback');
+      feedback.classList.add(ok?'right':'wrong');
+      const transition=live.stage!==step||live.round!==s.round;
+      const status=transition?(live.stage===3?'오늘 학습 완료':live.stage!==step?'다음은 '+stages[live.stage]:'오답 '+live.order.length+'개 다시 풀기'):'';
+      feedback.innerHTML=svg(ok?'check':'wrong')+'<span>'+(ok?'정답이에요':esc(row.word)+' · '+esc(row.ko))+(status?'<small>'+esc(status)+'</small>':'')+'</span>';
+      if(live.stage===3)calendar(main.querySelector('#dy-cal'));
+      clock=setTimeout(()=>{busy=false;if(!roll())draw(step>0||live.stage===1);},ok?(transition?1100:550):(transition?2100:1650));
+    }
+  }
+  function roll(){
+    if(!opened)return false;
+    if(!main.querySelector('#dy-lesson')){stop();return true;}
+    if(todayKey()!==active){pageView();return true;}
+    return false;
+  }
+  document.addEventListener('keydown',e=>{
+    if(!opened||busy||e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.isComposing||live.stage!==0||e.target.closest?.('input,textarea,select,[contenteditable]')||document.querySelector('dialog[open]'))return;
+    if(/^[1-4]$/.test(e.key)){e.preventDefault();main.querySelector('#dy-lesson [data-index="'+(Number(e.key)-1)+'"]')?.click();}
+  });
+  function tick(){
+    if(document.hidden)return;
+    if(opened)roll();
+    const node=document.querySelector('#dy-home-label');
+    if(node)node.textContent=homeLabel();
+  }
+  setInterval(tick,15000);
+  document.addEventListener('visibilitychange',tick);
+  window.addEventListener('pageshow',tick);
+  window.addEventListener('storage',event=>{
+    if(event.key!==key||!event.newValue)return;
+    try{
+      const saved=JSON.parse(event.newValue);
+      if(!saved||!saved.history||!saved.progress||!Array.isArray(saved.custom))return;
+      const changed=opened&&JSON.stringify(saved.daily?.[active])!==JSON.stringify(logs()[active]);
+      state=saved;
+      if(changed)pageView();
+      else tick();
+    }catch{}
+  });
+  return {page:pageView,stop,homeLabel,todayKey,
+    wordSet:()=>new Set((opened&&active===todayKey()?live:lesson(todayKey())).words),
+    row:w=>getBank().get(w.toLowerCase())};
+})();

@@ -5,7 +5,7 @@
   const TARGET='https://jvoca.onrender.com';
   const MOVE_READY=true;
   const MAX=9000000,encoder=new TextEncoder();
-  const pages=new Set(['home','words','everyday','translation','lab','pronunciation','review','news','stats','settings']);
+  const pages=new Set(['home','daily','words','everyday','translation','lab','pronunciation','review','news','stats','settings']);
   const readers=new Set(['words','everyday','translation','lab']);
   const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
   const number=v=>typeof v==='number'&&Number.isFinite(v);
@@ -46,6 +46,12 @@
     if(d.wordAnswerMode!==undefined)must(['typing','choice','mixed'].includes(d.wordAnswerMode));
     if(d.sentenceAnswerMode!==undefined)must(['cards','typing'].includes(d.sentenceAnswerMode));
     if(d.sentenceLevel!==undefined)must(Number.isInteger(d.sentenceLevel)&&d.sentenceLevel>=0&&d.sentenceLevel<=5);
+    if(d.daily!==undefined){
+      must(object(d.daily));
+      for(const [date,lesson]of Object.entries(d.daily)){
+        must(/^\d{4}-\d{2}-\d{2}$/.test(date)&&Number.isFinite(Date.parse(date))&&DailyEngine.valid(lesson),'데일리 학습 기록을 확인해 주세요.');
+      }
+    }
     if(d.workouts!==undefined){
       const w=d.workouts,focus=new Set(['tense','number','articles','prepositions','collocation','vocabulary','listening','reading','other']);
       must(object(w)&&w.version===1&&object(w.progress)&&Array.isArray(w.attempts)&&w.attempts.length<=500&&object(w.newsLessons)&&object(w.settings));
