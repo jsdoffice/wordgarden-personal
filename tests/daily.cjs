@@ -17,9 +17,25 @@ assert.equal(E.dateKey(Date.parse('2026-12-31T14:59:59.999Z')),'2026-12-31');
 assert.equal(E.dateKey(Date.parse('2026-12-31T15:00:00Z')),'2027-01-01');
 const key='2026-12-30',all=new Set(),logs={};
 const days=Math.floor(bank.size/20);
+assert.equal(bank.size,3500);
+assert.equal(w.DAILY_ACADEMIC.size,1100);
+assert.equal(bank.size-w.DAILY_ACADEMIC.size,2400);
+for(const word of w.DAILY_ACADEMIC)assert(bank.has(word));
+for(const [word] of w.DAILY_ARCHIVE)assert(!bank.has(word)&&ids.has(word));
+for(const word of ['order','appointment','receipt','pay','station','store','bus','lunch','doctor']){
+  assert(bank.has(word)&&!w.DAILY_ACADEMIC.has(word));
+}
+for(const word of ['evidence','methodology','hypothesis','analyze','research']){
+  assert(w.DAILY_ACADEMIC.has(word));
+}
 for(let i=0;i<days+3;i++){
-  const k=E.shift(key,i),s=E.select(bank,logs,all,k);logs[k]=s;
+  const k=E.shift(key,i),s=E.select(bank,logs,all,k,w.DAILY_ACADEMIC);logs[k]=s;
   assert(E.valid(s));assert.equal(new Set(s.words).size,20);
+  if(i<days){
+    assert([6,7].includes(s.words.filter(word=>w.DAILY_ACADEMIC.has(word)).length));
+    assert.equal(new Set(s.words.map(word=>bank.get(word).en)).size,20);
+    assert.equal(new Set(s.words.map(word=>bank.get(word).ko.split(/[,;·(]/)[0])).size,20);
+  }
   for(const [pos,word]of s.words.entries()){
     if(i<days)assert(!all.has(word),'early repeat: '+word);
     if(i)assert(!logs[E.shift(k,-1)].words.includes(word));

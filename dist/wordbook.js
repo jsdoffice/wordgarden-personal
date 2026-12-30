@@ -6,7 +6,7 @@ window.Wordbook = (() => {
   const icon=name=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]||''}</svg>`;
   const keyOf = word => String(word).trim().toLowerCase();
   const selectionKey = word => ['custom','personal','sentences'].includes(wordFilter)?'custom:'+word.id:keyOf(word.word);
-  const labels = [['all','전체 단어'],['daily','오늘의 데일리'],['personal','나만의 단어'],['sentences','문장에서 저장'],['saved','별표 단어'],['custom','직접 추가'],['learning','학습 중']];
+  const labels = [['all','전체 학습 단어'],['life','생활 영어'],['exam','IELTS · TOEFL'],['daily','오늘의 데일리'],['personal','나만의 단어'],['sentences','문장에서 저장'],['saved','별표 단어'],['custom','직접 추가'],['learning','학습 중']];
   let readerRestored=false;
   function restoreReader(){
     if(readerRestored)return;readerRestored=true;
@@ -35,12 +35,16 @@ window.Wordbook = (() => {
   }
   function rows() {
     const query=ui.query.trim().toLowerCase(), grouped=groups();
+    if(['all','life','exam'].includes(wordFilter)){
+      return studyWords.filter(row=>(wordFilter==='all'||row.track===wordFilter)&&
+        (!query||row.word.includes(query)||row.meaning.includes(query)));
+    }
     const todayWords=wordFilter==='daily'?Daily.wordSet():null;
     const candidates=['personal','sentences','custom'].includes(wordFilter)?state.custom:vocabulary();
     return candidates.filter(word => {
       const peers=grouped.get(keyOf(word.word))||[word];
       return (!query||word.word.toLowerCase().includes(query)||word.meaning.includes(query)) &&
-        (todayWords?.has(keyOf(word.word))||wordFilter==='all'||wordFilter==='personal'||wordFilter==='sentences'&&word.savedFromSentence||wordFilter==='custom'&&!word.savedFromSentence||wordFilter==='saved'&&peers.some(w=>state.progress[w.id]?.star)||wordFilter==='learning'&&peers.some(w=>state.progress[w.id]));
+        (todayWords?.has(keyOf(word.word))||wordFilter==='personal'||wordFilter==='sentences'&&word.savedFromSentence||wordFilter==='custom'&&!word.savedFromSentence||wordFilter==='saved'&&peers.some(w=>state.progress[w.id]?.star)||wordFilter==='learning'&&peers.some(w=>state.progress[w.id]));
     });
   }
   function displayRows() {
@@ -49,7 +53,7 @@ window.Wordbook = (() => {
   }
   function clearAudioFocus(){ui.audioFocus=null;ui.audioText='';ui.audioWordId='';}
   function metadata(word) {
-    const daily=wordFilter==='daily'&&Daily.row(word.word);
+    const daily=(wordFilter==='daily'||word.track)&&Daily.row(word.word);
     if(daily)return {meaning:daily.ko,ipa:daily.ipa,pos:[daily.pos]};
     const data=window.WORDBOOK_DATA?.[keyOf(word.word)]||{};
     return {ipa:word.ipaInput||data.ipa||word.ipa?.replace(/^\/|\/$/g,'')||'',pos:word.posInput?[word.posInput]:data.pos||[],meaning:word.id.startsWith('c')?word.meaning:data.meaning||word.meaning};
@@ -65,7 +69,7 @@ window.Wordbook = (() => {
   }
   function examples(word) {
     const all=[];
-    const daily=wordFilter==='daily'&&Daily.row(word.word);
+    const daily=(wordFilter==='daily'||word.track)&&Daily.row(word.word);
     if(daily)all.push([daily.en,daily.kr]);
     // Preserve a user's own bilingual example, including one imported in an older backup.
     const customRows=word.id.startsWith('c')?[word]:state.custom.filter(w=>keyOf(w.word)===keyOf(word.word));
@@ -106,7 +110,7 @@ window.Wordbook = (() => {
     if(typeof swipeCleanup==='function')swipeCleanup();swipeCleanup=null;
     ui.filtersOpen=false;clearAudioFocus();
     restoreReader();
-    main.innerHTML=title('MY VOCABULARY','나의 단어장',`${fmt(vocabulary().length)}개 단어·표현 · 소리와 문맥으로 기억해요.`)+`
+    main.innerHTML=title('MY VOCABULARY','나의 단어장',`${fmt(studyWords.length)}개 단어 · 생활 영어 2,400개 · IELTS·TOEFL 1,100개`)+`
       <section class="wb-workspace" aria-label="나의 단어장">
         <div class="wb-topbar focus-browser-toolbar"><div class="wb-modes" role="group" aria-label="단어장 보기 방식"><button data-wordbook-mode="card" aria-pressed="${ui.mode==='card'}">${icon('card')}<span>카드</span></button><button data-wordbook-mode="list" aria-pressed="${ui.mode==='list'}">${icon('list')}<span>목록</span></button></div><div class="wb-top-actions"><select id="wbCollection" class="wb-collection-select" aria-label="단어장 선택">${labels.map(([value,label])=>`<option value="${value}" ${wordFilter===value?'selected':''}>${label}</option>`).join('')}</select><button type="button" class="wb-filter-toggle ${ui.query.trim()||wordFilter!=='all'?'has-filter':''}" id="wbFiltersToggle" aria-expanded="${ui.filtersOpen}" aria-controls="wbFiltersPanel"><span>도구</span></button></div></div>
         <section class="wb-search-panel" id="wbFiltersPanel" tabindex="-1" aria-label="단어장 도구" ${ui.filtersOpen?'':'hidden'}><div class="focus-tools-heading"><strong>도구</strong><button type="button" class="secondary" id="wbToolsClose" aria-label="단어장 도구 닫기">닫기 ×</button></div><label class="word-toolbar"><span class="wb-search-label">단어 찾기</span><input id="search" type="search" value="${esc(ui.query)}" placeholder="영어 단어 또는 뜻 검색" aria-label="단어 검색" autocomplete="off"></label><div class="wb-filters" role="group" aria-label="단어 필터">${labels.map(([key,label])=>`<button type="button" class="${wordFilter===key?'primary':'secondary'}" data-filter="${key}" aria-pressed="${wordFilter===key}">${label}</button>`).join('')}</div><div class="focus-tools-actions"><button type="button" class="secondary focus-tools-action" data-workout-open="personal">내 단어 실전 연습</button><button type="button" class="wb-add-button focus-tools-action" id="addWord">+ 단어 추가</button><button type="button" class="secondary focus-tools-action" id="wbRepeatAudio" data-menu-audio-open>전체 반복듣기</button></div></section>
@@ -235,8 +239,8 @@ window.Wordbook = (() => {
     else{markAudio();scheduleFit();rememberReader();}
     return true;
   }
-  function openDaily(){
-    restoreReader();wordFilter='daily';wordLimit=40;ui.mode='list';ui.query='';ui.selected='';ui.exampleIndex=0;
+  function openDaily(section='daily'){
+    restoreReader();wordFilter=section==='all'?'all':'daily';wordLimit=40;ui.mode='list';ui.query='';ui.selected='';ui.exampleIndex=0;
     show('words');
   }
   return {page:pageView,openDaily,render,examples,metadata,rows,followAudio,resumeAudioItem,audioItems:()=>audioItemsFor(rows())};

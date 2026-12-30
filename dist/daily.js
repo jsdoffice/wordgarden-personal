@@ -14,13 +14,15 @@ window.Daily=(()=>{
   const svg=name=>'<svg class="dy-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>';
   const dateTitle=k=>Number(k.slice(5,7))+'월 '+Number(k.slice(8))+'일 '+ '일월화수목금토'[new Date(k+'T00:00Z').getUTCDay()]+'요일';
   let bank=null,active='',live=null,clock=null,month='',busy=false,opened=false;
+  // Keep old prompts available for saved lessons, but never assign them to new ones.
+  const course=new Map();
   const logs=()=>state.daily||{};
   function getBank(){
     if(bank)return bank;
     const dict=new Map(DICTIONARY.map(row=>[row.word,row]));
     const examples=new Map([...window.EVERYDAY_BANK,...window.TRANSLATION_BANK].map(r=>[r.id,r]));
     bank=new Map();
-    for(const [word,pos,ipa,ko,example,meaning] of window.DAILY_LEXICON){
+    for(const rows of [window.DAILY_LEXICON,window.DAILY_ARCHIVE||[]])for(const [word,pos,ipa,ko,example,meaning] of rows){
       const src=dict.get(word);
       if(!src||bank.has(word))continue;
       const pair=meaning?null:examples.get(example);
@@ -29,15 +31,25 @@ window.Daily=(()=>{
       const parts=en.split(new RegExp('\\b'+word+'\\b','i'));
       if(parts.length!==2)continue;
       bank.set(word,{word,pos,ipa,ko,en,kr,parts,id:src.id});
+      if(rows===window.DAILY_LEXICON)course.set(word,bank.get(word));
     }
     return bank;
   }
+  function studyWords(){
+    getBank();
+    return Array.from(course.values(),r=>{
+      const exam=window.DAILY_ACADEMIC.has(r.word);
+      return {id:r.id,word:r.word,kind:'word',meaning:r.ko,ipa:r.ipa,
+        sentence:r.en,translation:r.kr,track:exam?'exam':'life',
+        category:exam?'IELTS · TOEFL':'생활 영어'};
+    });
+  }
   function lesson(k){
     const map=getBank(),prior=logs()[k];
-    if(E.valid(prior)&&prior.words.every(w=>map.has(w)))return prior;
+    if(E.valid(prior)&&(prior.tries||prior.curriculum===3500)&&prior.words.every(w=>(prior.tries?map:course).has(w)))return prior;
     const studied=new Set();
     for(const row of words())if(state.progress[row.id]?.attempts)studied.add(row.word.toLowerCase());
-    return E.select(map,logs(),studied,k);
+    return {...E.select(course,logs(),studied,k,window.DAILY_ACADEMIC),curriculum:3500};
   }
   function homeLabel(){
     const s=logs()[todayKey()];
@@ -85,17 +97,19 @@ window.Daily=(()=>{
       <div class="dy-layout"><div id="dy-lesson"></div>
         <div class="dy-side"><section class="dy-calendar" aria-label="도장 달력" id="dy-cal"></section>
         <button type="button" class="dy-book">${svg('book')}<span>오늘의 단어장</span><b>20개</b>${svg('next')}</button>
+        <button type="button" class="dy-book dy-course">${svg('book')}<span>전체 학습 단어</span><b>${course.size.toLocaleString('ko-KR')}개</b>${svg('next')}</button>
         <button type="button" class="dy-reminder">${svg('bell')} 오전 9시 30분 캘린더 알림</button></div>
       </div>
       <dialog class="dy-dialog" aria-label="데일리 정보"></dialog>
     </section>`;
     main.querySelector('.dy-book').onclick=()=>{if(roll())return;Wordbook.openDaily();};
+    main.querySelector('.dy-course').onclick=()=>Wordbook.openDaily('all');
     main.querySelector('.dy-reminder').onclick=reminder;
     main.querySelector('.dy-mobile-cal').onclick=()=>{month=active.slice(0,7);modal('도장 달력','<div id="dy-cal-pop"></div>');calendar(main.querySelector('#dy-cal-pop'));};
     draw();calendar(main.querySelector('#dy-cal'));
     // Preserve the daily selection even when other quizzes change vocabulary progress.
     const pin=()=>{
-      if(opened&&!logs()[active])window.WorkoutContext?.commit({...state,daily:{...logs(),[active]:live}});
+      if(opened&&logs()[active]!==live)window.WorkoutContext?.commit({...state,daily:{...logs(),[active]:live}});
     };
     if(window.WorkoutContext)pin();
     else document.addEventListener('DOMContentLoaded',pin,{once:true});
@@ -272,6 +286,7 @@ window.Daily=(()=>{
     }catch{}
   });
   return {page:pageView,stop,homeLabel,todayKey,
+    studyWords,
     wordSet:()=>new Set((opened&&active===todayKey()?live:lesson(todayKey())).words),
     row:w=>getBank().get(w.toLowerCase())};
 })();

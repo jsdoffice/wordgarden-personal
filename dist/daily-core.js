@@ -16,27 +16,40 @@ globalThis.DailyEngine = (() => {
     }
     return out;
   }
-  function select(bank,logs,studied,key){
+  function select(bank,logs,studied,key,academic){
     const recent=new Map();
     for(const day of Object.keys(logs).sort()){
       if(day>=key)continue;
       for(const word of logs[day].words)recent.set(word,day);
     }
     // Respect both the learner's ordinary wordbook and all previous daily sets.
-    const candidates=[...bank.keys()].filter(w=>!recent.has(w)&&!studied.has(w));
-    if(candidates.length<SIZE){
-      candidates.push(...[...bank.keys()].filter(w=>!recent.has(w)&&studied.has(w)));
+    const fresh=[],known=[],review=[];
+    for(const word of bank.keys()){
+      (recent.has(word)?review:studied.has(word)?known:fresh).push(word);
     }
-    if(candidates.length<SIZE){
-      const old=[...recent.keys()].filter(w=>bank.has(w));
-      candidates.push(...old.sort((a,b)=>recent.get(a).localeCompare(recent.get(b))));
-    }
-    const words=[],glosses=new Set();
-    for(const word of candidates){
-      const gloss=bank.get(word).ko.split(/[,;·(]/)[0].trim();
-      if(glosses.has(gloss))continue;
-      glosses.add(gloss);words.push(word);
+    const words=[],glosses=new Set(),sentences=new Set();
+    // 2,400 everyday and 1,100 academic prompts across 175 study days.
+    const day=Math.floor(recent.size/SIZE)%7;
+    const examLimit=day===2||day===5?7:6;
+    let examCount=0;
+    for(const pool of [fresh,known,review]){
       if(words.length===SIZE)break;
+      if(pool===review)pool.sort((a,b)=>recent.get(a).localeCompare(recent.get(b)));
+      // Prefer different examples and meanings. Finish unseen words before repeats
+      // even if a learner's existing wordbook leaves only similar items.
+      for(const pass of [0,1,2]){
+        if(words.length===SIZE)break;
+        for(const word of pool){
+          if(words.includes(word))continue;
+          const row=bank.get(word),gloss=row.ko.split(/[,;·(]/)[0].trim();
+          const exam=academic?.has(word);
+          if(!pass&&academic&&(exam?examCount>=examLimit:words.length-examCount>=SIZE-examLimit))continue;
+          if(pass<2&&(glosses.has(gloss)||sentences.has(row.en)))continue;
+          if(exam)examCount++;
+          glosses.add(gloss);sentences.add(row.en);words.push(word);
+          if(words.length===SIZE)break;
+        }
+      }
     }
     if(words.length!==SIZE)throw Error('단어가 부족합니다.');
     const repeats=words.filter(w=>recent.has(w)||studied.has(w)).length;

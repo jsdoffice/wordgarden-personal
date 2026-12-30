@@ -53,7 +53,7 @@
     });
   }
   function model(){if(!P.loaded)P.loaded=rpc('load').catch(error=>{P.loaded=null;throw error;});return P.loaded;}
-  function pool(){return P.mode==='everyday'?(window.EVERYDAY_BANK||[]):P.mode==='sentence'?translationItems():vocabulary().filter(w=>supportedWords.has(normal(w.word)));}
+  function pool(){return P.mode==='everyday'?(window.EVERYDAY_BANK||[]):P.mode==='sentence'?translationItems():studyWords.filter(w=>supportedWords.has(normal(w.word)));}
   function categoryOf(item){return P.mode!=='word'?item.topic||'기타':item.category||'내 단어';}
   function candidates(){return pool().filter(item=>(!P.category||categoryOf(item)===P.category)&&(!P.query||normal([item.english,item.korean,item.word,item.meaning].filter(Boolean).join(' ')).includes(normal(P.query))));}
   function targetKey(){return P.item?`${P.mode}:${P.item.id}`:null;}
