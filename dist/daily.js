@@ -151,21 +151,32 @@ window.Daily=(()=>{
       '<div class="dy-choices">'+opts.map((v,i)=>`<button type="button" data-index="${i}"><i>${i+1}</i><span>${esc(v)}</span></button>`).join('')+'</div>':
       `<form class="dy-form"><input type="text" aria-label="영단어 입력" placeholder="영단어 입력" lang="en" inputmode="text" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" maxlength="70" spellcheck="false"><button type="submit" class="dy-go" disabled>정답 확인 ${svg('arrow')}</button></form>`;
     const round=s.round?'오답 재도전 '+s.round+'회':s.repeats?'복습 '+s.repeats+'개 포함':'오늘의 20단어';
-    root.innerHTML=stepper()+`<section class="dy-card" data-stage="${step}">
+    const card=stepper()+`<section class="dy-card" data-stage="${step}">
       <div class="dy-counter"><span>${round}</span><div role="progressbar" aria-label="이번 회차" aria-valuemin="0" aria-valuenow="${s.pos}" aria-valuemax="${s.order.length}"><i style="width:${s.pos/s.order.length*100}%"></i></div><strong>${s.pos+1} <span>/ ${s.order.length}</span></strong></div>
       <div class="dy-prompt" aria-live="polite"><h2>${instruction}</h2>${prompt}</div>
       ${interaction}
       <div class="dy-feedback" role="status"><button type="button" class="dy-skip">모르겠어요</button></div></section>`;
+    // Keep the active input attached across typed questions on mobile.
+    if(step&&root.querySelector('input')&&document.activeElement===root.querySelector('input')){
+      const next=document.createElement('template');
+      next.innerHTML=card;
+      for(const name of ['.dy-steps','.dy-counter','.dy-prompt','.dy-feedback']){
+        root.querySelector(name).replaceWith(next.content.querySelector(name));
+      }
+      root.querySelector('.dy-card').dataset.stage=String(step);
+    }else root.innerHTML=card;
     const sound=root.querySelector('.dy-sound');
     if(sound)sound.onclick=()=>speak(row.word);
     const input=root.querySelector('input'),form=root.querySelector('form');
     if(form){
       const go=form.querySelector('button');
-      input.oninput=()=>go.disabled=!input.value.trim();
+      input.value='';input.classList.remove('right','wrong');go.disabled=true;
+      input.onbeforeinput=e=>{if(busy)e.preventDefault();};
+      input.oninput=()=>go.disabled=busy||!input.value.trim();
       input.onkeydown=e=>{if(e.key==='Enter'&&(e.isComposing||e.keyCode===229||e.repeat))e.preventDefault();};
       form.onsubmit=e=>{e.preventDefault();if(input.value.trim())answer(input.value);};
-      go.onpointerdown=e=>{if(document.activeElement===input)e.preventDefault();};
-      if(focus)input.focus({preventScroll:true});
+      root.querySelector('.dy-skip').onpointerdown=go.onpointerdown=e=>{if(document.activeElement===input)e.preventDefault();};
+      if(focus&&document.activeElement!==input)input.focus({preventScroll:true});
     }
     const buttons=root.querySelectorAll('[data-index]');
     buttons.forEach(b=>b.onclick=()=>answer(opts[Number(b.dataset.index)]));
@@ -183,7 +194,7 @@ window.Daily=(()=>{
         if(v===row.ko)b.classList.add('right');
         else if(value===v)b.classList.add('wrong');
       });
-      if(input){input.readOnly=true;input.classList.add(ok?'right':'wrong');form.querySelector('button').disabled=true;}
+      if(input){input.classList.add(ok?'right':'wrong');form.querySelector('button').disabled=true;}
       const feedback=root.querySelector('.dy-feedback');
       feedback.classList.add(ok?'right':'wrong');
       const transition=live.stage!==step||live.round!==s.round;
