@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: 'unsafe-inline' data:; connect-src 'none'">
+<title>Daily typing · visible viewport test</title>
+<style>body{margin:0;font:15px monospace} iframe{border:0;display:block} pre{white-space:pre-wrap;margin:10px}</style>
+</head>
+<body>
+<iframe title="Daily typing" width="390" height="844"></iframe>
+<pre id="log">Running…</pre>
+<template id="fixture">
+  <base href="../dist/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="translation.css">
+  <link rel="stylesheet" href="focus-theme.css">
+  <link rel="stylesheet" href="pronunciation.css">
+  <link rel="stylesheet" href="wordbook.css">
+  <link rel="stylesheet" href="everyday.css">
+  <link rel="stylesheet" href="forms.css">
+  <link rel="stylesheet" href="mobile.css">
+  <link rel="stylesheet" href="orange-theme.css">
+  <link rel="stylesheet" href="sentence-explanation.css">
+  <link rel="stylesheet" href="focus-ui.css">
+  <link rel="stylesheet" href="news.css">
+  <link rel="stylesheet" href="personal-vocabulary.css">
+  <link rel="stylesheet" href="sentence-words.css">
+  <link rel="stylesheet" href="learning-workouts.css">
+  <link rel="stylesheet" href="daily.css">
+    <div class="app"><aside><nav><button data-page="daily">데일리</button></nav></aside>
+      <div class="main-wrap"><div id="menuAudioBar" class="menu-audio-bar" hidden></div><main id="main"></main></div>
+    </div>
+    <script src="mobile-ui.js"></script>
+    <script src="dictionary.js"></script>
+    <script src="everyday-data.js"></script>
+    <script src="translation-data.js"></script>
+    <script src="daily-core.js"></script>
+    <script src="daily-data.js"></script>
+    <script>
+    const main=document.getElementById('main'), key='layout-only';
+    const words=()=>DICTIONARY,esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    let state={progress:{},custom:[],daily:{},history:{}};
+    window.WorkoutContext={commit(next){state=next;return true;}};
+    window.startLesson=(stage,word,another)=>{
+      document.body.dataset.app='jvoca';
+      const rows=[...new Set([word,another,...DAILY_LEXICON.map(r=>r[0])])].slice(0,20);
+      const s={words:rows,stage,order:rows.map((_,i)=>i),round:0,errors:[[],[],[]],miss:[],tries:20*stage,pos:0,repeats:0};
+      state.daily[DailyEngine.dateKey()]=s;
+      Daily.page();
+      window.scrollTo(0,document.documentElement.scrollHeight);
+      main.querySelector('input').focus({preventScroll:true});
+    };
+    </script>
+    <script src="daily.js"></script>
+</template>
+<script>
+'use strict';
+const frame=document.querySelector('iframe'),log=document.querySelector('#log'),messages=[];
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+let failures=0;
+function finish(){
+  const report=(failures?'FAIL':'PASS')+' '+messages.length+' checks\n'+messages.join('\n');
+  log.textContent=report;
+}
+function measure(label,focus){
+  const win=frame.contentWindow,d=win.document,q=s=>d.querySelector(s);
+  const h=win.visualViewport?.height||win.innerHeight,top=win.visualViewport?.offsetTop||0;
+  const targets=['.dy-meaning','.dy-pos','.dy-sentence','.dy-kr','.dy-form input','.dy-go','.dy-feedback','.dy-dismiss'];
+  const bounds=[],errors=[];
+  for(const s of targets){
+    const e=q(s);if(!e)continue;
+    const r=e.getBoundingClientRect(),coords=[Math.floor(r.top-top),Math.ceil(r.bottom-top)];
+    bounds.push(s.replace('.dy-','')+'='+coords.join('-'));
+    if(!r.height||coords[0]<-1||coords[1]>h+1||r.left < -1||r.right>win.innerWidth+1)errors.push(s);
+    if(e.scrollHeight>e.clientHeight+2&&s!=='.dy-form input')errors.push('overflow '+s);
+  }
+  if(q('input')!==focus||d.activeElement!==focus)errors.push('focus lost');
+  if(!q('.dy-meaning')&&(!q('.dy-sentence')||!q('.dy-kr')))errors.push('missing prompt');
+  const root=q('#dy-lesson');
+  if(root.scrollHeight>root.clientHeight+1||root.scrollWidth>root.clientWidth+1)errors.push('scroll required');
+  if(errors.length)failures++;
+  messages.push([label,win.innerWidth+'x'+h,errors.length?'FAIL '+errors.join(','):'PASS',bounds.join(' ')].join(' '));
+  log.textContent=messages.join('\n');
+}
+async function run(){
+  const win=frame.contentWindow;
+  if(!win.Daily)throw Error('Missing Daily module. Check the relative ../dist/ asset paths.');
+  for(const [w,h,initial] of [[390,360,844],[320,235,568],[667,180,375],[375,300,667],[844,210,390]]){
+    for(const stage of [1,2]){
+      frame.width=w;frame.height=initial;
+      await wait(95);
+      win.startLesson(stage,stage===1?'upgrade':'advanced','improve');
+      const input=win.document.querySelector('.dy-form input');
+      await wait(70);
+      frame.height=h;
+      await wait(200);
+      measure('stage '+(stage+1),input);
+      {
+        input.value=stage===1?'upgrade':'advanced';
+        input.dispatchEvent(new win.Event('input',{bubbles:true}));
+        win.document.querySelector('.dy-go').click();
+        await wait(75);
+        measure('feedback',input);
+        await wait(680);
+        if(!win.document.querySelector('.dy-prompt')?.textContent.includes(stage===1?'개선하다':'서비스')||input.value)throw Error('Expected next question');
+        measure('next',input);
+      }
+      win.document.querySelector('.dy-dismiss').click();
+      await wait(65);
+      if(win.document.body.classList.contains('dy-typing')||win.document.activeElement===input)throw Error('Dismiss failed');
+    }
+  }
+  frame.width=390;frame.height=350;
+  win.startLesson(2,'advanced','improve');
+  await wait(200);
+  measure('long sentence',win.document.querySelector('input'));
+}
+frame.onload=()=>run().catch(err=>{failures++;messages.push(err.message+' '+err.stack)}).finally(finish);
+frame.srcdoc='<!doctype html>'+document.querySelector('#fixture').innerHTML;
+</script>
+</body>
+</html>

@@ -43,9 +43,36 @@ window.Daily=(()=>{
     const s=logs()[todayKey()];
     return !s?.tries?'오늘의 20단어':s.stage===3?'도장 완료 ✓':(s.stage+1)+'단계 이어서';
   }
+  // MobileUI tracks both the height and the pan of the visual viewport.
+  // Fit the actual question, including the translation, before the next paint.
+  let fitFrame=0;
+  function fitTyping(){
+    fitFrame=0;
+    if(!opened)return;
+    const root=main.querySelector('#dy-lesson');
+    const focused=root?.querySelector('.dy-form input:focus');
+    const typing=Boolean(focused&&(window.matchMedia('(max-width:760px), (pointer:coarse)').matches||
+      document.body.classList.contains('keyboard-open')||(window.visualViewport?.height||innerHeight)<=560));
+    document.body.classList.toggle('dy-typing',typing);
+    if(!root)return;
+    delete root.dataset.fit;
+    if(!typing)return;
+    for(const size of ['compact','tight','small']){
+      if(root.scrollHeight<=root.clientHeight)break;
+      root.dataset.fit=size;
+    }
+    root.scrollTop=0;
+  }
+  function scheduleFit(){
+    if(opened&&!fitFrame)fitFrame=requestAnimationFrame(fitTyping);
+  }
+  window.addEventListener('resize',scheduleFit);
+  window.visualViewport?.addEventListener('resize',scheduleFit);
+  document.fonts?.ready.then(scheduleFit);
   function stop(){
     clearTimeout(clock);clock=null;busy=false;opened=false;
-    document.body.classList.remove('daily-mode');
+    cancelAnimationFrame(fitFrame);fitFrame=0;
+    document.body.classList.remove('daily-mode','dy-typing');
   }
   function pageView(){
     stop();opened=true;
@@ -133,6 +160,7 @@ window.Daily=(()=>{
     const s=live;
     if(s.stage===3){
       root.innerHTML=stepper()+'<div class="dy-card">'+finish()+'</div>';
+      scheduleFit();
       root.querySelector('#dy-review').onclick=()=>Wordbook.openDaily();
       calendar(main.querySelector('#dy-cal'));
       if(focus)window.scrollTo(0,0);
@@ -152,7 +180,8 @@ window.Daily=(()=>{
       `<form class="dy-form"><input type="text" aria-label="영단어 입력" placeholder="영단어 입력" lang="en" inputmode="text" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" maxlength="70" spellcheck="false"><button type="submit" class="dy-go" disabled>정답 확인 ${svg('arrow')}</button></form>`;
     const round=s.round?'오답 재도전 '+s.round+'회':s.repeats?'복습 '+s.repeats+'개 포함':'오늘의 20단어';
     const card=stepper()+`<section class="dy-card" data-stage="${step}">
-      <div class="dy-counter"><span>${round}</span><div role="progressbar" aria-label="이번 회차" aria-valuemin="0" aria-valuenow="${s.pos}" aria-valuemax="${s.order.length}"><i style="width:${s.pos/s.order.length*100}%"></i></div><strong>${s.pos+1} <span>/ ${s.order.length}</span></strong></div>
+      <div class="dy-counter"><span>${round}</span><div role="progressbar" aria-label="이번 회차" aria-valuemin="0" aria-valuenow="${s.pos}" aria-valuemax="${s.order.length}"><i style="width:${s.pos/s.order.length*100}%"></i></div><strong>${s.pos+1} <span>/ ${s.order.length}</span></strong>
+        ${step?'<button class="dy-dismiss" type="button" aria-label="키보드 닫기">'+svg('next')+'</button>':''}</div>
       <div class="dy-prompt" aria-live="polite"><h2>${instruction}</h2>${prompt}</div>
       ${interaction}
       <div class="dy-feedback" role="status"><button type="button" class="dy-skip">모르겠어요</button></div></section>`;
@@ -173,10 +202,17 @@ window.Daily=(()=>{
       input.value='';input.classList.remove('right','wrong');go.disabled=true;
       input.onbeforeinput=e=>{if(busy)e.preventDefault();};
       input.oninput=()=>go.disabled=busy||!input.value.trim();
-      input.onkeydown=e=>{if(e.key==='Enter'&&(e.isComposing||e.keyCode===229||e.repeat))e.preventDefault();};
+      input.onkeydown=e=>{
+        if(e.key==='Escape'&&!e.isComposing)input.blur();
+        if(e.key==='Enter'&&(e.isComposing||e.keyCode===229||e.repeat))e.preventDefault();
+      };
       form.onsubmit=e=>{e.preventDefault();if(input.value.trim())answer(input.value);};
-      root.querySelector('.dy-skip').onpointerdown=go.onpointerdown=e=>{if(document.activeElement===input)e.preventDefault();};
+      const dismiss=root.querySelector('.dy-dismiss');
+      dismiss.onpointerdown=root.querySelector('.dy-skip').onpointerdown=go.onpointerdown=e=>{if(document.activeElement===input)e.preventDefault();};
+      dismiss.onclick=()=>input.blur();
+      input.onfocus=input.onblur=scheduleFit;
       if(focus&&document.activeElement!==input)input.focus({preventScroll:true});
+      scheduleFit();
     }
     const buttons=root.querySelectorAll('[data-index]');
     buttons.forEach(b=>b.onclick=()=>answer(opts[Number(b.dataset.index)]));
@@ -200,6 +236,7 @@ window.Daily=(()=>{
       const transition=live.stage!==step||live.round!==s.round;
       const status=transition?(live.stage===3?'오늘 학습 완료':live.stage!==step?'다음은 '+stages[live.stage]:'오답 '+live.order.length+'개 다시 풀기'):'';
       feedback.innerHTML=svg(ok?'check':'wrong')+'<span>'+(ok?'정답이에요':esc(row.word)+' · '+esc(row.ko))+(status?'<small>'+esc(status)+'</small>':'')+'</span>';
+      if(input)scheduleFit();
       if(live.stage===3)calendar(main.querySelector('#dy-cal'));
       clock=setTimeout(()=>{busy=false;if(!roll())draw(step>0||live.stage===1);},ok?(transition?1100:550):(transition?2100:1650));
     }
