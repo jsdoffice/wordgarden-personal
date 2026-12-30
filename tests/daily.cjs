@@ -145,6 +145,69 @@ const partial={...restored,[nextDay]:E.advance(sixth,true,nextDay)};
 assert(!E.hasStamp(partial[nextDay]));
 assert.equal(E.routineNumber(partial,E.shift(key,2)),6);
 assert(!E.select(bank,partial,new Set(),E.shift(key,2)).words.some(w=>sixth.words.includes(w)));
+// An unfinished set takes precedence over new assignments. Resume the exact
+// question, including choices, retry queue and steps that will be shuffled later.
+assert.equal(E.resume(restored,nextDay),null);
+assert.equal(E.resume(state.daily,nextDay),null);
+let openSixth=state.daily[key];
+const later=E.shift(key,4);
+for(const target of [8,21,31,52]){
+ while(openSixth.tries<target)openSixth=E.advance(openSixth,![2,5,14,26,49].includes(openSixth.tries),key);
+ const archive=JSON.parse(JSON.stringify({[key]:openSixth}));
+ const carried=E.resume(archive,nextDay);
+ assert(E.valid(carried));
+ assert.equal(carried.startedOn,key);
+ assert.equal(carried.carriedTries,target);
+ assert.equal(carried.previous,undefined);
+ assert.equal(E.completed(archive[key]),5);
+ assert.equal(E.completed(carried),0);
+ assert.equal(E.routineNumber(archive,nextDay),6);
+ assert.equal(E.hasStamp(carried),false);
+ for(const field of ['words','order','pos','stage','round','miss','errors','tries']){
+   assert.equal(JSON.stringify(carried[field]),JSON.stringify(openSixth[field]),field);
+ }
+ if(!carried.stage)assert.equal(E.options(carried,bank,nextDay).join(),E.options(openSixth,bank,key).join());
+ if(target===21){assert.equal(carried.round,1);assert.equal(carried.pos,1);}
+ assert.equal(E.resume({...archive,[nextDay]:sixth},later).tries,target);
+ assert.equal(E.resume({...archive,[nextDay]:finished},later),null);
+ assert.equal(E.resume({...archive,[nextDay]:rollover[key]},later),null);
+ assert(!E.valid({...carried,carriedTries:target+1}));
+ assert(!E.valid({...carried,startedOn:'invalid'}));
+ let expected=openSixth;
+ let session={history:{[key]:{total:target,correct:target-1}},progress:{},daily:archive};
+ let current=carried;
+ while(current.stage!==3){
+   assert.equal(current.words[current.order[current.pos]],expected.words[expected.order[expected.pos]]);
+   const row=bank.get(current.words[current.order[current.pos]]);
+   expected=E.advance(expected,true,key);
+   session=E.record(session,current,row,true,nextDay,123);
+   current=session.daily[nextDay];
+   assert.equal(E.hasStamp(current),current.stage===3);
+   assert.equal(E.resume(session.daily,nextDay),null);
+ }
+ assert.equal(session.history[key].total,target);
+ assert.equal(session.history[nextDay].total,current.tries-target);
+ assert.equal(E.completed(session.daily[key]),5);
+ assert.equal(E.completed(current),1);
+ assert.equal(E.streak(session.daily,nextDay),2);
+ assert.equal(E.resume(session.daily,later),null);
+ const seventh=E.nextRoutine(bank,session.daily,new Set(),nextDay);
+ assert(E.valid(seventh));
+ assert.equal(E.routineNumber({...session.daily,[nextDay]:seventh},nextDay),7);
+ assert(!seventh.words.some(w=>doneWords.has(w)||sixth.words.includes(w)));
+ assert.equal(seventh.startedOn,undefined);
+}
+// More than one midnight, no earlier completions and a gap between visits.
+const last=partial[nextDay],gap=E.resume(partial,later);
+assert.equal(gap.startedOn,nextDay);
+assert.equal(gap.pos,last.pos);
+const continued=E.advance(gap,false,later);
+const twice=E.resume({...partial,[later]:continued},E.shift(later,1));
+assert.equal(twice.startedOn,nextDay);
+assert.equal(twice.pos,2);
+assert.equal(twice.miss.length,1);
+assert.equal(twice.carriedTries,2);
+assert.equal(E.options(twice,bank,later).join(),E.options(continued,bank,nextDay).join());
 const past={};
 const cycle=new Set();
 for(let n=0;n<=175;n++){
@@ -161,4 +224,4 @@ for(let n=0;n<=175;n++){
 }
 const tinyBank=new Map(sixth.words.map(w=>[w,bank.get(w)]));
 assert.equal(E.select(tinyBank,partial,new Set(),E.shift(key,2)),null);
-console.log('OK',bank.size,'words; 175 routines; 5/5/4/6; 5 -> 6 across midnight; stamps by date; reload; preview; backup; review.');
+console.log('OK',bank.size,'words; 175 routines; 5/5/4/6; resume #6 across dates at every stage and retry; stamps; reload; preview; backup; review.');

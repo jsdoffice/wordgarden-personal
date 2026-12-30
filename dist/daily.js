@@ -13,7 +13,7 @@ window.Daily=(()=>{
   };
   const svg=name=>'<svg class="dy-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>';
   const dateTitle=k=>Number(k.slice(5,7))+'월 '+Number(k.slice(8))+'일 '+ '일월화수목금토'[new Date(k+'T00:00Z').getUTCDay()]+'요일';
-  let bank=null,active='',live=null,clock=null,month='',busy=false,opened=false;
+  let bank=null,active='',live=null,clock=null,month='',busy=false,opened=false,questionId=0;
   // Keep old prompts available for saved lessons, but never assign them to new ones.
   const course=new Map(),levels=['생활 영어 · 하','생활 영어 · 중','생활 영어 · 중상','고급'];
   const logs=()=>state.daily||{};
@@ -53,6 +53,8 @@ window.Daily=(()=>{
     const map=getBank(),prior=logs()[k];
     const saved=E.valid(prior);
     if(saved&&prior.tries&&prior.words.every(w=>map.has(w)))return prior;
+    const pending=E.resume(logs(),k);
+    if(pending&&pending.words.every(w=>map.has(w)))return pending;
     if(saved&&!prior.tries&&prior.curriculum===83){
       const excluded=E.yesterdayWords(logs(),k);
       if(prior.words.every(w=>course.has(w)&&!excluded.has(w)))return prior;
@@ -70,7 +72,7 @@ window.Daily=(()=>{
   }
   function homeLabel(){
     const k=todayKey(),s=logs()[k],n=E.routineNumber(logs(),k);
-    return n+'회차'+(s?.stage===3?' 완료 ✓':s?.tries?' 이어서':' · 20단어');
+    return n+'회차'+(s?.stage===3?' 완료 ✓':s?.tries||E.resume(logs(),k)?' 이어서':' · 20단어');
   }
   // MobileUI tracks both the height and the pan of the visual viewport.
   // Fit the actual question, including the translation, before the next paint.
@@ -133,6 +135,8 @@ window.Daily=(()=>{
     draw();
     // Preserve the daily selection even when other quizzes change vocabulary progress.
     const pin=()=>{
+      // Reading yesterday's progress is not an attempt on the new date.
+      if(!live||live.carriedTries===live.tries)return;
       if(opened&&logs()[active]!==live)window.WorkoutContext?.commit({...state,daily:{...logs(),[active]:live}});
     };
     if(window.WorkoutContext)pin();
@@ -174,15 +178,16 @@ window.Daily=(()=>{
       const sets=E.routines(s).filter(set=>k===active||set.tries);
       const summary=sets.map((set,n)=>{
         const unfinished=k!==active&&set.stage!==3;
-        const title=unfinished?'미완료':(first+n)+'회차';
-        const status=set.stage===3?'완료':set.tries?(set.stage+1)+'단계'+(unfinished?'':' 진행 중'):'시작 전';
+        const title=(first+n)+'회차';
+        const status=set.stage===3?'완료':set.tries?(set.stage+1)+'단계'+(unfinished?'에서 중단':' 진행 중'):'시작 전';
+        const attempts=set.tries-(set.carriedTries||0);
         const list=set.words.map((w,i)=>{
           const r=getBank().get(w);
           if(!r)return '';
           const wrong=set.errors.some(a=>a.includes(i));
           return `<li><b lang="en">${esc(w)}</b><span>${esc(r.ko)}</span>${wrong?'<small>오답</small>':''}</li>`;
         }).join('');
-        return `<details class="dy-history" ${n===sets.length-1?'open':''}><summary>${title} · ${status} · ${set.tries}문항</summary><ul class="dy-list">${list}</ul></details>`;
+        return `<details class="dy-history" ${n===sets.length-1?'open':''}><summary>${title} · ${status} · ${attempts}문항</summary><ul class="dy-list">${list}</ul></details>`;
       }).reverse().join('');
       modal(dateTitle(k),'<p>완료한 루틴 '+E.completed(s)+'회 · '+E.completed(s)*20+'단어'+(E.hasStamp(s)?' · 도장 1개':'')+'</p>'+summary);
     });
@@ -203,7 +208,7 @@ window.Daily=(()=>{
     if(!opened)return;
     const root=main.querySelector('#dy-lesson');
     if(!root)return;
-    const s=live;
+    const s=live,id=++questionId;
     if(s.stage===3){
       root.innerHTML=stepper()+'<div class="dy-card">'+finish()+'</div>';
       scheduleFit();
@@ -265,10 +270,10 @@ window.Daily=(()=>{
     buttons.forEach(b=>b.onclick=()=>answer(opts[Number(b.dataset.index)]));
     root.querySelector('.dy-skip').onclick=()=>answer('');
     function answer(value){
-      if(!opened||busy||s!==live||roll())return;
+      if(!opened||busy||id!==questionId||roll())return;
       busy=true;
       const ok=E.check(value,row,step);
-      const next=E.record(state,s,row,ok,active,Date.now());
+      const next=E.record(state,live,row,ok,active,Date.now());
       if(!window.WorkoutContext?.commit(next)){busy=false;return;}
       live=next.daily[active];
       buttons.forEach(b=>{
@@ -284,14 +289,26 @@ window.Daily=(()=>{
       const status=transition?(live.stage===3?'이번 루틴 완료':live.stage!==step?'다음은 '+stages[live.stage]:'오답 '+live.order.length+'개 다시 풀기'):'';
       feedback.innerHTML=svg(ok?'check':'wrong')+'<span>'+(ok?'정답이에요':esc(row.word)+' · '+esc(row.ko))+(status?'<small>'+esc(status)+'</small>':'')+'</span>';
       if(input)scheduleFit();
-      if(live.stage===3)calendar(main.querySelector('#dy-cal'));
+      if(live.stage===3||live.tries===(live.carriedTries||0)+1)calendar(main.querySelector('#dy-cal'));
       clock=setTimeout(()=>{busy=false;if(!roll())draw(step>0||live.stage===1);},ok?(transition?1100:550):(transition?2100:1650));
     }
   }
   function roll(){
     if(!opened)return false;
     if(!main.querySelector('#dy-lesson')){stop();return true;}
-    if(todayKey()!==active){pageView();return true;}
+    const k=todayKey();
+    if(k!==active){
+      const pending=E.resume(logs(),k);
+      if(!pending||!live||pending.tries!==live.tries||pending.stage!==live.stage||
+         pending.pos!==live.pos||pending.words.join()!==live.words.join()||pending.order.join()!==live.order.join()){
+        pageView();return true;
+      }
+      // Keep the focused input and any answer submitted right across midnight.
+      live=pending;active=k;month=k.slice(0,7);
+      main.querySelector('.dy-date').textContent=dateTitle(k);
+      calendar(main.querySelector('#dy-cal'));
+      calendar(main.querySelector('#dy-cal-pop'));
+    }
     return false;
   }
   document.addEventListener('keydown',e=>{

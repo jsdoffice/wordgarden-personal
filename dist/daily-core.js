@@ -28,6 +28,19 @@ globalThis.DailyEngine = (() => {
     for(const day of Object.keys(logs))if(day<key)number+=completed(logs[day]);
     return number;
   }
+  // Look past idle dates and untouched previews, never past a completed set.
+  // Keep earlier completions on their own date. Only the open set travels.
+  function resume(logs,key){
+    if(logs[key]?.tries||completed(logs[key]))return null;
+    let latest='';
+    for(const day of Object.keys(logs)){
+      if(day<key&&day>latest&&(logs[day]?.tries||completed(logs[day])))latest=day;
+    }
+    const saved=logs[latest];
+    if(!saved?.tries||saved.stage===3||!valid(saved))return null;
+    const {previous,...pending}=saved;
+    return {...pending,startedOn:pending.startedOn||latest,carriedTries:pending.tries};
+  }
   function yesterdayWords(logs,key){
     const words=new Set();
     for(const routine of routines(logs[shift(key,-1)])){
@@ -89,12 +102,14 @@ globalThis.DailyEngine = (() => {
   function validSet(s){
     const ints=a=>Array.isArray(a)&&a.length<=SIZE&&new Set(a).size===a.length&&a.every(x=>Number.isInteger(x)&&x>=0&&x<SIZE);
     return s&&Array.isArray(s.words)&&s.words.length===SIZE&&new Set(s.words).size===SIZE&&s.words.every(w=>typeof w==='string'&&/^[a-z]{2,30}$/.test(w))&&
+      (s.startedOn===undefined||typeof s.startedOn==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s.startedOn)&&Number.isFinite(Date.parse(s.startedOn)))&&
+      (s.carriedTries===undefined||Number.isSafeInteger(s.carriedTries)&&s.carriedTries>=0&&s.carriedTries<=s.tries)&&
       [0,1,2,3].includes(s.stage)&&[s.pos,s.round,s.tries,s.repeats].every(n=>Number.isSafeInteger(n)&&n>=0)&&s.repeats<=SIZE&&
       ints(s.order)&&ints(s.miss)&&s.miss.every(n=>s.order.slice(0,s.pos).includes(n))&&Array.isArray(s.errors)&&s.errors.length===3&&s.errors.every(ints)&&
       (s.stage===3?s.order.length===0&&s.pos===0&&s.tries>=60:s.pos<s.order.length&&(s.round>0||s.order.length===SIZE));
   }
   function options(s,bank,key){
-    const row=bank.get(s.words[s.order[s.pos]]),seed=key+':'+row.word+':'+s.round;
+    const row=bank.get(s.words[s.order[s.pos]]),seed=(s.startedOn||key)+':'+row.word+':'+s.round;
     const wrong=[],seen=new Set([row.ko]);
     const tokens=t=>t.split(/[,;·]/).map(m=>m.trim());
     function add(r){
@@ -127,11 +142,12 @@ globalThis.DailyEngine = (() => {
       if(!s.round)next.errors=s.errors.map((a,i)=>i===s.stage?[...a,idx]:a);
     }
     if(next.pos===s.order.length){
+      const seed=s.startedOn||key;
       if(next.miss.length){
-        next.round++;next.order=shuffle(next.miss,key+'-retry-'+s.stage+'-'+next.round);
+        next.round++;next.order=shuffle(next.miss,seed+'-retry-'+s.stage+'-'+next.round);
       }else{
         next.stage++;next.round=0;
-        next.order=next.stage===3?[]:shuffle(indices(),key+'-stage-'+next.stage);
+        next.order=next.stage===3?[]:shuffle(indices(),seed+'-stage-'+next.stage);
       }
       next.pos=0;next.miss=[];
     }
@@ -156,5 +172,5 @@ globalThis.DailyEngine = (() => {
     while(hasStamp(logs[d])){count++;d=shift(d,-1);}
     return count;
   }
-  return {dateKey,shift,select,nextRoutine,completed,hasStamp,routineNumber,yesterdayWords,routines,shuffle,valid,options,advance,record,check,streak};
+  return {dateKey,shift,select,resume,nextRoutine,completed,hasStamp,routineNumber,yesterdayWords,routines,shuffle,valid,options,advance,record,check,streak};
 })();
