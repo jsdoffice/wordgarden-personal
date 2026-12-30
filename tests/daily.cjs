@@ -31,7 +31,9 @@ for(const word of ['methodology','hypothesis','correlation','credibility']){
   assert(w.DAILY_ACADEMIC.has(word));
 }
 for(let i=0;i<days+3;i++){
-  const k=E.shift(key,i),s=E.select(bank,logs,all,k);logs[k]=s;
+  const k=E.shift(key,i),s=E.select(bank,logs,all,k);
+  logs[k]={...s,stage:3,order:[],tries:60};
+  assert.equal(E.routineNumber(logs,k),i+1);
   assert(E.valid(s));assert.equal(new Set(s.words).size,20);
   if(i<days){
     for(const [j,n] of [5,5,4,6].entries())assert.equal(s.words.filter(word=>bank.get(word).level===j+1).length,n);
@@ -51,7 +53,7 @@ for(let i=0;i<days+3;i++){
 assert.equal(all.size,bank.size);
 assert(!E.select(bank,{},new Set(['improve']),key).words.includes('improve'));
 let state={custom:[],history:{[key]:{total:3,correct:2}},progress:{'d-improve':{star:true,level:1,correct:0,attempts:0,due:10}},daily:{}};
-let set=logs[key];
+let set=E.select(bank,{},new Set(),key);
 function answer(pass){
  const row=bank.get(set.words[set.order[set.pos]]);
  state=E.record(state,set,row,pass,key,123456);
@@ -102,6 +104,47 @@ const tomorrow=E.select(bank,state.daily,new Set(),nextDay);
 assert(!tomorrow.words.some(word=>todayWords.includes(word)));
 assert.equal(E.completed(tomorrow),0);
 assert.equal(E.streak({...state.daily,[nextDay]:finished},nextDay),2);
+// Five completed sets, then midnight in Seoul. Merely opening #6 must not
+// consume its words or increment either the completion total or the stamp count.
+for(let i=4;i<=5;i++){
+ next();
+ assert.equal(E.routineNumber(state.daily,key),i);
+ while(set.stage!==3)answer(true);
+ assert.equal(E.completed(set),i);
+ assert.equal(E.streak(state.daily,key),1);
+}
+const doneWords=new Set(E.routines(set).flatMap(s=>s.words));
+assert.equal(doneWords.size,100);
+const restored=JSON.parse(JSON.stringify(state.daily));
+const sixth=E.select(bank,restored,doneWords,nextDay);
+assert.equal(E.routineNumber(restored,nextDay),6);
+assert.equal(E.routineNumber(restored,E.shift(key,8)),6);
+assert.equal(sixth.words.length,20);
+assert(!sixth.words.some(w=>doneWords.has(w)));
+next();
+assert.equal(E.routineNumber(state.daily,key),6);
+assert.equal(E.routineNumber(state.daily,nextDay),6);
+assert.equal(E.select(bank,state.daily,doneWords,nextDay).words.join(),sixth.words.join());
+const rollover={...state.daily,[nextDay]:sixth};
+const stamps=()=>Object.values(rollover).filter(E.hasStamp).length;
+assert.equal(stamps(),1);
+assert.equal(E.completed(rollover[key]),5);
+for(let i=6;i<=7;i++){
+ if(i>6)rollover[nextDay]=E.nextRoutine(bank,rollover,doneWords,nextDay);
+ assert.equal(E.routineNumber(rollover,nextDay),i);
+ assert.equal(E.hasStamp(rollover[nextDay]),i>6);
+ assert(!rollover[nextDay].words.some(w=>doneWords.has(w)));
+ while(rollover[nextDay].stage!==3)rollover[nextDay]=E.advance(rollover[nextDay],true,nextDay);
+ assert.equal(stamps(),2);
+ assert.equal(E.streak(rollover,nextDay),2);
+}
+assert.equal(E.routineNumber(rollover,E.shift(key,2)),8);
+assert.equal(E.routineNumber(rollover,nextDay,0),6);
+assert.equal(E.routineNumber(rollover,nextDay,1),7);
+const partial={...restored,[nextDay]:E.advance(sixth,true,nextDay)};
+assert(!E.hasStamp(partial[nextDay]));
+assert.equal(E.routineNumber(partial,E.shift(key,2)),6);
+assert(!E.select(bank,partial,new Set(),E.shift(key,2)).words.some(w=>sixth.words.includes(w)));
 const past={};
 const cycle=new Set();
 for(let n=0;n<=175;n++){
@@ -113,5 +156,9 @@ for(let n=0;n<=175;n++){
  else {assert.equal(cycle.size,3500);assert.equal(routine.repeats,20);}
  past[day]={...routine,stage:3,tries:60,order:[]};
  assert(E.valid(past[day]));
+ assert.equal(E.routineNumber(past,day),n+1);
+ assert(!routine.words.some(w=>E.yesterdayWords(past,day).has(w)));
 }
-console.log('OK',bank.size,'words; 175 routines; 5/5/4/6; same-day continuation; reload; stamps; backup; next day; review cycle.');
+const tinyBank=new Map(sixth.words.map(w=>[w,bank.get(w)]));
+assert.equal(E.select(tinyBank,partial,new Set(),E.shift(key,2)),null);
+console.log('OK',bank.size,'words; 175 routines; 5/5/4/6; 5 -> 6 across midnight; stamps by date; reload; preview; backup; review.');

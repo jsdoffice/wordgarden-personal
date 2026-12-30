@@ -51,8 +51,14 @@ window.Daily=(()=>{
   }
   function lesson(k){
     const map=getBank(),prior=logs()[k];
-    if(E.valid(prior)&&(prior.tries||prior.curriculum===83)&&prior.words.every(w=>(prior.tries?map:course).has(w)))return prior;
-    return E.select(course,logs(),studiedWords(),k);
+    const saved=E.valid(prior);
+    if(saved&&prior.tries&&prior.words.every(w=>map.has(w)))return prior;
+    if(saved&&!prior.tries&&prior.curriculum===83){
+      const excluded=E.yesterdayWords(logs(),k);
+      if(prior.words.every(w=>course.has(w)&&!excluded.has(w)))return prior;
+    }
+    const next=E.select(course,logs(),studiedWords(),k);
+    return next&&saved&&prior.previous?{...next,previous:prior.previous}:next;
   }
   function startNext(){
     if(!opened||busy||roll()||live.stage!==3)return;
@@ -63,8 +69,8 @@ window.Daily=(()=>{
     window.scrollTo(0,0);
   }
   function homeLabel(){
-    const s=logs()[todayKey()],n=E.completed(s);
-    return s?.stage===3?n+'회 완료 ✓':n?(n+1)+'회차 이어서':!s?.tries?'오늘의 20단어':(s.stage+1)+'단계 이어서';
+    const k=todayKey(),s=logs()[k],n=E.routineNumber(logs(),k);
+    return n+'회차'+(s?.stage===3?' 완료 ✓':s?.tries?' 이어서':' · 20단어');
   }
   // MobileUI tracks both the height and the pan of the visual viewport.
   // Fit the actual question, including the translation, before the next paint.
@@ -117,7 +123,14 @@ window.Daily=(()=>{
     main.querySelector('.dy-course').onclick=()=>Wordbook.openDaily('all');
     main.querySelector('.dy-reminder').onclick=reminder;
     main.querySelector('.dy-mobile-cal').onclick=()=>{month=active.slice(0,7);modal('도장 달력','<div id="dy-cal-pop"></div>');calendar(main.querySelector('#dy-cal-pop'));};
-    draw();calendar(main.querySelector('#dy-cal'));
+    calendar(main.querySelector('#dy-cal'));
+    // Even review cannot supply a new set if yesterday covered the entire pool.
+    if(!live){
+      main.querySelector('.dy-book').remove();
+      main.querySelector('#dy-lesson').innerHTML='<div class="dy-card dy-complete"><h2>오늘 출제할 단어가 부족해요</h2><p>어제 푼 단어는 오늘 쉬어요.<br>내일 다음 회차가 열려요.</p></div>';
+      return;
+    }
+    draw();
     // Preserve the daily selection even when other quizzes change vocabulary progress.
     const pin=()=>{
       if(opened&&logs()[active]!==live)window.WorkoutContext?.commit({...state,daily:{...logs(),[active]:live}});
@@ -140,12 +153,12 @@ window.Daily=(()=>{
     if(!el)return;
     const first=new Date(month+'-01T00:00:00Z');
     const y=first.getUTCFullYear(),m=first.getUTCMonth(),days=new Date(Date.UTC(y,m+1,0)).getUTCDate();
-    const count=Object.keys(logs()).filter(k=>k.slice(0,7)===month&&E.completed(logs()[k])>0).length;
+    const count=Object.keys(logs()).filter(k=>k.slice(0,7)===month&&E.hasStamp(logs()[k])).length;
     let cells='<span></span>'.repeat(first.getUTCDay());
     for(let i=1;i<=days;i++){
       const k=month+'-'+String(i).padStart(2,'0'),done=E.completed(logs()[k]),s=(done||logs()[k]?.tries)?logs()[k]:null;
       const cls=[done?'stamped':s?'partial':'',k===active?'today':'',k>active?'later':''].join(' ');
-      const label=dateTitle(k)+(done?' '+done+'회 완료':s?' 진행 중':'');
+      const label=dateTitle(k)+(done?' '+done+'회 완료 · 도장 1개':s?k===active?' 진행 중':' 미완료':'');
       const date=`<span>${i}</span>${done?svg('check'):''}`;
       cells+=s?`<button type="button" class="${cls}" data-log="${k}" aria-label="${label}">${date}</button>`:`<span class="${cls}" aria-label="${label}">${date}</span>`;
     }
@@ -157,17 +170,21 @@ window.Daily=(()=>{
     });
     el.querySelectorAll('[data-log]').forEach(b=>b.onclick=()=>{
       const k=b.dataset.log,s=logs()[k];
-      const summary=E.routines(s).map((set,n)=>{
-        const status=set.stage===3?'완료':set.tries?(set.stage+1)+'단계 진행 중':'시작 전';
+      const first=E.routineNumber(logs(),k,0);
+      const sets=E.routines(s).filter(set=>k===active||set.tries);
+      const summary=sets.map((set,n)=>{
+        const unfinished=k!==active&&set.stage!==3;
+        const title=unfinished?'미완료':(first+n)+'회차';
+        const status=set.stage===3?'완료':set.tries?(set.stage+1)+'단계'+(unfinished?'':' 진행 중'):'시작 전';
         const list=set.words.map((w,i)=>{
           const r=getBank().get(w);
           if(!r)return '';
           const wrong=set.errors.some(a=>a.includes(i));
           return `<li><b lang="en">${esc(w)}</b><span>${esc(r.ko)}</span>${wrong?'<small>오답</small>':''}</li>`;
         }).join('');
-        return `<details class="dy-history" ${set===s?'open':''}><summary>${n+1}회차 · ${status} · ${set.tries}문항</summary><ul class="dy-list">${list}</ul></details>`;
+        return `<details class="dy-history" ${n===sets.length-1?'open':''}><summary>${title} · ${status} · ${set.tries}문항</summary><ul class="dy-list">${list}</ul></details>`;
       }).reverse().join('');
-      modal(dateTitle(k),'<p>완료한 루틴 '+E.completed(s)+'회 · '+E.completed(s)*20+'단어</p>'+summary);
+      modal(dateTitle(k),'<p>완료한 루틴 '+E.completed(s)+'회 · '+E.completed(s)*20+'단어'+(E.hasStamp(s)?' · 도장 1개':'')+'</p>'+summary);
     });
   }
   function stepper(){
@@ -175,8 +192,8 @@ window.Daily=(()=>{
   }
   function finish(){
     const missed=new Set(live.errors.flat()).size,done=E.completed(live);
-    return `<div class="dy-complete"><div class="dy-seal">${svg('check')}<b>완료</b></div><h2>오늘 ${done}회차를 마쳤어요</h2>
-      <p>오늘 총 ${done*20}단어 · ${done===1?'도장을 찍었어요':'도장 완료'}</p>
+    return `<div class="dy-complete"><div class="dy-seal">${svg('check')}<b>완료</b></div><h2>${E.routineNumber(logs(),active)}회차를 마쳤어요</h2>
+      <p>오늘 총 ${done*20}단어 · 도장 1개</p>
       <div class="dy-results">${stages.map((name,i)=>`<div><span>${name}</span><b>${20-live.errors[i].length} / 20</b></div>`).join('')}</div>
       <p>첫 시도 정답 수예요.<br>${missed?'틀린 '+missed+'개도 모두 다시 맞혔어요.':'세 단계 모두 한 번에 맞혔어요.'}</p>
       <button class="dy-go" type="button" id="dy-next">다음 20단어 시작 ${svg('arrow')}</button>
@@ -208,7 +225,7 @@ window.Daily=(()=>{
     const interaction=step===0?
       '<div class="dy-choices">'+opts.map((v,i)=>`<button type="button" data-index="${i}"><i>${i+1}</i><span>${esc(v)}</span></button>`).join('')+'</div>':
       `<form class="dy-form"><input type="text" aria-label="영단어 입력" placeholder="영단어 입력" lang="en" inputmode="text" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" maxlength="70" spellcheck="false"><button type="submit" class="dy-go" disabled>정답 확인 ${svg('arrow')}</button></form>`;
-    const round=s.round?'오답 재도전 '+s.round+'회':(E.completed(s)+1)+'회차 · '+(s.repeats?'복습 '+s.repeats+'개':'20단어');
+    const round=E.routineNumber(logs(),active)+'회차 · '+(s.round?'오답 '+s.round+'차':s.repeats?'복습 '+s.repeats+'개':'20단어');
     const card=stepper()+`<section class="dy-card" data-stage="${step}">
       <div class="dy-counter"><span>${round}</span><div role="progressbar" aria-label="이번 회차" aria-valuemin="0" aria-valuenow="${s.pos}" aria-valuemax="${s.order.length}"><i style="width:${s.pos/s.order.length*100}%"></i></div><strong>${s.pos+1} <span>/ ${s.order.length}</span></strong>
         ${step?'<button class="dy-dismiss" type="button" aria-label="키보드 닫기">'+svg('next')+'</button>':''}</div>
@@ -278,7 +295,7 @@ window.Daily=(()=>{
     return false;
   }
   document.addEventListener('keydown',e=>{
-    if(!opened||busy||e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.isComposing||live.stage!==0||e.target.closest?.('input,textarea,select,[contenteditable]')||document.querySelector('dialog[open]'))return;
+    if(!opened||busy||e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.isComposing||live?.stage!==0||e.target.closest?.('input,textarea,select,[contenteditable]')||document.querySelector('dialog[open]'))return;
     if(/^[1-4]$/.test(e.key)){e.preventDefault();main.querySelector('#dy-lesson [data-index="'+(Number(e.key)-1)+'"]')?.click();}
   });
   function tick(){
@@ -303,6 +320,6 @@ window.Daily=(()=>{
   });
   return {page:pageView,stop,homeLabel,todayKey,
     studyWords,
-    wordSet:()=>new Set((opened&&active===todayKey()?live:lesson(todayKey())).words),
+    wordSet:()=>new Set((opened&&active===todayKey()?live:lesson(todayKey()))?.words),
     row:w=>getBank().get(w.toLowerCase())};
 })();

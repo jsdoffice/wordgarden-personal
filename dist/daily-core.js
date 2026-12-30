@@ -20,20 +20,37 @@ globalThis.DailyEngine = (() => {
   // Old backups have only the current routine.
   const routines=s=>s?[...(s.previous||[]),s]:[];
   const completed=s=>(s?.previous?.length||0)+Number(s?.stage===3);
+  const hasStamp=s=>completed(s)>0;
+  // Derive the number from saved completions, including pre-upgrade backups.
+  // A preview, an unfinished lesson and a skipped date never consume a number.
+  function routineNumber(logs,key,index=logs[key]?.previous?.length||0){
+    let number=index+1;
+    for(const day of Object.keys(logs))if(day<key)number+=completed(logs[day]);
+    return number;
+  }
+  function yesterdayWords(logs,key){
+    const words=new Set();
+    for(const routine of routines(logs[shift(key,-1)])){
+      if(routine.tries)for(const word of routine.words)words.add(word);
+    }
+    return words;
+  }
   const limits=[5,5,4,6];
   function select(bank,logs,studied,key){
-    const recent=new Map();
+    const recent=new Map(),excluded=yesterdayWords(logs,key);
     let sequence=0;
     for(const day of Object.keys(logs).sort()){
       if(day>key)break;
       for(const routine of routines(logs[day])){
-        if(day===key&&!routine.tries)continue;
+        if(!routine.tries)continue;
         sequence++;
         for(const word of routine.words)recent.set(word,sequence);
       }
     }
     const fresh=[],known=[],review=[];
     for(const word of bank.keys()){
+      // This also applies after the first 3,500 words, during review.
+      if(excluded.has(word))continue;
       (recent.has(word)?review:studied.has(word)?known:fresh).push(word);
     }
     review.sort((a,b)=>recent.get(a)-recent.get(b));
@@ -54,7 +71,7 @@ globalThis.DailyEngine = (() => {
         }
       }
     }
-    if(words.length!==SIZE)throw Error('단어가 부족합니다.');
+    if(words.length!==SIZE)return null;
     const repeats=words.filter(w=>recent.has(w)||studied.has(w)).length;
     return {words,stage:0,round:0,order:indices(),pos:0,miss:[],errors:[[],[],[]],tries:0,repeats,curriculum:83};
   }
@@ -62,7 +79,8 @@ globalThis.DailyEngine = (() => {
     const current=logs[key];
     if(!valid(current)||current.stage!==3)return null;
     const {previous=[],...finished}=current;
-    return {...select(bank,logs,studied,key),previous:[...previous,finished]};
+    const next=select(bank,logs,studied,key);
+    return next&&{...next,previous:[...previous,finished]};
   }
   function valid(s){
     return Boolean(validSet(s)&&(s.previous===undefined||Array.isArray(s.previous)&&
@@ -134,9 +152,9 @@ globalThis.DailyEngine = (() => {
     return {...state,history:{...state.history,[key]:stats},progress:{...state.progress,[row.id]:p},daily:{...state.daily,[key]:next}};
   }
   function streak(logs,key){
-    let d=completed(logs[key])?key:shift(key,-1),count=0;
-    while(completed(logs[d])){count++;d=shift(d,-1);}
+    let d=hasStamp(logs[key])?key:shift(key,-1),count=0;
+    while(hasStamp(logs[d])){count++;d=shift(d,-1);}
     return count;
   }
-  return {dateKey,shift,select,nextRoutine,completed,routines,shuffle,valid,options,advance,record,check,streak};
+  return {dateKey,shift,select,nextRoutine,completed,hasStamp,routineNumber,yesterdayWords,routines,shuffle,valid,options,advance,record,check,streak};
 })();
