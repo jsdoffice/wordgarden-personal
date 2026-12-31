@@ -427,7 +427,7 @@
     if (!audio) {
       audio = document.createElement('audio'); audio.preload = 'auto'; audio.setAttribute('playsinline', '');
       audio.id = 'translationAudio'; document.body.append(audio);
-      audio.addEventListener('error', () => { if(!TranslationAudio.queue.length||!TranslationAudio.playing&&!transitioning)return;++ticket;cancelMetadataWait();TranslationAudio.playing=false;audio.pause();clearInterval(interval);transitioning=false;endedState=false;TranslationAudio.message='음성을 불러오지 못했어요. 인터넷 연결을 확인한 뒤 재생을 눌러 주세요.';updatePlayer(); });
+      audio.addEventListener('error', () => { if(!TranslationAudio.queue.length||!TranslationAudio.playing&&!transitioning)return;++ticket;cancelMetadataWait();window.StudyPlayback?.release('sentences');TranslationAudio.playing=false;audio.pause();clearInterval(interval);transitioning=false;endedState=false;TranslationAudio.message='음성을 불러오지 못했어요. 인터넷 연결을 확인한 뒤 재생을 눌러 주세요.';updatePlayer(); });
       audio.addEventListener('ended', () => { const clip=clipFor();if(audio.ended&&clip&&audio.currentTime>=clip.end)advance(); });
       audio.addEventListener('timeupdate', tick);
       audio.addEventListener('pause', () => { if(audio.paused&&!audio.ended&&TranslationAudio.playing&&!transitioning)pauseAudio(false,true); });
@@ -486,6 +486,7 @@
       const collection = collectionFor(current());
       if (!manifests.has(collection)) await loadManifest(collection); if (run !== ticket) return;
       const clip = clipFor(); if (!clip) throw Error('missing clip');
+      window.StudyPlayback?.begin('sentences');
       const url = new URL(clip.src, document.baseURI).href;
       let started;
       if (a.src !== url || a.error || a.readyState === 0) {
@@ -511,6 +512,7 @@
       }
     } catch (error) {
       if (run !== ticket) return;
+      window.StudyPlayback?.release('sentences');
       TranslationAudio.playing = false;a.pause(); clearInterval(interval);
       transitioning = false;
       TranslationAudio.message = error.name === 'NotAllowedError' ? '재생 버튼을 한 번 더 눌러 음성을 시작해 주세요.' : '음성 연결이 끊겼어요. 인터넷 연결 후 재생 버튼으로 다시 시도해 주세요.';
@@ -550,6 +552,7 @@
     for(const listener of [...audioListeners]) {try{listener(snapshot);}catch{}}
   }
   function pauseAudio(ended=false,external=false) {
+    window.StudyPlayback?.release('sentences');
     ++ticket;cancelMetadataWait();const active=TranslationAudio.playing||transitioning,aligned=alignToMediaTime();if(transitioning&&!ended)TranslationAudio.message='';transitioning=false;endedState=Boolean(ended||aligned.ended&&active);interrupted=interrupted||external;TranslationAudio.playing=false;getAudio().pause();clearInterval(interval);updatePlayer(endedState);
   }
   function reconcileAudio(){

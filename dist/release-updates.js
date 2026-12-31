@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   if (window.AppUpdates) return;
-  const release=document.documentElement?.dataset.release||'v85-resume-20261230';
+  const release=document.documentElement?.dataset.release||'v86-pronunciation-20261231';
   let seenController=Boolean(navigator.serviceWorker?.controller);
   let registration=null,pending=false,reloading=false,checking=false,lastCheck=0,phase='idle',detail='',failures=0;
   const watched=new WeakSet();

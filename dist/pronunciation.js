@@ -34,7 +34,7 @@
     for(const node of [c.source,c.gain])try{node?.disconnect();}catch{}
     c.stream?.getTracks().forEach(t=>t.stop());if(c.context?.state!=='closed')c.context?.close().catch(()=>{});
   }
-  function releasePlayback(){const audio=$('pronRecording');if(audio){audio.pause();audio.removeAttribute('src');audio.load();}if(P.url)URL.revokeObjectURL(P.url);P.url=null;}
+  function releasePlayback(){window.StudyPlayback?.release('recording');const audio=$('pronRecording');if(audio){audio.pause();audio.removeAttribute('src');audio.load();}if(P.url)URL.revokeObjectURL(P.url);P.url=null;}
   function discardWorker(){P.worker?.terminate();P.worker=null;P.loaded=null;for(const {reject,timer}of P.pending.values()){clearTimeout(timer);reject(Object.assign(new Error('분석을 중단했어요.'),{code:'aborted'}));}P.pending.clear();}
   function resetAttempt(terminate=false){
     ++P.run;releaseCapture();releasePlayback();if(terminate)discardWorker();P.phase='idle';
@@ -92,9 +92,9 @@
     if(prior?.id!==P.item?.id)resetAttempt();renderTarget();
   }
   function renderTarget(){
-    const item=P.item,wordIpa=item&&P.mode==='word'?referenceData?.words?.[normal(item.word)]?.ipa||'':'';
-    $('pronTarget').innerHTML=item?`<article class="pron-target-motion-card" data-pron-key="${html(targetKey())}"><p class="pron-target-en" lang="en">${html(currentText())}</p><p class="pron-target-ko">${html(P.mode!=='word'?item.korean:item.meaning)}</p>${wordIpa?`<p class="pron-dictionary-ipa">미국 영어 발음 참고 <span lang="en">${html(wordIpa)}</span></p>`:''}${sentenceExplanation()}</article>`:'<p class="muted">검색 결과가 없어요. 검색어나 분류를 바꿔 주세요.</p>';
-    if(P.mode==='word'&&!referenceData&&!referenceLoad)referenceLoad=fetch('pronunciation-targets.json').then(r=>{if(!r.ok)throw Error('reference');return r.json();}).then(data=>{referenceData=data;if(isHere()&&P.mode==='word'&&P.phase==='idle')renderTarget();}).catch(()=>{referenceLoad=null;});
+    const item=P.item,wordIpa=item&&P.mode==='word'?item.ipa||referenceData?.words?.[normal(item.word)]?.ipa||'':'';
+    $('pronTarget').innerHTML=item?`<article class="pron-target-motion-card" data-pron-key="${html(targetKey())}"><p class="pron-target-en" lang="en">${html(currentText())}</p><p class="pron-target-ko">${html(P.mode!=='word'?item.korean:item.meaning)}</p>${wordIpa?`<p class="pron-dictionary-ipa">미국 영어 발음 참고 <span lang="en">/${html(window.StudyIPA.symbols(wordIpa).replace(/^\/|\/$/g,''))}/</span></p>`:''}${sentenceExplanation()}</article>`:'<p class="muted">검색 결과가 없어요. 검색어나 분류를 바꿔 주세요.</p>';
+    if(P.mode==='word'&&!item?.ipa&&!referenceData&&!referenceLoad)referenceLoad=fetch('pronunciation-targets.json').then(r=>{if(!r.ok)throw Error('reference');return r.json();}).then(data=>{referenceData=data;if(isHere()&&P.mode==='word'&&P.phase==='idle')renderTarget();}).catch(()=>{referenceLoad=null;});
     controls();bindTargetSwipe();status(item?'기준 음성을 듣고, 자연스럽게 한 번 읽어 보세요.':'다른 단어나 문장을 찾아보세요.');
   }
   function sentenceExplanation(){
@@ -120,12 +120,14 @@
     $('pronPrepare').onclick=async()=>{resetAttempt();const run=P.run;P.phase='preparing';controls();status('분석 모델을 이 기기에 준비하고 있어요…');try{await model();if(run===P.run&&isHere())status('기기 내 분석 준비가 끝났어요. 문장이나 단어를 녹음해 보세요.');}catch(error){if(run===P.run&&isHere())status('분석 자료를 받지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.');}finally{if(run===P.run&&isHere()){P.phase='idle';controls();}}};
     $('pronRecord').onclick=startRecording;$('pronStop').onclick=()=>{if(P.phase==='requesting'){resetAttempt();status('마이크 연결을 취소했어요.');}else finishRecording();};
     $('pronCancel').onclick=()=>{resetAttempt(true);status('분석을 취소했어요. 다시 시작할 수 있어요.');};$('pronFile').onchange=loadFile;
-    $('pronRecording').onplay=()=>{window.MenuAudio?.stop?.('',true);};
+    const recording=$('pronRecording');
+    recording.onplay=()=>{window.MenuAudio?.stop?.('',true);window.StudyPlayback?.begin('recording');};
+    recording.onpause=recording.onended=recording.onerror=()=>window.StudyPlayback?.release('recording');
     renderCategories();$('pronCategory').value=P.category;refreshList();
     if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia||!(window.AudioContext||window.webkitAudioContext)){status('이 브라우저에서는 마이크 녹음이 지원되지 않아요. 지원되는 음성 파일을 선택하거나 Safari에서 열어 주세요.');}
   }
   async function startRecording(){
-    if(!P.item)return;resetAttempt();const run=P.run;P.phase='requesting';controls();status('마이크 사용을 허용해 주세요.');window.MenuAudio?.stop?.('',true);const AC=window.AudioContext||window.webkitAudioContext;
+    if(!P.item)return;resetAttempt();const run=P.run;P.phase='requesting';controls();status('마이크 사용을 허용해 주세요.');window.MenuAudio?.stop?.('',true);window.StudyPlayback?.beforeCapture();const AC=window.AudioContext||window.webkitAudioContext;
     try{
       const context=new AC(),capture={context,stream:null,chunks:[],length:0,sampleRate:context.sampleRate};P.capture=capture;await context.resume();if(run!==P.run||P.capture!==capture||!isHere()){if(context.state!=='closed')await context.close();return;}
       const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false});
@@ -156,7 +158,7 @@
   function renderResult(result){
     const f=result.feedback;
     if(!f||!Number.isFinite(f.score))throw Error('점수를 계산하지 못했어요. 다시 녹음해 주세요.');
-    const groups=new Map();for(const s of f.syllables){if(!groups.has(s.wordIndex))groups.set(s.wordIndex,[]);groups.get(s.wordIndex).push(s);}
+    const groups=new Map();for(const part of f.syllables){const s={...part,ipa:window.StudyIPA.symbols(part.ipa)};if(!groups.has(s.wordIndex))groups.set(s.wordIndex,[]);groups.get(s.wordIndex).push(s);}
     const counts=Object.fromEntries(f.bands.map(b=>[b.grade,f.syllables.filter(s=>s.grade===b.grade).length]));
     $('pronResult').innerHTML=`<div class="pron-result-head"><span class="pron-badge">${P.mode==='everyday'?'생활영어 발음 결과':P.mode==='sentence'?'VOA 문장 발음 결과':'단어 발음 결과'}</span><h2>기준 소리 일치 점수</h2></div><div class="pron-result-context"><p lang="en">${html(currentText())}</p><p>${html(P.mode==='word'?P.item.meaning:P.item.korean)}</p><span class="muted">${html(P.mode==='word'?P.item.category:P.item.topic)}</span>${sentenceExplanation()}</div><div class="pron-score-panel"><div class="pron-score-number" aria-label="100점 만점에 ${f.score}점"><strong>${f.score}</strong><span>/ 100</span></div><div><span class="pron-grade pron-grade-${f.grade}" lang="en">${f.grade}</span><p>비교한 소리 ${f.total}개 중<br><strong>${f.matched}개가 비슷하게 인식됐어요.</strong></p></div></div><p class="pron-score-note">음성 인식으로 계산한 연습용 점수예요. 잘 읽어도 낮게 나올 수 있으며, 실제 발음 정확도나 강세 점수는 아닙니다.</p><div class="pron-breakdown"><h3>음절별 결과 <span>${f.syllables.length}음절</span></h3><p class="pron-help">단어 아래에 음절 순서대로 표시했어요. / / 안은 기준 발음기호이며, 음절 경계는 추정값이에요.</p><div class="pron-grade-legend" aria-label="음절 등급과 개수">${f.bands.map(b=>`<span class="pron-grade pron-grade-${b.grade}"><span lang="en">${b.grade}</span> <b>${counts[b.grade]}</b></span>`).join('')}</div><div class="pron-word-results">${[...groups.values()].map(parts=>`<article class="pron-word-result"><h4 lang="en">${html(parts[0].word||'기준 문장')}</h4><ol class="pron-syllables" aria-label="${html(parts[0].word||'문장')} 음절 결과">${parts.map(s=>`<li class="pron-syllable pron-grade-${s.grade}" aria-label="${s.number}번째 음절 ${html(s.ipa)}, ${s.grade}, ${s.score}점"><span class="pron-syllable-order">${s.number}음절</span><span class="pron-syllable-ipa" lang="en">/${html(s.ipa)}/</span><strong lang="en">${s.grade}</strong><span class="pron-syllable-score">${s.score}점</span></li>`).join('')}</ol></article>`).join('')}</div>${!f.syllables.length?'<p class="pron-help">이 항목은 모음 음절을 구분하지 못해 전체 점수만 표시해요.</p>':''}</div><div class="pron-actions pron-result-actions"><button id="pronResultListen" type="button" class="secondary">기준 음성 다시 듣기</button><button id="pronRetry" type="button" class="primary">다시 녹음하기</button></div><details class="pron-details"><summary>점수와 등급은 어떻게 계산하나요?</summary><p>기준 음소와 인식된 음소를 순서대로 비교해요. 일치한 음소 ÷ (기준 음소 + 추가로 인식된 음소) × 100을 반올림합니다. 각 음절에도 같은 계산을 적용해요. 짧은 음절은 소리 하나 차이로 점수가 크게 달라질 수 있어요.</p><ul class="pron-band-list">${f.bands.map(b=>`<li><strong lang="en">${b.grade}</strong><span>${b.range}점</span></li>`).join('')}</ul><p>추가 소리는 바로 앞 음절에 포함하고, 맨 앞의 추가 소리는 첫 음절에 포함해요. 감지되지 않은 소리는 모델의 인식 누락일 수도 있어요. 모음이 없는 소리는 전체 점수에만 포함합니다.</p><p>음절은 기준 발음의 모음과 자음 연결 규칙으로 나눕니다. 사전의 철자 분절과 다를 수 있어요. 강세·억양·유창성·원어민 수준은 평가하지 않습니다.</p></details><p class="pron-help">녹음과 결과는 이 화면에서만 사용해요. 기존 정답률이나 복습 기록에는 반영하지 않습니다.</p>`;
     $('pronResultListen').onclick=()=>$('pronListen').click();

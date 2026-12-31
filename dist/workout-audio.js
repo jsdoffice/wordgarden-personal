@@ -16,6 +16,7 @@ window.WorkoutAudio = (() => {
     return loading;
   }
   function stop(){
+    window.StudyPlayback?.release('workout');
     ++run;clearInterval(timer);timer=null;
     if(audio){audio.pause();audio.removeAttribute('src');audio.load();audio.onended=audio.onerror=audio.onloadedmetadata=audio.onseeked=null;}
     if(utterance&&'speechSynthesis'in window)speechSynthesis.cancel();utterance=null;
@@ -24,8 +25,10 @@ window.WorkoutAudio = (() => {
     if(!('speechSynthesis'in window)||!window.SpeechSynthesisUtterance){notices('이 기기에서 음성을 재생할 수 없어요.');return false;}
     speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);utterance=u;u.lang='en-US';u.rate=.85;
     const voices=speechSynthesis.getVoices?.()||[];u.voice=voices.find(v=>v.lang==='en-US')||null;
-    u.onend=()=>{if(token===run)utterance=null;};u.onerror=()=>{if(token===run)notices('기기 음성을 재생하지 못했어요. 다시 눌러 주세요.');};
-    speechSynthesis.speak(u);return true;
+    u.onend=()=>{if(token===run){utterance=null;window.StudyPlayback?.release('workout');}};
+    u.onerror=()=>{if(token===run){u.onend();notices('기기 음성을 재생하지 못했어요. 다시 눌러 주세요.');}};
+    window.StudyPlayback?.begin('workout',true);
+    try{speechSynthesis.speak(u);return true;}catch{u.onerror();return false;}
   }
   async function play(item){
     stop();window.MenuAudio?.stop?.();window.MenuAudio?.closePanel?.(false);
@@ -54,6 +57,7 @@ window.WorkoutAudio = (() => {
         if(started){stop();device(text,run);}
       };
       timer=setInterval(()=>{if(token!==run)return;if(!positioning&&current.currentTime>=clip.end-.025)stop();},35);
+      window.StudyPlayback?.begin('workout');
       await current.play();
       if(token!==run)return false;
       if(mediaError){stop();return device(text,run);}
